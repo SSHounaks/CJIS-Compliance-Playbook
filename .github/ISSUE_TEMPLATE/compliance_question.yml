@@ -1,0 +1,26 @@
+name: CJIS compliance question
+description: Ask a sourced CJIS question without exposing sensitive information.
+title: "[CJIS] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: Do not include CJI, personal data, secrets, production configuration, or sensitive evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Relevant official source or section
+      description: Link CJIS Security Policy v6.1 or other official source if known.
+  - type: textarea
+    id: context
+    attributes:
+      label: Synthetic context
+      description: Use synthetic examples only.
+  - type: textarea
+    id: review
+    attributes:
+      label: Required review
+      description: Note CSA/ISO, legal, security, or auditor review needs.

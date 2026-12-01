@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: CJIS Security Policy v6.1 official source
+    url: https://le.fbi.gov/file-repository/cjis_security_policy_v6-1_20260625.pdf
+    about: Official FBI CJIS Security Policy v6.1 PDF.
+  - name: CJIS Security Policy Resource Center
+    url: https://le.fbi.gov/cjis-division/cjis-security-policy-resource-center
+    about: Official FBI CJIS Security Policy resource center.
