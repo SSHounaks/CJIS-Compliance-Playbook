@@ -48,6 +48,8 @@ const modules = defineCollection({
      * section number starts with.
      */
     outlineRef: z.string(),
+    /** Extra outline entries this same module covers, e.g. §1 and §2. */
+    alsoCovers: z.array(z.string()).default([]),
     summary: z.string(),
     /** Page range in the official v6.1 PDF, so every claim is traceable. */
     pdfPages,

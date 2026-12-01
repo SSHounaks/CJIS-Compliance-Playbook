@@ -1,6 +1,6 @@
 export const SITE = {
   title: 'CJIS Compliance Playbook',
-  tagline: 'A working reader for the FBI CJIS Security Policy v6.1',
+  tagline: 'Of 182 controls in the FBI CJIS Security Policy v6.1, 75 are enforceable today. Learn which, and why.',
   policy: {
     name: 'Criminal Justice Information Services (CJIS) Security Policy',
     version: '6.1',

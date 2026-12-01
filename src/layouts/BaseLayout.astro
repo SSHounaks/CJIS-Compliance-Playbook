@@ -87,7 +87,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com
       Skip to content
     </a>
 
-    <Header />
+    <Header transition:persist="site-header" />
 
     <ModeChooser />
 
@@ -96,6 +96,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com
       <aside
         class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[16.25rem] shrink-0 overflow-y-auto border-r border-[var(--border)] py-6 pr-5 lg:block"
         data-pagefind-ignore
+        transition:persist="doc-rail"
       >
         <NavRail currentModule={currentModule} currentPath={currentPath} />
       </aside>
