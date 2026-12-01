@@ -56,9 +56,9 @@ procedures of <ControlId id="§5.20.5" />. <Cite page={293} section="§5.20.5" /
 
 ## Abroad is inspected twice
 
-The reason is specific: internal functions may be modified or compromised by the cellular
-carrier during international use, because devices are intended to have parameters set by
-the provider, which the device considers "trusted".
+Internal functions may be modified or compromised by the cellular carrier during
+international use, because devices are intended to have parameters set by the provider,
+which the device considers "trusted".
 <Cite page={290} section="§5.20.1.2.1" />
 
 <Callout type="source" title="§5.20.1.2.1">
@@ -88,6 +88,10 @@ Authentication (IA), so neither is met at whatever the hotspot interface default
 list then closes with an OR whose single alternative is an MDM providing the same security
 as those five items. <Cite page={290} to={291} section="§5.20.1.4" /> Five settings, or an
 MDM that delivers the same five. Not neither.
+
+Bluetooth carries one requirement of its own: organizational security policy shall dictate
+its use based on the agency's operational and business processes.
+<Cite page={290} section="§5.20.1.3" />
 
 The access point requirements on the same opening page carry a line routinely under-read:
 logs shall be reviewed on a recurring basis per local policy, and at a minimum, monthly.
@@ -151,11 +155,11 @@ with Windows or Linux/Unix), so limited-feature devices were never inside it.
 <Cite page={293} section="§5.20.4.3" />
 </Callout>
 
-Patching is a monitoring duty rather than a push schedule, because an always-on connection
-cannot be guaranteed: agencies shall monitor mobile devices to ensure their patch and update
-state is current. <Cite page={292} section="§5.20.4.1" /> Agencies allowing smartphones and
-tablets to access CJI shall also have a process to approve specific software or
-applications. <Cite page={292} section="§5.20.4.2" />
+An always-on connection cannot be guaranteed, so patching is a monitoring duty: agencies
+shall monitor mobile devices to ensure their patch and update state is current.
+<Cite page={292} section="§5.20.4.1" /> Agencies allowing smartphones and tablets to access
+CJI shall also have a process to approve specific software or applications.
+<Cite page={292} section="§5.20.4.2" />
 
 ## Advanced authentication, and what may stand in for it
 
@@ -210,7 +214,7 @@ Policy Area 20 points outward in two notations. Most pointers name a family: SI,
 <Cite page={293} section="§5.20.5" /> Those numbers do not resolve in v6.1, where §5 runs
 Policy Area 1, the eighteen lettered control families, then Policy Area 20. Follow the
 family name beside the number: [Incident Response](/modules/12-incident-response) and
-[Access Control](/modules/05-access-control). Note too one pointer §5.20 never makes:
+[Access Control](/modules/05-access-control). One pointer §5.20 never makes:
 <ControlId id="AC-19" /> sits in the AC family, and nothing on pp. 289–295 sends you there.
 
 <Callout type="enforcement" title="Policy Area 20 is sanctionable today">
@@ -225,7 +229,6 @@ in the zero-cycle ending 2027-09-30. Every "shall" above binds now.
 ## Two checks to leave with
 
 1. For every limited-feature device directly accessing CJI, name the mechanism behind each
-   of the eleven lettered MDM controls. If you rely on the exception, produce the CSO's
-   determination rather than your own.
+   of the eleven MDM controls, or produce the CSO's indirect-access determination.
 2. For every device authorized abroad, point to two inspection records per trip, and for
    every compensating control, to an expiry date.
