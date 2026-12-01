@@ -1,0 +1,119 @@
+{
+  "module": "25-appendix-h-security-addendum",
+  "title": "Quiz: Appendix H, the Security Addendum",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-scope-trigger",
+      "prompt": "A private company neither controls nor manages any criminal justice system. It has been given connectivity to FBI CJIS Systems to support one workflow. Does the Security Addendum reach it?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Yes. The stated goal covers systems under the control or management of a private entity, or connectivity to FBI CJIS Systems having been provided to a private entity." },
+        { "id": "b", "text": "No. The Addendum applies only where a private entity has control or management of the system." },
+        { "id": "c", "text": "Only if the Contracting Government Agency is a Criminal Justice Agency rather than a Noncriminal Justice Agency." },
+        { "id": "d", "text": "Only once the company stores criminal history record information on its own equipment." }
+      ],
+      "correct": ["a"],
+      "explanation": "The goal paragraph names two limbs and either one is enough: (1) under the control or management of a private entity, or (2) connectivity to FBI CJIS Systems has been provided to a private entity. Option b reads the first limb as the whole test, which is how a connectivity-only vendor ends up unpapered. Option c inverts the definition in 1.01, where the CGA is the government agency entering the agreement whether it is a CJA or an NCJA, so the distinction changes who the CGA is and not whether the Addendum applies. Option d adds a storage condition the text does not contain; the provisions apply to all personnel, systems, networks and support facilities supporting or acting on behalf of the government agency.",
+      "citation": "p. 467"
+    },
+    {
+      "id": "q2-acknowledgments",
+      "prompt": "Which of these does 2.01 require? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Each Contractor employee receives a copy of the Security Addendum and the CJIS Security Policy." },
+        { "id": "b", "text": "Each Contractor employee executes an acknowledgment of receipt and of the contents of the Security Addendum." },
+        { "id": "c", "text": "The signed acknowledgments remain in the possession of the CGA and available for audit purposes." },
+        { "id": "d", "text": "Acknowledgments must be signed by hand, because a digital signature cannot be audited." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "All three duties in 2.01 sit on the CGA, and the custody rule is the one most often missed: the signed acknowledgments remain in the CGA's possession, not in the vendor's personnel file. That makes option c true and makes 'the vendor holds our signatures' a failure rather than a filing preference. Option d is tempting because wet signatures feel more auditable, but 2.01 says the acknowledgment may be signed by hand or via digital signature and points at the glossary definition.",
+      "citation": "p. 467"
+    },
+    {
+      "id": "q3-policy-version",
+      "prompt": "A contract incorporating the Security Addendum was executed under an earlier version of the CJIS Security Policy. Under 3.01, which version must the Contractor's security program be consistent with?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The version in effect when the contract was executed, until the contract is renewed or amended." },
+        { "id": "b", "text": "The version in effect when the contract was executed and all subsequent versions." },
+        { "id": "c", "text": "Whichever version the Contracting Government Agency has itself adopted." },
+        { "id": "d", "text": "Any version, provided the program also meets a recognised industry standard." }
+      ],
+      "correct": ["b"],
+      "explanation": "3.01 says the CJIS Security Policy in effect when the contract is executed and all subsequent versions. Option a quotes the Addendum's own preamble, which states the intent using only the first half of that phrase, so it is the most defensible wrong answer and the one a contractor is most likely to raise: the operative clause adds the subsequent versions and the preamble does not override it. Option c would make the obligation depend on the CGA's adoption schedule, which 3.01 does not mention. Option d substitutes an external standard for the named one, and 3.01 also names policies and standards established by the CJIS Advisory Policy Board.",
+      "citation": "p. 467"
+    },
+    {
+      "id": "q4-who-reports",
+      "prompt": "A security violation occurs at a Contractor. Under 4.01, who reports it and to whom?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The Contractor reports to the Director, FBI, and copies the CGA." },
+        { "id": "b", "text": "The CGA reports to the CJIS Systems Officer and the Director, FBI, with indications of actions taken by the CGA and Contractor." },
+        { "id": "c", "text": "The Contractor reports to the CJIS Systems Officer, who decides whether to escalate to the FBI." },
+        { "id": "d", "text": "Either party may report, provided the report is made before the next triennial audit." }
+      ],
+      "correct": ["b"],
+      "explanation": "4.01 names one reporting party and two recipients, and the Contractor is not among them: the CGA must report security violations to the CSO and the Director, FBI, along with indications of actions taken by the CGA and Contractor. Options a and c are tempting because the Contractor holds the facts and because incident plans usually route reports from whoever detects the problem, but nothing in the Addendum gives the Contractor that channel. Option d invents a deadline and a shared duty; it also lets both parties assume the other one reported.",
+      "citation": "p. 468"
+    },
+    {
+      "id": "q5-fbi-rights",
+      "prompt": "Upon notification of a security violation, what does 4.03 say the FBI reserves the right to do? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Investigate or decline to investigate any report of unauthorized use." },
+        { "id": "b", "text": "Suspend or terminate access and services, including telecommunications links." },
+        { "id": "c", "text": "Impose a monetary penalty on the Contractor proportionate to the violation." },
+        { "id": "d", "text": "Require that access be reinstated only after satisfactory assurances are provided by the CGA and Contractor." }
+      ],
+      "correct": ["a", "b", "d"],
+      "explanation": "4.03 enumerates the FBI's options, and declining to investigate is one of them rather than the absence of a decision, so a closed file is not a finding of compliance. Suspension and termination reach the telecommunications links themselves, and reinstatement requires satisfactory assurances from both parties, not just from the one that caused the problem. Option c is the sanction people expect from a contract, which is what makes it tempting, but the remedies here are investigative and operational: the contractual consequence sits in 4.02, where a security violation can justify termination of the appended agreement.",
+      "citation": "p. 468"
+    },
+    {
+      "id": "q6-after-termination",
+      "prompt": "The appended agreement is terminated. What do 4.03 and 5.01 say happens next?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The Contractor's records containing CHRI must be deleted or returned to the CGA, and the FBI is authorized to perform a final audit of the Contractor's systems." },
+        { "id": "b", "text": "The Contractor may retain CHRI for its own record-keeping, and audit rights lapse with the agreement." },
+        { "id": "c", "text": "The CGA performs the final audit and reports the result to the FBI." },
+        { "id": "d", "text": "The Contractor's records must be returned to the CGA, and only to the CGA, since deletion cannot be verified." }
+      ],
+      "correct": ["a"],
+      "explanation": "Two separate clauses survive termination and they are usually missed together. 4.03 requires the Contractor's records containing CHRI to be deleted or returned to the CGA, and 5.01 authorises the FBI to perform a final audit of the Contractor's systems after termination of the Security Addendum. Option b is the common assumption that obligations end with the contract, which is exactly what 5.01 was drafted to prevent. Option c moves the audit to the CGA, but 5.01 names the FBI. Option d is tempting because deletion is harder to evidence, yet the text offers both routes and does not prefer one.",
+      "citation": "p. 468"
+    },
+    {
+      "id": "q7-scope-and-authority",
+      "prompt": "Which of these statements about the Scope and Authority clauses, 6.01 through 6.04, are accurate? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "The Addendum does not confer, grant or authorize rights, privileges or obligations on any persons other than the Contractor, CGA, CJA where applicable, CSA and FBI." },
+        { "id": "b", "text": "The appended Agreement may contain terms and conditions that impose more stringent requirements upon the Contractor." },
+        { "id": "c", "text": "The Addendum may only be modified by the FBI, and the parties may not modify it without the FBI's consent." },
+        { "id": "d", "text": "Because the Addendum sets the federal standard, a contract term stricter than the Addendum is unenforceable against the Contractor." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "6.03 describes the Addendum as a minimum basis that augments the CJIS Security Policy, and states that there may be terms and conditions of the appended Agreement which impose more stringent requirements upon the Contractor. That makes option d the inversion to watch for: it reads a floor as a ceiling, and 6.04 does not rescue it because 6.04 protects the Addendum's own text, not the agreement the Addendum is attached to. Option a is 6.01's closed list of parties, which is why a vendor cannot argue the Addendum gives it rights against a third party, and why subcontractors appear only in the 1999 preamble rather than in a numbered clause. Option c is 6.04, the clause that ends a redline negotiation.",
+      "citation": "p. 468"
+    },
+    {
+      "id": "q8-enforcement",
+      "prompt": "No bracketed priority marking appears anywhere in Appendix H. What follows for enforcement?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Unmarked material falls into the zero-cycle and is not sanctionable until after 2027-09-30." },
+        { "id": "b", "text": "It is contract text rather than policy, so it is enforced only through the contract and never at audit." },
+        { "id": "c", "text": "It is unmarked non-modernized text, treated as an existing requirement, and it remains auditable and sanctionable now." },
+        { "id": "d", "text": "It binds only Contractors, so a Contracting Government Agency cannot be assessed against it." }
+      ],
+      "correct": ["c"],
+      "explanation": "Absence of a marking is the strongest status in this document rather than the weakest, and the rule is set out in §1.4 and covered in module 01. Option a inverts it, which is the single most damaging misreading of the priority system. Option b is tempting because Appendix H genuinely is drafted as contract text, but 2.01 makes the signed acknowledgments available for audit purposes and 5.01 gives the FBI a final audit of the Contractor's systems, so the audit route is written into the instrument. Option d ignores that 2.00 and 4.01 place their duties on the CGA, not on the Contractor.",
+      "citation": "pp. 462-469"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+---
+title: 'Appendix A: the definitions that set the reach of everything else'
+shortTitle: 'Terms and Definitions'
+order: 24
+part: 'appendix'
+outlineRef: 'A'
+summary: >-
+  Appendix A requires nothing and changes the reach of almost everything. The entries that
+  decide which agencies are in scope, what counts as secure, who may escort, and which
+  devices a control addresses, plus the pairs that look interchangeable and are not.
+pdfPages: { start: 296, end: 312 }
+covers: ['Criminal Justice Agency', 'Noncriminal Justice Agency', 'Administration of Criminal Justice', 'Authorized Recipient', 'Authorized User/Personnel', 'Dissemination', 'Secondary Dissemination', 'Outsourcing', 'Outsourcing Standard', 'Physically Secure Location', 'Criminal Justice Conveyance', 'Escort', 'Virtual Escort', 'Agency Controlled Mobile Device', 'Agency Issued Mobile Device', 'Mobile Device', 'Property Data']
+enforcement: 'definitional'
+readingMinutes: 11
+objectives:
+  - Explain why an appendix that states no requirement still changes which requirements apply to you.
+  - Apply the two-part Criminal Justice Agency test and place an agency in the right NCJA subcategory.
+  - Distinguish Authorized Recipient from recipient-by-agreement, and dissemination from secondary dissemination.
+  - Say what makes a location physically secure, who may escort, and why a camera cannot.
+  - Separate agency controlled from agency issued, and state which personally owned devices a control reaches.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Appendix A requires nothing. It carries no priority marking, no "shall", and no entry in it
+can stand as a finding, which is why readers treat it as a lookup table. That is expensive.
+Every requirement in the policy is written in this vocabulary, so an entry here decides
+whether a control reaches you: narrow "physically secure location" and you have narrowed
+<ControlId id="PE-3" /> without editing a word of it.
+
+The site already holds all 179 terms as searchable data and as hover definitions, so this
+module does not list them. It covers the ones that bite, and two patterns account for most
+of the damage. The first is the **multi-element test**: an entry that reads like a
+description is often a conjunction, and every element has to hold. The second is the
+**attached condition**, a clause that narrows or widens a class after defining it ("when
+accompanied by", "during operational periods", "can be agency issued or BYOD"). The
+condition is the operative part, and the part a local paraphrase drops.
+
+## Who counts as a criminal justice agency
+
+A Criminal Justice Agency is the courts, a governmental agency, or any subunit of a
+governmental agency which performs the administration of criminal justice pursuant to a
+statute or executive order, and which allocates a substantial part of its annual budget to
+the administration of criminal justice. State and federal Inspectors General Offices are
+included. <Cite page={300} section="CJA" />
+
+A Noncriminal Justice Agency is a governmental agency, or any subunit, that provides
+services primarily for purposes other than the administration of criminal justice, with
+employment suitability, licensing and national security clearances among the examples.
+<Cite page={307} section="NCJA" /> Three subcategories follow, all on one axis: an agency
+"whose charter does not include the responsibility to administer criminal justice, but may
+have a need to process CJI". The examples given are a state government's central IT
+organization (Government), a local bank (Private), and a county school board using CHRI in
+hiring (Public). <Cite page={307} />
+
+<Callout type="trap" title="Function plus budget, not the flavour of the work">
+The CJA test has two elements and both are required: administration of criminal justice
+performed **under a statute or executive order**, and **a substantial part of the annual
+budget** allocated to it. An agency doing criminal justice work on the side fails the
+second element.
+
+The NCJA subcategories turn on something else again, the agency's **charter**. That is why
+the state IT shop running the police department's servers is an NCJA (Government) even
+though CJI passes through its hands daily. The Management Control Agreement exists for this
+arrangement, and its entry says the agreement must preserve the CJA's authority over all
+aspects of <ControlId id="§3.2.2" />. <Cite page={306} section="MCA" />
+</Callout>
+
+## Administration of criminal justice is the hinge term
+
+That phrase sits inside the CJA test, the NCJA definition, Outsourcing and Contractor, so
+its scope propagates. It lists detection, apprehension, detention, pretrial release,
+post-trial release, prosecution, adjudication, correctional supervision and rehabilitation,
+then adds criminal identification activities, the collection, storage and dissemination of
+criminal history record information, and criminal justice employment. <Cite page={296} />
+
+It then extends to crime prevention programs, but on a condition with two halves: access to
+CHRI is limited to law enforcement agencies for law enforcement programs (the example given
+is a record check on a Neighborhood Watch or "safe house" participant), **and** the result
+of such checks will not be disseminated outside the law enforcement agency.
+<Cite page={296} /> Share that outcome with the program organiser and the activity stops
+being administration of criminal justice, which moves the access underneath it onto
+different footing.
+
+## Authorized Recipient is a legal status, not a working relationship
+
+An Authorized Recipient is one of three things: a criminal justice agency or federal agency
+authorized to receive CHRI pursuant to federal statute or executive order; a
+nongovernmental entity so authorized to receive CHRI for noncriminal justice purposes; or a
+government agency authorized by federal statute or executive order, or by state statute
+approved by the United States Attorney General, for those same purposes.
+<Cite page={297} section="AR" /> Every branch is grounded in a statute or an executive
+order. None is "an agency we have an agreement with" or "a law enforcement agency that
+asked".
+
+<Callout type="trap" title="Dissemination and secondary dissemination are not degrees of one thing">
+Dissemination is the transmission or distribution of CJI to Authorized Recipients **within
+an agency**. <Cite page={301} /> Secondary dissemination is the promulgation of CJI from a
+releasing agency to an authorized recipient agency **when the recipient agency has not been
+previously identified in a formal information exchange agreement**. <Cite page={309} />
+
+The trigger for the second is the absence of a prior agreement, not the sensitivity of the
+record and not whether the recipient is law enforcement. Two agencies equally entitled to
+the data can still produce one, because the definition turns on paperwork that already
+existed.
+</Callout>
+
+## Outsourcing, and the Outsourcing Standard, are different objects
+
+Outsourcing is the process of delegating in-house operations to a third party, and the
+policy's own illustration includes criminal justice functions performed by a city or county
+information technology department, not only by a vendor. <Cite page={308} /> The Outsourcing
+Standard, capitalised, is a specific named instrument: the National Crime Prevention and
+Privacy Compact Council's uniform standards and processes for the interstate and
+Federal-State exchange of criminal history records **for noncriminal justice purposes**.
+<Cite page={308} />
+
+<Callout type="trap" title="One is an activity, the other is a document with a scope limit">
+Reading "Outsourcing Standard" as "the standard that applies when you outsource" cites a
+national instrument at an arrangement it does not govern, because the entry limits it to
+noncriminal justice exchange. The appendix also ties a named duty to the document: the
+Authorized Recipient Security Officer is appointed by the AR to ensure the Channeler (the
+FBI approved contractor that acts as an "expediter" for fingerprint submissions, not a user
+of the results) adheres to the CJISSECPOL and the Outsourcing Standard, and to verify
+completion of annual Security Awareness Training. <Cite page={297} to={298} />
+</Callout>
+
+## What makes a location physically secure
+
+<Callout type="source" title="Physically Secure Location, A-14">
+"A facility, a criminal justice conveyance, or an area, a room, or a group of rooms, within
+a facility with both the physical and personnel security controls sufficient to protect CJI
+and associated information systems." <Cite page={309} />
+</Callout>
+
+Two things follow. The controls must be **both** physical and personnel, so a locked room
+served by unvetted cleaning staff does not qualify however good the door is. And a vehicle
+sits inside the definition rather than beside it: a criminal justice conveyance is any
+enclosed mobile vehicle used for criminal justice activities with the capability to comply,
+during operational periods, with <ControlId id="PE-3" />. <Cite page={300} /> Appendix A
+defines no "controlled area", so where you meet that phrase elsewhere, this appendix has
+not fixed its meaning.
+
+## An escort is a person, and a camera is not one
+
+An Escort is authorized personnel who accompany a visitor at all times while within a
+physically secure location, and the entry forecloses the obvious substitute: "The use of
+cameras or other electronic means used to monitor a physically secure location does not
+constitute an escort." <Cite page={302} /> A Virtual Escort is a different object with a
+different test: authorized personnel who actively monitor a remote maintenance session on
+CJI-processing systems, where "the escort must have the ability to end the session at any
+time deemed necessary". <Cite page={312} />
+
+<Callout type="trap" title="Three ways these two get confused">
+**Watching is not escorting.** A camera feed is excluded by name from the physical
+definition, and the virtual one needs active monitoring plus the power to terminate.
+Someone observing a vendor's remote session with no ability to cut it off leaves that
+session unescorted.
+
+**A virtual escort does not cover a visitor in the room.** That entry is about remote
+maintenance sessions, which is why it pairs with <ControlId id="MA-4" />.
+
+**Both require authorized personnel**, also defined: individuals appropriately vetted
+through a national fingerprint-based record check who have been granted access to CJI.
+<Cite page={297} /> An unvetted employee cannot be an escort of either kind.
+</Callout>
+
+## Controlled, issued, and what counts as mobile at all
+
+An Agency Controlled Mobile Device is centrally managed by an agency for the purpose of
+securing the device for potential access to CJI, and the entry says plainly that it "can be
+agency issued or BYOD (personally owned)". An Agency Issued Mobile Device is owned by the
+agency and issued to an individual, centrally managed for the same purpose, and "is not
+BYOD (personally owned)". <Cite page={296} />
+
+<Callout type="trap" title="Ownership and control are separate axes">
+Every agency issued device is agency controlled. The reverse does not hold. A requirement
+addressed to an **agency controlled** device reaches the employee's personal phone once it
+is enrolled in central management; one addressed to an **agency issued** device does not.
+Sorting a fleet by who paid for the hardware gets that first case wrong every time.
+</Callout>
+
+The base term is broader than expected. A Mobile Device is "any portable device used to
+access CJI via a wireless connection (e.g., cellular, Wi-Fi, Bluetooth, etc.)", so the
+class turns on how the device reaches CJI, not on its shape or operating system.
+<Cite page={306} /> The appendix then puts laptops inside that class outright, defining
+them as mobile devices with a full-featured operating system. <Cite page={305} />
+
+## Where the entries pull against each other
+
+The Appendix A definition of Criminal Justice Information keeps the familiar condition on
+property, listing "property (when accompanied by any personally identifiable information)"
+among the data it covers. <Cite page={300} /> The separate entry for Property Data drops the
+condition and reads as information about vehicles and property associated with a crime.
+<Cite page={309} />
+
+Use the conditional wording, which is the one the policy's scope section also prints, as
+covered in [CJI, CHRI and PII](/modules/03-cji-chri-and-pii). Note what the condition rests
+on: PII is information that distinguishes or traces an identity "alone or when combined
+with other personal or identifying information which is linked or linkable to a specific
+individual". <Cite page={308} /> That is a test about context: whether a plate number is
+CJI can change when a second field sits beside it.
+
+The CHRI entry carries a narrowing that is missed in the other direction. After describing
+arrests, detentions, charges and any disposition arising from them, it adds that the term
+"does not include identification information such as fingerprint records if such
+information does not indicate the individual's involvement with the criminal justice
+system". <Cite page={299} to={300} /> A fingerprint record is biometric data and biometric
+data is CJI, but neither fact makes it CHRI.
+
+## Two questions to carry out of here
+
+1. **Does this term set a test?** Where an entry joins clauses with "and", check both.
+2. **Which word is doing the work?** Charter, budget, statute, prior agreement, central
+   management. It is rarely the word in the term's own name.

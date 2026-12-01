@@ -1,0 +1,119 @@
+{
+  "module": "23-mobile-devices",
+  "title": "Quiz: Mobile Devices",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-voice-exemption",
+      "prompt": "§5.20.1.2.2 says a cellular device used to transmit CJI via voice is exempt. Exempt from what?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "From Policy Area 20 entirely, for as long as the device is used only for calls." },
+        { "id": "b", "text": "From the encryption and authentication requirements." },
+        { "id": "c", "text": "From advanced authentication, but not from encryption." },
+        { "id": "d", "text": "From the MDM requirement in §5.20.2." }
+      ],
+      "correct": ["b"],
+      "explanation": "The subsection is one sentence and it names two requirement sets, encryption and authentication, against one activity: transmitting CJI via voice. Option a is the common misreading, and it is tempting because the exemption is written about a device rather than a message; the same handset is still a wireless device under §5.20.3, which requires local device authentication, encryption of all CJI resident on the device and erasure of cached authenticators at session termination. Options c and d each pick a plausible subset or a nearby requirement, but neither matches the two sets the text actually names.",
+      "citation": "p. 290"
+    },
+    {
+      "id": "q2-abroad-inspection",
+      "prompt": "A device is authorized to access CJI during a two-week assignment outside the U.S. What does §5.20.1.2.1 require?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "An inspection prior to deployment outside the U.S." },
+        { "id": "b", "text": "An inspection after return, since that is when carrier modification would show." },
+        { "id": "c", "text": "An inspection prior to and after deployment outside the U.S." },
+        { "id": "d", "text": "CSO approval before the device leaves, after which no inspection is required." }
+      ],
+      "correct": ["c"],
+      "explanation": "The sentence is 'prior to and after deployment outside of the U.S.', which is two inspections per trip, each confirming that all controls are in place and functioning properly in accordance with the agency's policies. Options a and b are each half of the requirement, and a is the half most agencies actually perform, which is the problem: the subsection's stated threat is that internal functions may be modified or compromised by the cellular carrier during international use, so the pre-trip check runs at the only point where nothing could have changed yet. Option d imports the CSO, who appears elsewhere in §5.20 but not here.",
+      "citation": "p. 290"
+    },
+    {
+      "id": "q3-mdm-controls",
+      "prompt": "Which of these are among the controls §5.20.2 requires a centrally administered MDM to perform? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Detection of \"rooted\" and \"jailbroken\" devices." },
+        { "id": "b", "text": "Prevention of unpatched devices from accessing CJI or CJI systems." },
+        { "id": "c", "text": "Automatic device wiping after a specified number of failed access attempts." },
+        { "id": "d", "text": "Recording and retaining the content of voice calls made from the device." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Options a, b and c are items (d), (j) and (k) of the eleven lettered controls. Option d is invented and is tempting only because audit and retention duties exist elsewhere in the policy; §5.20 says nothing of the kind, and §5.20.1.2.2 points the other way by exempting voice transmission from encryption and authentication. The list is introduced with 'at least the following', so the eleven are a floor rather than a scoring rubric: an MDM that performs nine of them has not partially met the control.",
+      "citation": "p. 291"
+    },
+    {
+      "id": "q4-indirect-determination",
+      "prompt": "An agency concludes that its access is indirect and therefore that §5.20.2 does not require it to run an MDM. What does the EXCEPTION in §5.20.2 say about that conclusion?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "It stands, provided the agency documents the analysis and reviews it annually." },
+        { "id": "b", "text": "It stands only if the agency has no limited-feature devices at all." },
+        { "id": "c", "text": "The CSO will make the final determination of whether access is considered indirect." },
+        { "id": "d", "text": "The exception was withdrawn and an MDM is required in every case." }
+      ],
+      "correct": ["c"],
+      "explanation": "The exception closes by assigning the decision: 'The CSO will make the final determination of whether access is considered indirect.' The agency's own analysis is an input, not a substitute. Option a is tempting because documenting and reviewing a decision is what good practice usually looks like, and it is exactly what leaves an agency running without an MDM on an unratified reading. Option d overcorrects: the exception is real, and it applies when CJI is received from an information system that provides no capability to conduct transactional activities on state and national repositories, applications or services. Note the duty that survives either way, that it remains incumbent on the authorized agency to ensure CJI is delivered to the appropriate requesting agency or individual.",
+      "citation": "p. 291"
+    },
+    {
+      "id": "q5-rooted-devices",
+      "prompt": "An MDM flags a jailbroken device in the fleet. Under §5.20.2, what is the position of that device with respect to CJI?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "It may continue processing CJI while remediation is scheduled, since detection is the required control." },
+        { "id": "b", "text": "It shall not be used to process, store, or transmit CJI data at any time." },
+        { "id": "c", "text": "It may be used for voice transmission of CJI only." },
+        { "id": "d", "text": "It is acceptable if folder or disk level encryption is enforced on it." }
+      ],
+      "correct": ["b"],
+      "explanation": "The prohibition is flat and sits above the MDM list rather than inside it: devices with any unauthorized changes, including but not limited to being rooted or jailbroken, shall not be used to process, store, or transmit CJI data at any time. Option a reads detection, which is item (d) of the MDM list, as though it were the whole obligation; detection and prohibition are two separate duties, and finding the device does not discharge the second. Option c misapplies the §5.20.1.2.2 voice exemption, which lifts encryption and authentication requirements and does not revive a barred device. Option d offers a compensating measure the text does not allow here.",
+      "citation": "p. 291"
+    },
+    {
+      "id": "q6-compensating-controls",
+      "prompt": "Which of these are required of CSO approved compensating controls under §5.20.7.2.1? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "MDM shall be implemented per §5.20.2 before CSOs consider approval." },
+        { "id": "b", "text": "They shall not rely upon the existing requirements for AA as compensating controls." },
+        { "id": "c", "text": "They shall expire upon the CSO approved date or when a compliant AA solution is implemented." },
+        { "id": "d", "text": "They shall not rely upon any existing requirement, only on newly built controls." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Options a, b and c are each stated in the subsection, along with meeting the intent of the AA requirement and providing a similar level of protection. Option d is the near-miss of option b and is the misreading the next sentence corrects: compensating controls may rely upon other, non-AA, existing requirements and may be combined with new controls. Existing controls are usable; the AA requirements themselves are not, which is why a partially implemented AA arrangement submitted as the compensating control is the proposal that fails. The route is also limited to agency-issued smartphones and tablets with limited-feature operating systems.",
+      "citation": "p. 294"
+    },
+    {
+      "id": "q7-device-certificates",
+      "prompt": "A device certificate is installed on each agency-issued tablet. What does §5.20.7.3 say this proves?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "It satisfies advanced authentication, because the certificate is unique to the device." },
+        { "id": "b", "text": "Nothing at all; device certificates have no role in the policy's scheme." },
+        { "id": "c", "text": "A certificate alone shall not be considered valid proof that the device is being operated by an authorized user." },
+        { "id": "d", "text": "It satisfies local device authentication under §5.20.7.1." }
+      ],
+      "correct": ["c"],
+      "explanation": "The subsection grants the certificate value and then draws the line precisely: it may provide a critical layer of device identification or authentication in a larger scheme, but alone it is not valid proof that an authorized user is operating the device. Option a is the error the sentence exists to prevent, and it is tempting because uniqueness feels like identity. Option b overcorrects: device certificates are a named minimum control inside the CSO approved compensating controls package. Option d confuses the two: §5.20.7.1 requires local device authentication to unlock the device, with an authenticator meeting the IA requirements. Where keys are used in lieu of compensating controls for AA, they must additionally be protected against extraction, configured for remote wipe or self-deletion after unsuccessful attempts, and unlocked by a secure authenticator such as a password or PIN.",
+      "citation": "p. 294"
+    },
+    {
+      "id": "q8-enforcement",
+      "prompt": "No bracketed priority marking appears anywhere in §5.20 across pp. 289-295. What follows for enforcement?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Unmarked material defaults to the zero-cycle and is not sanctionable until after 2027-09-30." },
+        { "id": "b", "text": "It is a non-modernized section, treated as an existing requirement, and remains auditable and sanctionable now." },
+        { "id": "c", "text": "It is descriptive technology background rather than requirement, so it is not audited." },
+        { "id": "d", "text": "It is sanctionable only for agencies that issue smartphones to their own staff." }
+      ],
+      "correct": ["b"],
+      "explanation": "Absence of a marking is the strongest status in this document, not the weakest: a section with no marking is non-modernized, which means it is an existing requirement that continues to be auditable and sanctionable. Option a inverts that rule and is the single most damaging misreading of the priority system. Option c is tempting because much of §5.20 does describe technology, Bluetooth and hotspots and operating system differences, but the 'shall' sentences sit inside that description: the eleven MDM controls, the monthly log review, the two inspections around travel abroad. Option d invents a scope limit the policy area does not contain.",
+      "citation": "pp. 289-295"
+    }
+  ]
+}

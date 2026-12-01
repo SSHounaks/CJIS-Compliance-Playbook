@@ -1,0 +1,220 @@
+---
+title: 'Appendix H: The Security Addendum'
+shortTitle: 'Security Addendum'
+order: 25
+part: 'appendix'
+outlineRef: 'H'
+summary: >-
+  The instrument a private contractor actually signs. Eight pages with their own clause
+  numbering, 1.00 through 6.05, two parties fixed by definition, and a set of duties that
+  readers assume run both ways and do not. Unmarked, so in force.
+pdfPages: { start: 462, end: 469 }
+covers: ['1.01', '1.02', '2.01', '3.01', '4.01', '4.02', '4.03', '5.01', '6.01', '6.02', '6.03', '6.04', '6.05']
+enforcement: 'existing'
+readingMinutes: 8
+objectives:
+  - Name the four parts of Appendix H and say which one an individual contractor employee signs.
+  - State what 2.01 puts on the Contracting Government Agency, and who keeps the signed acknowledgments.
+  - Explain what 3.01 binds the Contractor to, and why the policy version named in the preamble is not the whole clause.
+  - Say who must report a security violation, what the FBI reserves the right to do under 4.03, and what happens to CHRI records on termination.
+  - Give the limits set by 6.01, 6.03 and 6.04, and explain why 6.03 is a floor and not a ceiling.
+  - Say whether the Security Addendum sits in the zero-cycle.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Everywhere else in this document an agency adopts a policy. Appendix H is the part a private
+company signs: contract text, appended to and incorporated by reference in a
+government-private sector contract. <Cite page={465} /> It carries its own clause numbering,
+1.00 through 6.05, with no section marks and no control ids. <Cite page={467} to={468} />
+"Shall" appears inside the numbered clauses just twice, in 2.01 and 6.05; the operative
+verbs are "will", "must", "can" and "may only be".
+<Cite page={467} section="Addendum 2.01" /> <Cite page={468} section="Addendum 6.05" />
+
+## Four documents, and only one of them is the Addendum
+
+Appendix H lists its own contents: the legal authority, purpose and genesis of the Addendum
+(pages H-2 to H-4), an example of a contract addendum (H-5), the Security Addendum itself
+(H-6 to H-7), and the Security Addendum Certification page (H-8).
+<Cite page={462} section="Appendix H" /> The signatures differ across them. The example
+amendment on H-5 is executed by representatives of both contracting parties.
+<Cite page={466} /> The Certification page is signed by the individual contractor employee
+and by a contractor representative. <Cite page={469} /> The Addendum itself has no signature
+block.
+
+## Where the authority comes from
+
+Until mid-1999, 28 C.F.R. Part 20 subpart C and the NCIC policy paper approved December 6,
+1982 required criminal justice information to be managed and exchanged by a criminal justice
+agency, or by a noncriminal justice agency under its management control. The FBI then
+obtained Department of Justice approval for privatization under certain controlled
+circumstances and published a Notice of Proposed Rulemaking on May 10, 1999.
+<Cite page={463} /> The rule that followed, 28 C.F.R. §20.33(a)(3), lets CHRI reach a
+private contractor under a specific agreement that must incorporate a security addendum
+approved by the Attorney General: one that specifically authorizes access, limits use to the
+purposes for which the information is provided, ensures security and confidentiality,
+provides for sanctions, and contains such other provisions as the Attorney General may
+require. <Cite page={464} /> That power is exercised by the FBI Director or the Director's
+designee, and where functions are privatized the contractor's access is restricted to only
+that necessary to perform the privatized tasks, with no authority to access, modify, use or
+disseminate the data in any manner not expressly authorized by the government agency in
+consultation with the FBI. <Cite page={465} />
+
+## The two parties, and who is in scope
+
+<ControlId id="Addendum 1.01" /> defines the Contracting Government Agency (CGA) as the
+government agency, whether a Criminal Justice Agency or a Noncriminal Justice Agency, which
+enters into an agreement with a private contractor subject to the Addendum.
+<ControlId id="Addendum 1.02" /> defines the Contractor as a private business, organization
+or individual which has entered into an agreement for the administration of criminal justice
+with a CJA or an NCJA. <Cite page={467} section="Addendum 1.00" />
+
+The trigger is wider than procurement teams expect. The goal covers criminal justice
+systems either (1) under the control or management of a private entity, or (2) where
+connectivity to FBI CJIS Systems has been provided to one, so a connectivity-only vendor is
+in scope. The provisions reach all personnel, systems, networks and support facilities
+supporting or acting on behalf of the government agency, and the security program shall
+include consideration of personnel security, site security, system security, data security
+and technical security. <Cite page={467} />
+
+<Callout type="source" title="Adequate security, as the Addendum defines it">
+Adequate security is defined in Office of Management and Budget Circular A-130 as "security
+commensurate with the risk and magnitude of harm resulting from the loss, misuse, or
+unauthorized access to or modification of information."
+</Callout>
+
+## One clause each, and they are not mirror images
+
+<ControlId id="Addendum 2.01" /> puts the distribution duty on the government side. The CGA
+will ensure that each Contractor employee receives a copy of the Security Addendum and the
+CJIS Security Policy, and executes an acknowledgment of such receipt and of the contents of
+the Addendum, by hand or by digital signature. The signed acknowledgments shall remain in
+the possession of the CGA and available for audit purposes.
+<Cite page={467} section="Addendum 2.01" />
+
+<ControlId id="Addendum 3.01" /> is the Contractor's single clause: maintain a security
+program consistent with federal and state laws, regulations and standards, including the
+CJIS Security Policy in effect when the contract is executed and all subsequent versions, as
+well as with policies and standards established by the CJIS Advisory Policy Board.
+<Cite page={467} section="Addendum 3.01" />
+
+<Callout type="trap" title="Two asymmetries in four lines of text">
+**The acknowledgments live with the CGA.** A vendor that files signatures in its own HR
+system has not satisfied 2.01, which keeps them in the CGA's possession and available for
+audit. Obtaining them is the CGA's duty too, so a CGA waiting on the vendor is waiting on
+itself. <Cite page={467} section="Addendum 2.01" />
+
+**The policy version is not frozen at signature.** The preamble states the intent as a
+program consistent with the policy in effect when the contract is executed. 3.01 repeats
+that and adds three words: and all subsequent versions.
+<Cite page={467} section="Addendum 3.01" /> Quoting the preamble to argue the contract
+locked in a version omits the operative clause. Pair it with 6.04: the Contractor's
+obligations move forward with each release, while the instrument imposing them cannot be
+edited by either signatory.
+</Callout>
+
+## Security violations
+
+<ControlId id="Addendum 4.01" /> places the reporting duty on the CGA, which must report
+security violations to the CJIS Systems Officer (CSO) and the Director, FBI, along with
+indications of actions taken by the CGA and Contractor.
+<Cite page={468} section="Addendum 4.01" /> <ControlId id="Addendum 4.02" /> adds that
+security violations can justify termination of the appended agreement.
+<Cite page={468} section="Addendum 4.02" /> <ControlId id="Addendum 4.03" /> is what the FBI
+reserves upon notification. <Cite page={468} section="Addendum 4.03" />
+
+- **Investigate or decline to investigate** any report of unauthorized use. Declining is an
+  enumerated option, not an outcome.
+- **Suspend or terminate access and services, including telecommunications links.** The FBI
+  will provide the CSO with timely written notice of the suspension. Access and services will
+  be reinstated only after satisfactory assurances have been provided to the FBI by the CGA
+  and Contractor. Upon termination, the Contractor's records containing CHRI must be deleted
+  or returned to the CGA.
+
+<Callout type="trap" title="Every notice here runs between government parties">
+The Contractor is the subject of these clauses, not a correspondent in them. The CGA reports,
+the CSO and the Director receive, and the written notice of suspension goes to the CSO.
+<Cite page={468} section="Addendum 4.03" /> A contractor whose incident plan has it notifying
+the FBI has invented a step, and a CGA that treats the vendor's notification as discharging
+4.01 has skipped its own duty. Reinstatement is the one place both appear, and it needs
+assurances from each.
+</Callout>
+
+## The audit right outlives the agreement
+
+<ControlId id="Addendum 5.01" /> is one sentence: the FBI is authorized to perform a final
+audit of the Contractor's systems after termination of the Security Addendum.
+<Cite page={468} section="Addendum 5.01" /> Read with 4.03's disposition rule: the CHRI goes
+back or is deleted, and the systems that held it stay auditable afterwards. The 1999
+preamble says why: the addendum was to be "buttressed by ongoing audit programs of both the
+FBI and the sponsoring governmental agency". <Cite page={464} />
+
+## Scope and Authority cuts in both directions
+
+<ControlId id="Addendum 6.01" /> limits who the instrument reaches: it does not confer, grant
+or authorize any rights, privileges or obligations on any persons other than the Contractor,
+CGA, CJA where applicable, CSA and FBI. <Cite page={468} section="Addendum 6.01" /> Note what
+is missing: subcontractors appear once in Appendix H, in the 1999 preamble, and in no
+numbered clause. <Cite page={464} />
+
+<ControlId id="Addendum 6.02" /> incorporates four documents by reference and makes them part
+of the agreement: the Security Addendum, the NCIC 2000 Operating Manual, the CJIS Security
+Policy, and Title 28, Code of Federal Regulations, Part 20.
+<Cite page={468} section="Addendum 6.02" /> <ControlId id="Addendum 6.04" /> is the clause
+that ends redlining: the Addendum may only be modified by the FBI, and may not be modified by
+the parties to the appended Agreement without the FBI's consent. Notices go by First Class
+mail to the Information Security Officer, CJIS Division, FBI, Clarksburg, West Virginia.
+<Cite page={468} section="Addendum 6.04" />
+
+<Callout type="trap" title="6.03 is a floor, not a ceiling">
+The terms set out in the Addendum are not the parties' sole understanding. They augment the
+CJIS Security Policy to provide a minimum basis for the security of the system and contained
+information, and it is understood that there may be terms and conditions of the appended
+Agreement which impose more stringent requirements upon the Contractor.
+<Cite page={468} section="Addendum 6.03" /> So "this is the federal standard and our
+contract cannot ask for more" is backwards, and 6.04 does not rescue it: 6.04 protects the
+Addendum's own text, not the agreement it is attached to.
+</Callout>
+
+## The Certification page is personal
+
+H-8 is written in the first person. The signer certifies familiarity with the Security
+Addendum and its legal authority and purpose, the NCIC Operating Manual, the CJIS Security
+Policy and Title 28 C.F.R. Part 20, and agrees to be bound by them. Misuse is enumerated:
+accessing without authorization, exceeding authorization, accessing for an improper purpose,
+and using or re-disseminating information received under the contract for a purpose other
+than the one it envisioned. Accessing for an appropriate purpose and then re-using the
+information for another is also misuse. <Cite page={469} />
+
+<Callout type="source" title="Certification page, on compensation">
+"I further understand that the occurrence of misuse does not depend upon whether or not I
+receive additional compensation for such authorized activity. Such exposure for misuse
+includes, but is not limited to, suspension or loss of employment and prosecution for state
+and federal crimes."
+</Callout>
+
+The acquisition-side view, <ControlId id="SA-9" />, is in
+[module 19](/modules/19-system-and-services-acquisition); contractor screening,
+<ControlId id="PS-7" />, in [module 17](/modules/17-personnel-security).
+
+<Callout type="enforcement" title="The Addendum is sanctionable today">
+No priority marking appears anywhere in Appendix H. <Cite page={462} to={469} /> Under the
+marking rule in §1.4, covered in
+[How to read the policy](/modules/01-how-to-read-the-policy), unmarked non-modernized text is
+an existing requirement that remains auditable and sanctionable. Nothing in Appendix H sits
+in the zero-cycle, and 4.02 adds a consequence no marking carries: termination of the
+appended agreement. <Cite page={468} section="Addendum 4.02" />
+</Callout>
+
+## Four checks to leave with
+
+1. For every contractor with CJI access or CJIS connectivity, confirm the CGA holds a signed
+   acknowledgment per employee, not one corporate attestation.
+2. Confirm the contract binds the Contractor to the policy at execution **and all subsequent
+   versions**, matching 3.01 rather than the preamble.
+3. Name who inside the CGA reports a security violation to the CSO and the Director, FBI,
+   and check no incident plan hands that step to the vendor.
+4. Confirm the contract covers deletion or return of CHRI on termination, and that the
+   vendor knows the FBI may audit afterwards.

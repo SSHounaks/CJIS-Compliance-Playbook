@@ -92,8 +92,14 @@ const shortTitleOrTitle = title;
             <div class="col-span-2 sm:col-span-1">
               <dt class="eyebrow mb-1">Covers</dt>
               <dd class="flex flex-wrap gap-x-1.5 font-mono text-[0.78rem] tabular-nums text-[var(--text-subtle)]">
+                {/* Each item needs its own element, or flex gap has nothing to
+                    space: RefText yields bare text nodes for non-reference
+                    covers, which then render glued to the next comma. */}
                 {covers.slice(0, 4).map((c, i) => (
-                  <RefText text={i < Math.min(covers.length, 4) - 1 ? `${c},` : c} />
+                  <span>
+                    <RefText text={c} />
+                    {i < Math.min(covers.length, 4) - 1 && ','}
+                  </span>
                 ))}
                 {covers.length > 4 && <span>+{covers.length - 4}</span>}
               </dd>

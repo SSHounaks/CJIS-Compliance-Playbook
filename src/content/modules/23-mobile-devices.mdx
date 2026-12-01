@@ -1,0 +1,231 @@
+---
+title: 'Mobile Devices'
+shortTitle: 'Mobile devices'
+order: 23
+part: 'policy-area'
+outlineRef: '5.20'
+summary: >-
+  Policy Area 20, the last section of §5. A rooted device is barred outright, the MDM
+  exception is the CSO's call rather than yours, and the voice exemption lifts two named
+  requirement sets instead of putting phones out of scope. Seven pages, no control ids,
+  all of it in force.
+pdfPages: { start: 289, end: 295 }
+covers: ['5.20.1.2', '5.20.1.2.1', '5.20.1.2.2', '5.20.1.3', '5.20.1.4', '5.20.2', '5.20.3', '5.20.4', '5.20.4.1', '5.20.4.2', '5.20.4.3', '5.20.5', '5.20.6', '5.20.7', '5.20.7.1', '5.20.7.2', '5.20.7.2.1', '5.20.7.3']
+enforcement: 'existing'
+readingMinutes: 10
+objectives:
+  - State exactly what §5.20.1.2.2 exempts, and name requirements the same handset still carries.
+  - List the eleven MDM controls §5.20.2 requires, say which devices they are scoped to, and name who makes the final determination on the exception.
+  - Say how many inspections §5.20.1.2.1 requires around deployment outside the U.S., and when each happens.
+  - Name the four conditions CSO approved compensating controls must meet, and the one thing they may not rely on.
+  - Explain why a device certificate alone is not proof of an authorized user.
+  - Say whether any part of Policy Area 20 sits in the zero-cycle.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Policy Area 20 closes §5; the appendices open on the page after it. <Cite page={295} />
+Most of it describes technology rather than naming controls. Three of its sentences are
+absolute. Devices that have had any unauthorized changes made to them, including but not
+limited to being rooted or jailbroken, shall not be used to process, store, or transmit CJI
+data at any time. The CSO will make the final determination of whether access is considered
+indirect. <Cite page={291} section="§5.20.2" /> A device certificate alone shall not be
+considered valid proof that the device is being operated by an authorized user.
+<Cite page={294} section="§5.20.7.3" />
+
+## The voice exemption is two requirements, not a carve-out
+
+<Callout type="source" title="§5.20.1.2.2, in full">
+"Any cellular device used to transmit CJI via voice is exempt from the encryption and
+authentication requirements."
+</Callout>
+
+That is the whole subsection. <Cite page={290} section="§5.20.1.2.2" />
+
+<Callout type="trap" title="The exemption follows the transmission, not the handset">
+Read as a device exemption this appears to take phones off the compliance map. It names two
+requirement sets against one activity. The same handset remains a wireless device under
+<ControlId id="§5.20.3" />, which requires local device authentication, advanced
+authentication or CSO approved compensating controls, encryption of all CJI resident on the
+device, and erasure of cached authenticators when the session is terminated.
+<Cite page={291} to={292} section="§5.20.3" /> It stays inside the mobile incident reporting
+procedures of <ControlId id="§5.20.5" />. <Cite page={293} section="§5.20.5" />
+</Callout>
+
+## Abroad is inspected twice
+
+The reason is specific: internal functions may be modified or compromised by the cellular
+carrier during international use, because devices are intended to have parameters set by
+the provider, which the device considers "trusted".
+<Cite page={290} section="§5.20.1.2.1" />
+
+<Callout type="source" title="§5.20.1.2.1">
+"When devices are authorized to access CJI outside the U.S., agencies shall perform an
+inspection to ensure that all controls are in place and functioning properly in accordance
+with the agency's policies prior to and after deployment outside of the U.S."
+</Callout>
+
+<Callout type="trap" title="A pre-travel check satisfies half this sentence">
+"Prior to and after" is two inspections per trip, and the second matches the threat just
+described. Carrier modification happens abroad, so an agency that checks before departure
+and returns the device straight to service has inspected at the one point where nothing
+could have changed yet. <ControlId id="§5.20.5" /> reinforces it, listing "device loss or
+compromise outside the United States" as a reporting situation of its own.
+<Cite page={293} section="§5.20.5" />
+</Callout>
+
+## Hotspots, and the access points above them
+
+A mobile device approved to access or store CJI and allowed to act as a Wi-Fi hotspot shall
+be configured to enable encryption, change the default SSID so it does not identify the
+device make/model or agency ownership, create a wireless network password (pre-shared key),
+enable port filtering or blocking where present, and only allow connections from
+agency-controlled devices. <Cite page={290} section="§5.20.1.4" /> A note sends item 1 to
+System and Communications Protection (SC) encryption and item 3 to Identification and
+Authentication (IA), so neither is met at whatever the hotspot interface defaults to. The
+list then closes with an OR whose single alternative is an MDM providing the same security
+as those five items. <Cite page={290} to={291} section="§5.20.1.4" /> Five settings, or an
+MDM that delivers the same five. Not neither.
+
+The access point requirements on the same opening page carry a line routinely under-read:
+logs shall be reviewed on a recurring basis per local policy, and at a minimum, monthly.
+<Cite page={289} /> Local policy sets the cadence above that floor, never below it.
+
+## The MDM baseline, and who may waive it
+
+<ControlId id="§5.20.2" /> is scoped precisely: user agencies shall implement its controls
+when directly accessing CJI from devices running a limited-feature operating system.
+<Cite page={291} section="§5.20.2" /> There are two. CJI shall only be transferred between
+CJI authorized applications and storage areas of the device, and an MDM with centralized
+administration shall perform at least the following.
+
+- **a.** Remote locking of device
+- **b.** Remote wiping of device
+- **c.** Setting and locking device configuration
+- **d.** Detection of "rooted" and "jailbroken" devices
+- **e.** Enforcement of folder or disk level encryption
+- **f.** Application of mandatory policy settings on the device
+- **g.** Detection of unauthorized configurations
+- **h.** Detection of unauthorized software or applications
+- **i.** Ability to determine the location of agency-controlled devices
+- **j.** Prevention of unpatched devices from accessing CJI or CJI systems
+- **k.** Automatic device wiping after a specified number of failed access attempts
+
+<Callout type="trap" title="Three ways this clause gets quietly softened">
+**"At least the following."** The eleven are a floor, not a rubric. A product that performs
+nine has not met the control nine-elevenths of the way.
+
+**The exception describes the system, not your appetite.** An MDM is not required when
+receiving CJI from an indirect access information system, defined in the same sentence as
+one providing no capability to conduct transactional activities on state and national
+repositories, applications or services. <Cite page={291} section="§5.20.2" />
+
+**The determination is not yours.** The CSO makes it. An agency running without an MDM on
+the strength of its own reading has not met the exception.
+</Callout>
+
+The ban on rooted and jailbroken devices sits above that list, and detection of them is
+separately item (d). Two obligations, not one: detecting the device does not discharge the
+duty to keep it away from CJI, and lacking detection does not excuse the use.
+
+## Firewalls: two sections, two different sentences
+
+<ControlId id="§5.20.3" /> offers a choice: personal firewalls on full-featured operating
+system devices, or an MDM that facilitates firewall services at the agency level, and the
+same choice one item later for malicious code protection.
+<Cite page={292} section="§5.20.3" /> <ControlId id="§5.20.4.3" /> then states flatly that a
+personal firewall shall be employed on all mobile devices that have a full-feature operating
+system. <Cite page={292} section="§5.20.4.3" />
+
+<Callout type="trap" title="§5.20.4.3 does not repeat the MDM alternative">
+The alternative lives in <ControlId id="§5.20.3" /> and nowhere else, so an agency relying
+on it should expect to show the MDM genuinely provides firewall and anti-malware services,
+not that it is licensed. Take the firewall route and §5.20.4.3 fixes five activities:
+manage program access to the Internet, block unsolicited requests to connect to the user
+device, filter incoming traffic by IP address or protocol, filter by destination ports, and
+maintain an IP traffic log. <Cite page={292} to={293} section="§5.20.4.3" /> Note what its
+"shall" is scoped to. It names full-feature operating systems (i.e., laptops or tablets
+with Windows or Linux/Unix), so limited-feature devices were never inside it.
+<Cite page={293} section="§5.20.4.3" />
+</Callout>
+
+Patching is a monitoring duty rather than a push schedule, because an always-on connection
+cannot be guaranteed: agencies shall monitor mobile devices to ensure their patch and update
+state is current. <Cite page={292} section="§5.20.4.1" /> Agencies allowing smartphones and
+tablets to access CJI shall also have a process to approve specific software or
+applications. <Cite page={292} section="§5.20.4.2" />
+
+## Advanced authentication, and what may stand in for it
+
+Local device authentication shall be used to unlock the device, with an authenticator
+meeting the IA requirements. <Cite page={293} section="§5.20.7.1" /> Advanced authentication
+shall then be used when accessing CJI, unless the access is indirect as described in IA.
+<Cite page={294} section="§5.20.7.2" />
+
+CSO approved compensating controls are permitted in place of AA on agency-issued smartphones
+and tablets with limited-feature operating systems, as temporary measures for an agency that
+cannot meet a requirement due to legitimate technical or business constraints. Before CSOs
+consider approval, MDM shall be implemented per §5.20.2. The controls shall meet the intent
+of the AA requirement, provide a similar level of protection or security, not rely upon the
+existing requirements for AA as compensating controls, and expire upon the CSO approved date
+or when a compliant AA solution is implemented. <Cite page={294} section="§5.20.7.2.1" />
+
+<Callout type="trap" title="Condition 3 is the one proposals fail on">
+"Not rely upon the existing requirements for AA" reads like a ban on using any existing
+control, and the next sentence disproves that: compensating controls may rely upon other,
+non-AA, existing requirements and may be combined with new controls.
+<Cite page={294} section="§5.20.7.2.1" /> Existing controls are usable; the AA requirements
+themselves are not. An agency that submits its partially implemented AA arrangement has
+offered the thing it is meant to be compensating for.
+</Callout>
+
+Where certificates or cryptographic keys are used in lieu of compensating controls for AA,
+they shall be protected against extraction, configured for remote wipe on demand or
+self-deletion after a number of unsuccessful login or access attempts, and configured to use
+a secure authenticator (i.e., password, PIN) to unlock the key.
+<Cite page={294} section="§5.20.7.3" /> A certificate identifies the device, not the person
+holding it.
+
+## Incident response and access control, in miniature
+
+<ControlId id="§5.20.5" /> is additive: agencies shall develop additional or enhanced
+incident reporting and handling procedures for mobile device scenarios, covering loss of
+device control, total loss of device, device compromise, and device loss or compromise
+outside the United States. The first splits into four graded cases, the mildest being
+"device known to be locked, minimal duration of loss".
+<Cite page={293} section="§5.20.5" /> A locked phone out of sight for ten minutes and then
+recovered is on the list; most procedures begin at case two.
+<ControlId id="§5.20.6" /> then moves access control into the software: multiple user
+accounts are not generally supported on limited-feature mobile operating systems, so access
+control shall be accomplished by the application that accesses CJI.
+<Cite page={293} section="§5.20.6" />
+
+## Following a cross-reference out of §5.20
+
+Policy Area 20 points outward in two notations. Most pointers name a family: SI, IA and SC.
+<Cite page={291} to={292} section="§5.20.3" /> Two instead use a section number, "Section
+5.3 Incident Response" and "Section 5.5 Access Control".
+<Cite page={293} section="§5.20.5" /> Those numbers do not resolve in v6.1, where §5 runs
+Policy Area 1, the eighteen lettered control families, then Policy Area 20. Follow the
+family name beside the number: [Incident Response](/modules/12-incident-response) and
+[Access Control](/modules/05-access-control). Note too one pointer §5.20 never makes:
+<ControlId id="AC-19" /> sits in the AC family, and nothing on pp. 289–295 sends you there.
+
+<Callout type="enforcement" title="Policy Area 20 is sanctionable today">
+No bracketed priority marking appears anywhere in §5.20 across these pages.
+<Cite page={289} to={294} /> Under the marking rule in §1.4, covered in
+[module 1](/modules/01-how-to-read-the-policy), a section carrying no marking is a
+non-modernized section, treated as an existing requirement, and it continues to be auditable
+and sanctionable. That is the opposite of a section printed with `[Priority 2]`, which sits
+in the zero-cycle ending 2027-09-30. Every "shall" above binds now.
+</Callout>
+
+## Two checks to leave with
+
+1. For every limited-feature device directly accessing CJI, name the mechanism behind each
+   of the eleven lettered MDM controls. If you rely on the exception, produce the CSO's
+   determination rather than your own.
+2. For every device authorized abroad, point to two inspection records per trip, and for
+   every compensating control, to an expiry date.
