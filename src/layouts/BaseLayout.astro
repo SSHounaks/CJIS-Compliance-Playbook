@@ -1,0 +1,141 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Nav from '@/components/Nav.astro';
+import { SITE, href } from '@/lib/site';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Omit the max-width wrapper for pages that manage their own layout. */
+  bare?: boolean;
+}
+
+const { title, description = SITE.tagline, bare = false } = Astro.props;
+const fullTitle = title === SITE.title ? title : `${title} — ${SITE.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={canonical.toString()} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta name="twitter:card" content="summary" />
+
+    <ClientRouter />
+
+    {/* Set the theme before first paint so there is no flash of the wrong one. */}
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('cjis-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {
+          /* no storage; fall back to the light default */
+        }
+      })();
+    </script>
+    <script is:inline>
+      // ClientRouter replaces <html>'s children but keeps the element, so the
+      // class survives navigation. Re-assert it anyway if a swap drops it.
+      document.addEventListener('astro:after-swap', () => {
+        try {
+          const saved = localStorage.getItem('cjis-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const dark = saved === 'dark' || (!saved && prefersDark);
+          document.documentElement.classList.toggle('dark', dark);
+        } catch {
+          /* no storage */
+        }
+      });
+    </script>
+  </head>
+
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only rounded-md bg-[var(--color-accent)] px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+    >
+      Skip to content
+    </a>
+
+    <Nav />
+
+    <main id="main" class="flex-1">
+      {
+        bare ? (
+          <slot />
+        ) : (
+          <div class="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+            <slot />
+          </div>
+        )
+      }
+    </main>
+
+    <footer class="mt-16 border-t border-[var(--color-rule)] bg-[var(--color-paper-sunk)]">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-9 text-[0.825rem] text-[var(--color-ink-faint)] sm:px-6 md:flex-row md:justify-between"
+      >
+        <div class="max-w-xl space-y-2">
+          <p class="font-medium text-[var(--color-ink-soft)]">
+            A study aid, not a compliance authority.
+          </p>
+          <p class="leading-relaxed">
+            Read the control text in the official PDF and confirm applicability with your CSA/ISO
+            before any compliance decision. Nothing here is legal advice, an audit report, or a
+            certification.
+          </p>
+          <p class="leading-relaxed">
+            Policy §1.5 states that CJISSECPOL v6.0 and later is publicly available and may be
+            posted and shared without restrictions.
+          </p>
+        </div>
+
+        <div class="space-y-1.5 md:text-right">
+          <p>
+            <a
+              href={SITE.policy.pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--color-accent)] underline underline-offset-2">Official PDF</a
+            >
+            <span class="mx-1.5 opacity-40">·</span>
+            <a
+              href={SITE.policy.resourceCenter}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--color-accent)] underline underline-offset-2"
+              >Resource Center</a
+            >
+            <span class="mx-1.5 opacity-40">·</span>
+            <a
+              href={SITE.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--color-accent)] underline underline-offset-2">Source</a
+            >
+          </p>
+          <p class="font-mono text-[0.75rem]">
+            {SITE.policy.name}, v{SITE.policy.version}, {SITE.policy.published}
+          </p>
+          <p class="font-mono text-[0.75rem] opacity-80">{SITE.policy.publisher}</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

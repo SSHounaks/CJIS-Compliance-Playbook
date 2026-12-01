@@ -1,0 +1,29 @@
+[tools]
+node = "24.23.0"
+bun = "1.4.5"
+
+[env]
+# Astro reads this for absolute URLs in the sitemap during local builds.
+SITE_URL = "https://sshounaks.github.io/CJIS-Compliance-Playbook"
+# Astro phones home with anonymous usage data unless this is set.
+ASTRO_TELEMETRY_DISABLED = "1"
+
+[tasks.install]
+description = "Install dependencies"
+run = "bun install"
+
+[tasks.dev]
+description = "Start the Astro dev server"
+run = "bun run astro dev"
+
+[tasks.build]
+description = "Production build (includes Pagefind index)"
+run = "bun run astro build"
+
+[tasks.preview]
+description = "Serve the production build locally"
+run = "bun run astro preview"
+
+[tasks.check]
+description = "Type-check and validate Astro components"
+run = "bun run astro check"

@@ -1,0 +1,292 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode, toggled on <html> by the inline theme script. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Paper / ink: a warm neutral base so long reading sessions stay comfortable. */
+  --color-paper: oklch(99% 0.004 95);
+  --color-paper-raised: oklch(100% 0 0);
+  --color-paper-sunk: oklch(96.5% 0.006 95);
+
+  --color-ink: oklch(23% 0.015 265);
+  --color-ink-soft: oklch(45% 0.015 265);
+  --color-ink-faint: oklch(62% 0.013 265);
+
+  --color-rule: oklch(90% 0.007 265);
+  --color-rule-strong: oklch(82% 0.01 265);
+
+  /* Single accent, used for interaction only -- never for decoration. */
+  --color-accent: oklch(50% 0.16 262);
+  --color-accent-hover: oklch(43% 0.17 262);
+  --color-accent-wash: oklch(96% 0.025 262);
+
+  /* Enforcement status. These carry meaning; see PriorityBadge. */
+  --color-inforce: oklch(52% 0.13 150);
+  --color-inforce-wash: oklch(96% 0.035 150);
+  --color-zerocycle: oklch(58% 0.02 265);
+  --color-zerocycle-wash: oklch(96% 0.008 265);
+  --color-caution: oklch(62% 0.15 68);
+  --color-caution-wash: oklch(96.5% 0.04 80);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, monospace;
+
+  --text-step--1: clamp(0.8rem, 0.17vw + 0.76rem, 0.89rem);
+  --text-step-0: clamp(1rem, 0.23vw + 0.94rem, 1.13rem);
+  --text-step-1: clamp(1.25rem, 0.45vw + 1.14rem, 1.58rem);
+  --text-step-2: clamp(1.56rem, 0.82vw + 1.36rem, 2.22rem);
+  --text-step-3: clamp(1.95rem, 1.4vw + 1.6rem, 3.11rem);
+
+  --radius-card: 0.625rem;
+}
+
+:root.dark {
+  --color-paper: oklch(17% 0.012 265);
+  --color-paper-raised: oklch(21% 0.014 265);
+  --color-paper-sunk: oklch(14% 0.01 265);
+
+  --color-ink: oklch(94% 0.006 265);
+  --color-ink-soft: oklch(76% 0.012 265);
+  --color-ink-faint: oklch(60% 0.013 265);
+
+  --color-rule: oklch(29% 0.014 265);
+  --color-rule-strong: oklch(38% 0.016 265);
+
+  --color-accent: oklch(76% 0.13 262);
+  --color-accent-hover: oklch(84% 0.11 262);
+  --color-accent-wash: oklch(27% 0.05 262);
+
+  --color-inforce: oklch(74% 0.14 150);
+  --color-inforce-wash: oklch(26% 0.05 150);
+  --color-zerocycle: oklch(66% 0.02 265);
+  --color-zerocycle-wash: oklch(25% 0.012 265);
+  --color-caution: oklch(80% 0.13 75);
+  --color-caution-wash: oklch(28% 0.05 70);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-step-0);
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-wash);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    /* Astro's view transitions honour this too, but be explicit. */
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}
+
+/*
+ * Long-form policy prose. Written by hand rather than via @tailwindcss/typography
+ * so the measure, rhythm and citation styling stay under our control.
+ */
+@layer components {
+  .prose-policy {
+    max-width: 68ch;
+  }
+
+  .prose-policy > * + * {
+    margin-block-start: 1.1em;
+  }
+
+  .prose-policy h2 {
+    font-family: var(--font-serif);
+    font-size: var(--text-step-2);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-block-start: 2.2em;
+    margin-block-end: 0.6em;
+    padding-block-end: 0.3em;
+    border-block-end: 1px solid var(--color-rule);
+  }
+
+  .prose-policy h3 {
+    font-family: var(--font-serif);
+    font-size: var(--text-step-1);
+    line-height: 1.3;
+    margin-block-start: 1.8em;
+    margin-block-end: 0.4em;
+  }
+
+  .prose-policy h4 {
+    font-size: var(--text-step-0);
+    font-weight: 650;
+    margin-block-start: 1.5em;
+    margin-block-end: 0.3em;
+  }
+
+  .prose-policy a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklch, var(--color-accent) 40%, transparent);
+  }
+
+  .prose-policy a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .prose-policy ul,
+  .prose-policy ol {
+    padding-inline-start: 1.4em;
+  }
+
+  .prose-policy ul {
+    list-style: disc;
+  }
+
+  .prose-policy ol {
+    list-style: decimal;
+  }
+
+  .prose-policy li + li {
+    margin-block-start: 0.4em;
+  }
+
+  .prose-policy li::marker {
+    color: var(--color-ink-faint);
+  }
+
+  .prose-policy strong {
+    font-weight: 650;
+  }
+
+  .prose-policy code:not(pre code) {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background-color: var(--color-paper-sunk);
+    border: 1px solid var(--color-rule);
+    border-radius: 0.3rem;
+    padding: 0.1em 0.35em;
+    white-space: nowrap;
+  }
+
+  .prose-policy pre {
+    background-color: var(--color-paper-sunk) !important;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    font-size: var(--text-step--1);
+    line-height: 1.6;
+  }
+
+  .prose-policy blockquote {
+    border-inline-start: 3px solid var(--color-rule-strong);
+    padding-inline-start: 1.1em;
+    color: var(--color-ink-soft);
+    font-style: italic;
+  }
+
+  .prose-policy table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-step--1);
+    display: block;
+    overflow-x: auto;
+  }
+
+  .prose-policy thead {
+    border-block-end: 2px solid var(--color-rule-strong);
+  }
+
+  .prose-policy th {
+    text-align: start;
+    font-weight: 650;
+    padding: 0.5em 0.8em 0.5em 0;
+    vertical-align: bottom;
+  }
+
+  .prose-policy td {
+    padding: 0.5em 0.8em 0.5em 0;
+    border-block-start: 1px solid var(--color-rule);
+    vertical-align: top;
+  }
+
+  .prose-policy hr {
+    border: 0;
+    border-block-start: 1px solid var(--color-rule);
+    margin-block: 2.5em;
+  }
+
+  /* Anchor links revealed on heading hover. */
+  .prose-policy :is(h2, h3, h4) > a.anchor {
+    opacity: 0;
+    margin-inline-start: 0.35em;
+    color: var(--color-ink-faint);
+    text-decoration: none;
+    font-weight: 400;
+    transition: opacity 120ms ease;
+  }
+
+  .prose-policy :is(h2, h3, h4):hover > a.anchor,
+  .prose-policy :is(h2, h3, h4) > a.anchor:focus-visible {
+    opacity: 1;
+  }
+}
+
+/* View transitions: a quick cross-fade, with the page title carried across. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-out 110ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in 180ms cubic-bezier(0, 0, 0.2, 1) 40ms backwards;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

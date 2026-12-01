@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ModuleCard from '@/components/ModuleCard.astro';
+import { SITE, href } from '@/lib/site';
+
+const modules = (await getCollection('modules')).sort((a, b) => a.data.order - b.data.order);
+const published = modules.filter((m) => !m.data.draft);
+const first = modules[0];
+
+const structure = [
+  { label: '§1–2', title: 'Introduction & approach', pages: '22–24' },
+  { label: '§3', title: 'Roles and responsibilities', pages: '25–30' },
+  { label: '§4', title: 'CJI, CHRI, NCIC files, PII', pages: '31–34' },
+  { label: '§5', title: '18 control families + Mobile', pages: '35–295' },
+  { label: 'A–I', title: 'Appendices', pages: '296–473' },
+];
+---
+
+<BaseLayout title={SITE.title}>
+  <section class="mx-auto max-w-3xl text-center">
+    <p
+      class="mb-4 font-mono text-[0.72rem] font-semibold tracking-[0.18em] text-[var(--color-ink-faint)] uppercase"
+    >
+      {SITE.policy.publisher}
+    </p>
+    <h1 class="font-serif text-[var(--text-step-3)] leading-[1.05] font-semibold tracking-tight text-balance">
+      The CJIS Security Policy v6.1, learned properly
+    </h1>
+    <p class="mx-auto mt-5 max-w-[58ch] text-[1.05rem] leading-relaxed text-[var(--color-ink-soft)]">
+      473 pages, 18 control families, and one enforcement nuance that decides what you actually have
+      to care about today. Module-by-module study guides, browser-graded quizzes, and a citation to
+      the exact PDF page behind every claim.
+    </p>
+
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      {
+        first && (
+          <a
+            href={href(`/modules/${first.id}`)}
+            class="rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-[0.92rem] font-medium text-white no-underline transition-colors hover:bg-[var(--color-accent-hover)]"
+          >
+            Start with module 01
+          </a>
+        )
+      }
+      <a
+        href={href('/modules')}
+        class="rounded-md border border-[var(--color-rule-strong)] px-5 py-2.5 text-[0.92rem] font-medium no-underline transition-colors hover:bg-[var(--color-paper-sunk)]"
+      >
+        Browse all modules
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-16" aria-labelledby="structure-heading">
+    <h2
+      id="structure-heading"
+      class="mb-4 font-mono text-[0.72rem] font-semibold tracking-wider text-[var(--color-ink-faint)] uppercase"
+    >
+      How the document is laid out
+    </h2>
+    <ol class="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-rule)] sm:grid-cols-5">
+      {
+        structure.map((s) => (
+          <li class="bg-[var(--color-paper-raised)] p-4">
+            <p class="font-mono text-[0.78rem] font-semibold text-[var(--color-accent)]">{s.label}</p>
+            <p class="mt-1.5 text-[0.875rem] leading-snug font-medium">{s.title}</p>
+            <p class="mt-1 font-mono text-[0.7rem] text-[var(--color-ink-faint)]">pp. {s.pages}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="mt-14 grid gap-4 md:grid-cols-2" aria-labelledby="orient-heading">
+    <h2 id="orient-heading" class="sr-only">Two things to know before reading</h2>
+
+    <div
+      class="rounded-[var(--radius-card)] border border-[var(--color-inforce)]/35 bg-[var(--color-inforce-wash)] p-5"
+    >
+      <p
+        class="mb-2 font-mono text-[0.7rem] font-semibold tracking-wider text-[var(--color-inforce)] uppercase"
+      >
+        Enforcement
+      </p>
+      <p class="text-[0.92rem] leading-relaxed">
+        Every control carries a priority marking. <strong>Existing</strong>{' '}and{' '}<strong
+          >Priority 1</strong
+        >{' '}are in force and assessed at audit.{' '}<strong
+          >Priority 2, 3 and 4 sit in a zero-cycle</strong
+        >{' '}running {SITE.zeroCycle.start} to {SITE.zeroCycle.end} — real requirements, but not yet
+        enforced. Knowing which is which is the single highest-value thing to take from the policy.
+      </p>
+    </div>
+
+    <div
+      class="rounded-[var(--radius-card)] border border-[var(--color-caution)]/35 bg-[var(--color-caution-wash)] p-5"
+    >
+      <p
+        class="mb-2 font-mono text-[0.7rem] font-semibold tracking-wider text-[var(--color-caution)] uppercase"
+      >
+        Proportion
+      </p>
+      <p class="text-[0.92rem] leading-relaxed">
+        <strong>Appendix G is 110 pages — about 23% of the document — and is non-normative.</strong
+        >{' '}It is best-practice guidance, not requirement. Meanwhile{' '}<strong
+          >Identification and Authentication runs 75 pages</strong
+        >, roughly 3.5× the next largest family, because it absorbed the NIST SP 800-63B
+        authenticator rules.
+      </p>
+    </div>
+  </section>
+
+  <section class="mt-16" aria-labelledby="modules-heading">
+    <div class="mb-5 flex items-baseline justify-between gap-4">
+      <h2 id="modules-heading" class="font-serif text-[var(--text-step-2)] font-semibold tracking-tight">
+        Modules
+      </h2>
+      <p class="font-mono text-[0.78rem] text-[var(--color-ink-faint)]">
+        {published.length} published{modules.length > published.length && ` · ${modules.length - published.length} draft`}
+      </p>
+    </div>
+
+    {
+      modules.length === 0 ? (
+        <p class="rounded-[var(--radius-card)] border border-dashed border-[var(--color-rule-strong)] p-10 text-center text-[0.9rem] text-[var(--color-ink-faint)]">
+          No modules yet.
+        </p>
+      ) : (
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {modules.map((m) => (
+            <ModuleCard
+              id={m.id}
+              title={m.data.shortTitle ?? m.data.title}
+              summary={m.data.summary}
+              order={m.data.order}
+              family={m.data.family}
+              enforcement={m.data.enforcement}
+              readingMinutes={m.data.readingMinutes}
+              pdfPages={m.data.pdfPages}
+              draft={m.data.draft}
+            />
+          ))}
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

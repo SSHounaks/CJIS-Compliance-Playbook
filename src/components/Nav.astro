@@ -1,0 +1,78 @@
+---
+import { href, SITE } from '@/lib/site';
+import Search from './Search.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const current = Astro.url.pathname.replace(/\/$/, '');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Glossary arrives with the Appendix A extraction; no dead links until then.
+const links = [
+  { label: 'Modules', path: '/modules' },
+  { label: 'Reference', path: '/reference' },
+];
+
+function isActive(path: string): boolean {
+  const full = `${base}${path}`;
+  return current === full || current.startsWith(`${full}/`);
+}
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-[var(--color-rule)] bg-[var(--color-paper)]/85 backdrop-blur-md"
+  transition:persist="site-header"
+>
+  <nav class="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6" aria-label="Primary">
+    <a
+      href={href('/')}
+      class="group flex shrink-0 items-baseline gap-2 no-underline"
+      aria-label={`${SITE.title} home`}
+    >
+      <span class="font-serif text-[1.05rem] leading-none font-semibold tracking-tight text-[var(--color-ink)]">
+        CJIS
+      </span>
+      <span class="hidden font-mono text-[0.68rem] tracking-wider text-[var(--color-ink-faint)] uppercase sm:inline">
+        v{SITE.policy.version} Playbook
+      </span>
+    </a>
+
+    <ul class="ml-2 flex items-center gap-1 text-[0.875rem]">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={href(l.path)}
+              aria-current={isActive(l.path) ? 'page' : undefined}
+              class:list={[
+                'rounded-md px-2.5 py-1.5 no-underline transition-colors',
+                isActive(l.path)
+                  ? 'bg-[var(--color-paper-sunk)] font-medium text-[var(--color-ink)]'
+                  : 'text-[var(--color-ink-soft)] hover:bg-[var(--color-paper-sunk)] hover:text-[var(--color-ink)]',
+              ]}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="ml-auto flex items-center gap-2">
+      <Search variant="trigger" />
+      <ThemeToggle />
+      <a
+        href={SITE.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden h-8 w-8 items-center justify-center rounded-md border border-[var(--color-rule)] text-[var(--color-ink-soft)] transition-colors hover:bg-[var(--color-paper-sunk)] hover:text-[var(--color-ink)] sm:inline-flex"
+        aria-label="Source repository on GitHub"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+          ></path>
+        </svg>
+      </a>
+    </div>
+  </nav>
+</header>
