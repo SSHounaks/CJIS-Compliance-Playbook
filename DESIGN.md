@@ -1,0 +1,299 @@
+# Design system
+
+How this site looks and why. Read this before changing any component.
+
+## 1. The diagnosis
+
+The first build was styled as a generic documentation site: centred hero, rounded cards,
+uppercase monospace micro-labels, a single accent colour applied decoratively. It worked,
+and it had no identity. Three specific failures:
+
+**It was a category error.** The source is a 473-page federal instrument with its own
+numbering apparatus, its own enforcement semantics, and heavy internal cross-reference. It
+was presented like a product landing page.
+
+**There was no persistent wayfinding.** A reader on `/modules/01-...` could not see the
+shape of the document or where they sat inside it. For a 473-page text, that is the single
+most damaging omission.
+
+**The chrome carried no information.** Cards, borders and labels were decoration. Nothing
+in the visual language told you whether a control was enforceable today.
+
+## 2. Principles
+
+Five rules. Each is falsifiable: if a design decision violates one, it is wrong.
+
+1. **The apparatus is the identity.** Section marks (`§1.4`), control ids (`AC-2(5)`),
+   priority markings and page citations are what make this document unlike any other.
+   They get the distinctive typeface, the accent colour and consistent treatment
+   everywhere. We do not invent decorative motifs to compete with them.
+
+2. **Enforcement status is never more than one glance away.** Every control, module and
+   list row carries its status. A reader must never have to open something to learn
+   whether it binds them today.
+
+3. **Rules over boxes.** Depth comes from hairline rules, surface steps and typography,
+   not from rounded cards and drop shadows. Legal reference works in registers and
+   columns. Corner radius is 2px to 4px, never 10px.
+
+4. **Density is a feature.** This audience is scanning for a control, not being onboarded.
+   Prefer compact rows, tabular data and a visible hierarchy over generous whitespace and
+   hero sections.
+
+5. **Every claim is one click from its page.** Citations are interactive, always, and
+   styled consistently enough to be recognised mid-sentence.
+
+## 3. Identity
+
+The concept is **the instrument**: a working legal text, not a brochure about one.
+
+The closest reference points are legal research interfaces rather than developer
+documentation: the eCFR's hierarchical navigation, Cornell LII's treatment of
+cross-references as first-class objects, and the status-flag convention that Westlaw and
+Lexis use to tell a researcher at a glance whether an authority is still good law.
+
+That last one is the direct model for our priority markings. A reader of case law needs to
+know "is this still good law" before reading a word of it. A reader of CJISSECPOL needs to
+know "is this sanctionable today" before reading a word of it. Same problem, so we borrow
+the same solution: a persistent status flag, in a fixed position, with a fixed colour
+vocabulary.
+
+**Typeface: IBM Plex.** Self-hosted, three family members doing three jobs:
+
+| Family | Role | Why |
+| --- | --- | --- |
+| IBM Plex Serif | Body prose, headings | Institutional serif, designed for sustained reading. Signals "document" not "app". |
+| IBM Plex Sans | UI, navigation, labels, tables | Neutral, high legibility at small sizes. Stays out of the way. |
+| IBM Plex Mono | Control ids, section marks, citations, page numbers | Gives the apparatus a distinct voice. Tabular figures align in columns. |
+
+Plex was commissioned as a corporate typeface and reads as official without costume
+drama. The three members share metrics, so mixing them in one line (which we do constantly,
+in prose containing `AC-2`) does not look accidental.
+
+**Accent: brass.** Law-library gilt on dark leather, and a deliberate move away from the
+default documentation blue. Brass carries links, section marks, control ids and active
+navigation. It is the only hue used for interaction, so anything brass is actionable or is
+apparatus.
+
+## 4. Colour
+
+Dark is the primary theme and was designed first. Light is a faithful translation, not an
+afterthought.
+
+### Surface layering
+
+Taken from the [Atlassian elevation model](https://atlassian.design/foundations/elevation):
+in dark mode, depth is carried by **surface colour steps**, not by stronger shadows.
+Atlassian's own dark tokens step `DarkNeutral100 → 200 → 250` as elements rise, and pair
+each raised surface with a matching shadow rather than relying on shadow alone. We use four
+steps:
+
+| Token | Role |
+| --- | --- |
+| `--surface-sunken` | Page background behind content. Wells, code blocks, table headers. |
+| `--surface` | Default content surface. |
+| `--surface-raised` | Cards, popovers, the navigation rail. |
+| `--surface-overlay` | Search dialog, drawers. Paired with a shadow. |
+
+In dark these get progressively lighter. In light they are near-white and separation comes
+from `--border` instead. **Never simulate dark-mode elevation by darkening a shadow.**
+
+### Text
+
+Three weights of emphasis, matching Atlassian's `text` / `text.subtle` / `text.subtlest`
+structure:
+
+| Token | Use |
+| --- | --- |
+| `--text` | Body and headings. |
+| `--text-subtle` | Secondary prose, descriptions, table cells. |
+| `--text-subtlest` | Metadata, counts, timestamps, disabled. |
+
+Dark-mode text is a warm off-white, never `#fff`. Pure white on near-black causes halation
+and is tiring over a 9-minute read.
+
+### Status vocabulary
+
+Fixed meanings. These colours are never used decoratively.
+
+| Status | Meaning | Hue |
+| --- | --- | --- |
+| **In force** | Existing (v5.9 carryover) or Priority 1. Sanctionable today. | Green |
+| **Zero-cycle** | Priority 2 to 4. Real requirement, not yet sanctionable. Ends 2027-09-30. | Neutral slate |
+| **Advisory** | Non-normative. Appendix G. | Amber |
+| **Caution** | Common misreading, trap. | Red-orange |
+
+Status is never encoded by colour alone. Each flag carries a text label and a shape, so it
+survives greyscale and colour-vision deficiency.
+
+### Contrast floor
+
+Body text meets WCAG AA at 4.5:1 minimum against its surface. Large text and non-text
+indicators meet 3:1. Brass on dark surfaces was chosen at a lightness that clears 4.5:1;
+in light mode brass darkens substantially to hold the same floor.
+
+## 5. Typography
+
+The scale follows [Material 3's role-based thinking](https://m3.material.io/styles/typography/type-scale-tokens):
+name by role, not by size, so a component can change scale without renaming. M3's baseline
+also drives two ratios we adopt:
+
+- **Line height ~1.2 for display and headings, 1.4 to 1.5 for body.**
+- **Tracking tightens as size grows and loosens as size shrinks.** M3 tracks Display Large
+  at −0.25 and Label Medium at +0.5. We do the same: negative tracking on large headings,
+  positive on small caps and labels.
+- **Measure of 50 to 75 characters.** Our prose column is capped at 68ch.
+
+| Role | Size (fluid) | Line height | Family | Use |
+| --- | --- | --- | --- | --- |
+| `display` | 2.0 to 3.0rem | 1.08 | Serif | Page title only, once per page |
+| `headline` | 1.5 to 2.0rem | 1.15 | Serif | `h2` section openers |
+| `title` | 1.15 to 1.4rem | 1.25 | Serif | `h3` |
+| `subtitle` | 1.0 to 1.1rem | 1.35 | Sans 600 | `h4`, card titles |
+| `body` | 1.0 to 1.06rem | 1.65 | Serif | Prose |
+| `body-ui` | 0.9rem | 1.5 | Sans | Interface text, tables |
+| `label` | 0.8rem | 1.4 | Sans 500 | Buttons, nav, form labels |
+| `caption` | 0.75rem | 1.4 | Sans | Metadata |
+| `code` | 0.85em | inherit | Mono | Control ids, citations, inline code |
+
+Body prose is **serif**. This is the single biggest departure from the first build and the
+main reason the site now reads as a document. Interface text stays sans so that chrome and
+content are distinguishable at a glance.
+
+## 6. Shape, border, elevation
+
+- **Radius:** `2px` default, `4px` for larger containers, `999px` for status pills only.
+  Nothing else is pill-shaped.
+- **Border:** 1px hairline in `--border`. This is the primary separation device.
+- **Shadow:** used only on `--surface-overlay` (dialogs, drawers). Never on cards.
+- **Rules:** a 1px rule under an `h2` is the house pattern for sectioning prose. Side rules
+  mark callouts and blockquotes.
+
+## 7. Spacing and layout
+
+4px base grid, matching Atlassian's spacing scale.
+
+`--space-1: 4px` through `--space-12: 64px`, used via tokens only. No arbitrary pixel
+values in components.
+
+### App shell
+
+```
+┌──────────────────────────────────────────────────────────┐
+│ Header: wordmark · search · theme · source               │  56px, sticky
+├────────────┬─────────────────────────────┬───────────────┤
+│            │                             │               │
+│ Document   │  Content column             │  On this page │
+│ navigation │  max 68ch for prose         │  (lg and up)  │
+│ (rail)     │  full width for tables      │               │
+│ 260px      │                             │  200px        │
+│ sticky     │                             │  sticky       │
+│            │                             │               │
+└────────────┴─────────────────────────────┴───────────────┘
+```
+
+The **document navigation rail is permanent** at `lg` and above. It shows the whole
+instrument: the shell sections, the 18 control families grouped under §5, the policy areas,
+and the appendices, with the current location marked. Below `lg` it collapses into a drawer
+opened from the header.
+
+This is the principal fix for the first build. It is not optional chrome.
+
+## 8. Components
+
+### StatusFlag
+
+The Westlaw-flag analogue, and the most important component on the site.
+
+Fixed layout: a 3px vertical bar in the status hue, then the label in Plex Mono small caps.
+Always the same position within its parent. Four variants, mapped to the status vocabulary
+above. Carries a `title` with the full explanation including the zero-cycle end date.
+
+### Cite
+
+Inline, mid-sentence. Monospace, brass, underlined on hover, carrying an external-link
+affordance. Renders `§4.1` and `p. 23` as one unit where both are known. Deep-links into
+the official PDF at the page. Marked `data-pagefind-ignore` so citations do not pollute
+search results.
+
+### ControlId
+
+`AC-2(5)`. Monospace, brass, no underline, non-interactive by default. Appears inline in
+prose and in tables. The consistency is the point: a reader should recognise a control id
+without reading it.
+
+### Callout
+
+Side-ruled, not boxed. No rounded card, no icon chrome. Four types matching the status
+vocabulary plus `source` for direct policy text. The type name appears as a small-caps sans
+label, not uppercase monospace.
+
+### NavRail
+
+Hierarchical, collapsible groups, current item marked with a brass left rule and raised
+surface. Shows a status flag per family so the enforcement picture is visible from the
+navigation itself.
+
+### Register
+
+The replacement for the card grid. A ruled list where each row is: order number, title,
+summary, status flag, page range. Scannable in a column, like a table of authorities.
+Cards are reserved for genuinely card-shaped content, which on this site is almost nothing.
+
+### Quiz
+
+Unchanged in behaviour, restyled: numbered rows, hairline separation, status colours reused
+for correct and incorrect so the vocabulary stays consistent.
+
+## 9. Motion
+
+Astro view transitions give a short cross-fade with a 6px rise. Durations: 110ms out, 180ms
+in. Nothing animates on first paint.
+
+Everything is wrapped in `prefers-reduced-motion`, including the `::view-transition-*`
+pseudo-elements, which are not covered by a blanket transition override and must be
+disabled explicitly.
+
+## 10. Accessibility
+
+- Visible focus ring on every interactive element, 2px brass with 2px offset.
+- Skip link to main content.
+- Navigation rail is a labelled `<nav>`; current page carries `aria-current="page"`.
+- Status is never colour-alone.
+- Search dialog traps focus and closes on Escape.
+- Headings are a single `h1` then strictly nested.
+- Tables use real `<th>` with scope, not styled divs.
+
+## 11. Writing style
+
+The design extends to the prose. These are enforced in review.
+
+**No em dashes.** Use a comma, a colon, parentheses, or two sentences. Em dashes in body
+copy are the clearest tell of machine-generated text and they undermine a document whose
+entire value is being trustworthy.
+
+En dashes are **correct and retained** in numeric ranges: `pp. 17–21`, `2024-10-01`. That is
+typography, not an affectation.
+
+Also banned:
+- Uppercase monospace micro-labels as section headers. Use a real heading.
+- "Delve", "leverage", "robust", "seamless", "comprehensive".
+- Hedging stacks: "it's worth noting that it may potentially".
+- Rhetorical triples where two items would do.
+
+Required:
+- Cite the page for every factual claim about the policy.
+- Name the trap. The most valuable sentence in any module is the one explaining what people
+  get wrong.
+- Say "sanctionable" where the policy says sanctionable. Do not soften its vocabulary.
+
+## 12. Sources
+
+- [Atlassian Design System: Elevation](https://atlassian.design/foundations/elevation),
+  for the surface-layering model and the rule against shadow-only depth in dark mode.
+- [Atlassian Design System: Tokens](https://atlassian.design/components/tokens/all-tokens),
+  for semantic token naming (`surface`, `text.subtle`, `border`) and the 4px spacing grid.
+- [Material 3: Type scale tokens](https://m3.material.io/styles/typography/type-scale-tokens),
+  for role-based type naming, the line-height ratios, and the inverse size-tracking
+  relationship.
+- [IBM Plex](https://www.ibm.com/plex/), typeface, OFL licensed, self-hosted.
