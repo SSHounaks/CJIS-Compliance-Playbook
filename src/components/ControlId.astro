@@ -1,0 +1,16 @@
+---
+interface Props {
+  /** A control id such as AC-2(5), or a section mark such as §1.4. */
+  id: string;
+  class?: string;
+}
+
+const { id, class: className = '' } = Astro.props;
+---
+
+{/* Non-interactive by default. Recognition is the point. DESIGN.md §8. */}
+<span
+  class={`ctrl font-mono text-[0.88em] font-medium tracking-[0.01em] whitespace-nowrap text-[var(--accent)] tabular-nums ${className}`}
+>
+  {id}
+</span>

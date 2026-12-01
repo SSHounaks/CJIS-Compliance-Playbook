@@ -1,0 +1,66 @@
+---
+import { href } from '@/lib/site';
+import StatusFlag from './StatusFlag.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  summary: string;
+  order: number;
+  family?: string;
+  enforcement: string;
+  readingMinutes: number;
+  pdfPages: { start: number; end: number };
+  draft?: boolean;
+}
+
+const { id, title, summary, order, family, enforcement, readingMinutes, pdfPages, draft } =
+  Astro.props;
+---
+
+{/* A ruled register row, not a card. DESIGN.md §8. */}
+<li class="group border-b border-[var(--border)] last:border-0">
+  <a
+    href={href(`/modules/${id}`)}
+    class="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-3 gap-y-1 py-4 no-underline transition-colors hover:bg-[var(--surface-raised)] sm:grid-cols-[2.5rem_1fr_auto] sm:px-2"
+  >
+    <span class="font-mono text-[0.78rem] tabular-nums text-[var(--text-subtlest)]">
+      {String(order).padStart(2, '0')}
+    </span>
+
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        {
+          family && (
+            <span class="font-mono text-[0.78rem] font-medium text-[var(--accent)]">{family}</span>
+          )
+        }
+        <h3
+          class="font-serif text-[1.02rem] leading-snug font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--accent)]"
+        >
+          {title}
+        </h3>
+        {
+          draft && (
+            <span class="eyebrow text-[var(--advisory)] not-italic">Draft</span>
+          )
+        }
+      </div>
+      <p class="mt-1 max-w-[62ch] font-serif text-[0.9rem] leading-relaxed text-[var(--text-subtle)]">
+        {summary}
+      </p>
+    </div>
+
+    <div
+      class="col-start-2 flex items-center gap-3 sm:col-start-3 sm:flex-col sm:items-end sm:gap-1.5"
+    >
+      <StatusFlag enforcement={enforcement} />
+      <span class="font-mono text-[0.7rem] whitespace-nowrap tabular-nums text-[var(--text-subtlest)]">
+        pp. {pdfPages.start}–{pdfPages.end}
+      </span>
+      <span class="font-mono text-[0.7rem] whitespace-nowrap tabular-nums text-[var(--text-subtlest)]">
+        {readingMinutes} min
+      </span>
+    </div>
+  </a>
+</li>

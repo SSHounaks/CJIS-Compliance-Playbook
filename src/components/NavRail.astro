@@ -1,0 +1,109 @@
+---
+import { href } from '@/lib/site';
+import { getOutline } from '@/lib/nav';
+
+interface Props {
+  /** Module id of the page currently being viewed, when on a module. */
+  currentModule?: string;
+  /** Top-level path for non-module pages, e.g. '/reference'. */
+  currentPath?: string;
+}
+
+const { currentModule, currentPath } = Astro.props;
+const groups = await getOutline();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const here = Astro.url.pathname.replace(/\/$/, '');
+
+const topLinks = [
+  { label: 'Overview', path: '/' },
+  { label: 'Reference', path: '/reference' },
+];
+
+const isTopActive = (p: string) =>
+  currentPath ? currentPath === p : here === `${base}${p}` || (p === '/' && here === base);
+---
+
+<nav class="flex flex-col gap-6 text-[var(--text-subtle)]" aria-label="Document">
+  <ul class="flex flex-col gap-px">
+    {
+      topLinks.map((l) => (
+        <li>
+          <a
+            href={href(l.path)}
+            aria-current={isTopActive(l.path) ? 'page' : undefined}
+            class:list={[
+              'block rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[0.85rem] no-underline transition-colors',
+              isTopActive(l.path)
+                ? 'bg-[var(--surface-raised)] font-medium text-[var(--text)]'
+                : 'hover:bg-[var(--surface-raised)] hover:text-[var(--text)]',
+            ]}
+          >
+            {l.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    groups.map((group) => (
+      <section>
+        <h2 class="eyebrow mb-1.5 px-2.5">{group.group}</h2>
+        <ul class="flex flex-col gap-px">
+          {group.items.map((item) => {
+            const active = item.moduleId !== undefined && item.moduleId === currentModule;
+            const written = item.moduleId !== undefined;
+
+            const inner = (
+              <>
+                <span
+                  class:list={[
+                    'w-[2.6rem] shrink-0 self-start pt-px font-mono text-[0.7rem] tabular-nums',
+                    active ? 'text-[var(--accent)]' : 'text-[var(--text-subtlest)]',
+                  ]}
+                >
+                  {item.ref}
+                </span>
+                <span class="min-w-0 flex-1 leading-snug">{item.label}</span>
+                {item.counts && (
+                  <span
+                    class="shrink-0 self-start pt-px font-mono text-[0.66rem] tabular-nums text-[var(--text-subtlest)]"
+                    title={`${item.counts.inForce} of ${item.counts.total} controls in force today`}
+                  >
+                    {item.counts.inForce}/{item.counts.total}
+                  </span>
+                )}
+              </>
+            );
+
+            return (
+              <li>
+                {written ? (
+                  <a
+                    href={href(`/modules/${item.moduleId}`)}
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'flex items-start gap-2 border-l-2 py-1.5 pr-2 pl-2 text-[0.82rem] no-underline transition-colors',
+                      active
+                        ? 'border-[var(--accent)] bg-[var(--surface-raised)] font-medium text-[var(--text)]'
+                        : 'border-transparent hover:border-[var(--border-strong)] hover:bg-[var(--surface-raised)] hover:text-[var(--text)]',
+                    ]}
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <span
+                    class="flex cursor-default items-start gap-2 border-l-2 border-transparent py-1.5 pr-2 pl-2 text-[0.82rem] text-[var(--text-subtlest)] opacity-55"
+                    title={`Not written yet. Source pages ${item.start} to ${item.end}.`}
+                  >
+                    {inner}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))
+  }
+</nav>

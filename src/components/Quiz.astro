@@ -1,5 +1,5 @@
 ---
-import PageCite from './PageCite.astro';
+import Cite from './Cite.astro';
 
 interface QuizOption {
   id: string;
@@ -25,14 +25,14 @@ interface Props {
 
 const { quizId, title, passingScore, questions } = Astro.props;
 
-// The answer key is needed client-side to grade without a server. This is a
-// study aid, not an exam -- there is nothing to protect by hiding it.
+// The key is needed client-side to grade without a server. This is a study aid,
+// not an exam, so there is nothing to protect by hiding it.
 const key = {
   passingScore,
   questions: questions.map((q) => ({ id: q.id, type: q.type, correct: q.correct })),
 };
 
-/** Parse 'p. 123' / 'pp. 12-19' out of a citation string so we can deep-link. */
+/** Parse 'p. 123' or 'pp. 12-19' out of a citation so we can deep-link. */
 function citationPages(citation: string): { page: number; to?: number } | null {
   const m = citation.match(/pp?\.\s*(\d+)(?:\s*[–-]\s*(\d+))?/);
   if (!m) return null;
@@ -40,121 +40,101 @@ function citationPages(citation: string): { page: number; to?: number } | null {
 }
 ---
 
-<section
-  class="not-prose"
-  data-quiz
-  data-quiz-id={quizId}
-  data-pagefind-ignore
-  aria-labelledby={`${quizId}-heading`}
->
+<section data-quiz data-quiz-id={quizId} data-pagefind-ignore aria-labelledby={`${quizId}-heading`}>
   <script type="application/json" data-quiz-key set:html={JSON.stringify(key)} />
 
-  <header class="mb-6">
-    <h2 id={`${quizId}-heading`} class="font-serif text-[var(--text-step-2)] leading-tight">
+  <header class="border-b border-[var(--border-strong)] pb-3">
+    <p class="eyebrow mb-2">Assessment</p>
+    <h1 id={`${quizId}-heading`} class="font-serif text-headline leading-tight font-semibold tracking-[-0.015em] text-[var(--text)]">
       {title}
-    </h2>
-    <p class="mt-1 text-[0.9rem] text-[var(--color-ink-faint)]">
-      {`${questions.length} ${questions.length === 1 ? 'question' : 'questions'}`} · {passingScore}%
-      to pass · answers are graded in your browser, nothing is sent anywhere
+    </h1>
+    <p class="mt-1.5 font-mono text-[0.8rem] tabular-nums text-[var(--text-subtlest)]">
+      {`${questions.length} ${questions.length === 1 ? 'question' : 'questions'}`} · {passingScore}% to pass · graded in your browser
     </p>
   </header>
 
-  <form data-quiz-form class="space-y-5">
-    {
-      questions.map((q, i) => {
-        const cite = citationPages(q.citation);
-        return (
-          <fieldset
-            class="rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-5"
-            data-question
-            data-question-id={q.id}
-            data-question-type={q.type}
-          >
-            <legend class="sr-only">{`Question ${i + 1}`}</legend>
+  <form data-quiz-form class="mt-2">
+    {questions.map((q, i) => {
+      const cite = citationPages(q.citation);
+      return (
+        <fieldset
+          class="border-b border-[var(--border)] py-6"
+          data-question
+          data-question-id={q.id}
+          data-question-type={q.type}
+        >
+          <legend class="sr-only">{`Question ${i + 1}`}</legend>
 
-            <div class="mb-3 flex items-baseline gap-2.5">
-              <span class="shrink-0 font-mono text-[0.75rem] font-semibold text-[var(--color-ink-faint)]">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <p class="font-medium">{q.prompt}</p>
+          <div class="flex gap-3">
+            <span class="w-6 shrink-0 pt-[0.15em] font-mono text-[0.78rem] font-medium tabular-nums text-[var(--text-subtlest)]">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="font-serif text-[1.02rem] leading-snug font-medium text-[var(--text)]">{q.prompt}</p>
+              {q.type === 'multiple' && (
+                <p class="eyebrow mt-1.5">Select all that apply</p>
+              )}
+
+              <div class="mt-3 space-y-px">
+                {q.options.map((opt) => (
+                  <label
+                    class="flex cursor-pointer items-start gap-2.5 border-l-2 border-transparent py-1.5 pl-2.5 transition-colors hover:bg-[var(--surface-raised)]"
+                    data-option
+                    data-option-id={opt.id}
+                  >
+                    <input
+                      type={q.type === 'multiple' ? 'checkbox' : 'radio'}
+                      name={q.id}
+                      value={opt.id}
+                      class="mt-[0.35em] shrink-0 accent-[var(--accent)]"
+                    />
+                    <span class="font-serif text-[0.95rem] leading-relaxed text-[var(--text-subtle)]">{opt.text}</span>
+                    <span class="ml-auto shrink-0 self-center font-mono text-[0.85rem] font-bold opacity-0" data-option-mark aria-hidden="true" />
+                  </label>
+                ))}
+              </div>
+
+              <div class="mt-3 hidden border-l-2 border-[var(--border-strong)] py-1 pl-3.5" data-explanation hidden>
+                <p class="eyebrow mb-1" data-verdict></p>
+                <p class="font-serif text-[0.92rem] leading-relaxed text-[var(--text-subtle)]">{q.explanation}</p>
+                <p class="mt-1.5">
+                  {cite ? (
+                    <Cite page={cite.page} to={cite.to} />
+                  ) : (
+                    <span class="font-mono text-[0.78rem] text-[var(--text-subtlest)]">{q.citation}</span>
+                  )}
+                </p>
+              </div>
             </div>
+          </div>
+        </fieldset>
+      );
+    })}
 
-            {q.type === 'multiple' && (
-              <p class="mb-2.5 ml-7 font-mono text-[0.7rem] tracking-wide text-[var(--color-ink-faint)] uppercase">
-                Select all that apply
-              </p>
-            )}
-
-            <div class="ml-7 space-y-1.5">
-              {q.options.map((opt) => (
-                <label
-                  class="flex cursor-pointer items-start gap-2.5 rounded-md border border-transparent px-2.5 py-1.5 transition-colors hover:bg-[var(--color-paper-sunk)]"
-                  data-option
-                  data-option-id={opt.id}
-                >
-                  <input
-                    type={q.type === 'multiple' ? 'checkbox' : 'radio'}
-                    name={q.id}
-                    value={opt.id}
-                    class="mt-[0.38em] shrink-0 accent-[var(--color-accent)]"
-                  />
-                  <span class="text-[0.95rem] leading-relaxed">{opt.text}</span>
-                  <span
-                    class="ml-auto shrink-0 self-center font-mono text-[0.8rem] font-bold opacity-0"
-                    data-option-mark
-                    aria-hidden="true"
-                  />
-                </label>
-              ))}
-            </div>
-
-            <div
-              class="mt-3 ml-7 hidden rounded-md border border-[var(--color-rule)] bg-[var(--color-paper-sunk)] px-3.5 py-2.5"
-              data-explanation
-              hidden
-            >
-              <p class="mb-1 font-mono text-[0.7rem] font-semibold tracking-wider uppercase" data-verdict />
-              <p class="text-[0.9rem] leading-relaxed text-[var(--color-ink-soft)]">{q.explanation}</p>
-              <p class="mt-2">
-                {cite ? (
-                  <PageCite page={cite.page} to={cite.to} />
-                ) : (
-                  <span class="font-mono text-[0.72rem] text-[var(--color-ink-faint)]">{q.citation}</span>
-                )}
-              </p>
-            </div>
-          </fieldset>
-        );
-      })
-    }
-
-    <div class="flex flex-wrap items-center gap-3 pt-1">
+    <div class="mt-6 flex flex-wrap items-center gap-3">
       <button
         type="submit"
-        class="rounded-md bg-[var(--color-accent)] px-4 py-2 text-[0.9rem] font-medium text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-40"
         data-quiz-submit
+        class="rounded-[var(--radius-sm)] bg-[var(--accent)] px-4 py-2 text-[0.87rem] font-medium text-[var(--surface)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         Check answers
       </button>
       <button
         type="button"
-        class="hidden rounded-md border border-[var(--color-rule-strong)] px-4 py-2 text-[0.9rem] font-medium transition-colors hover:bg-[var(--color-paper-sunk)]"
         data-quiz-retry
+        class="hidden rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-4 py-2 text-[0.87rem] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-raised)]"
       >
         Try again
       </button>
-      <p class="text-[0.85rem] text-[var(--color-ink-faint)]" data-quiz-progress aria-live="polite"></p>
+      <p class="font-mono text-[0.8rem] tabular-nums text-[var(--text-subtlest)]" data-quiz-progress aria-live="polite"></p>
     </div>
 
-    <div
-      class="hidden rounded-[var(--radius-card)] border p-5"
-      data-quiz-result
-      role="status"
-      aria-live="polite"
-      hidden
-    >
-      <p class="font-serif text-[var(--text-step-1)] leading-tight" data-result-headline></p>
-      <p class="mt-1 text-[0.9rem] text-[var(--color-ink-soft)]" data-result-detail></p>
+    <div class="mt-5 hidden flex gap-0" data-quiz-result role="status" aria-live="polite" hidden>
+      <div class="w-[3px] shrink-0 rounded-[1px]" data-result-bar aria-hidden="true"></div>
+      <div class="pl-4">
+        <p class="font-serif text-[1.15rem] leading-tight font-semibold tabular-nums" data-result-headline></p>
+        <p class="mt-1 text-[0.87rem] text-[var(--text-subtle)]" data-result-detail></p>
+      </div>
     </div>
   </form>
 </section>
@@ -182,16 +162,14 @@ function citationPages(citation: string): { page: number; to?: number } | null {
     const form = root.querySelector<HTMLFormElement>('[data-quiz-form]');
     if (!keyEl?.textContent || !form) return;
 
-    const key = JSON.parse(keyEl.textContent) as {
-      passingScore: number;
-      questions: KeyQuestion[];
-    };
+    const key = JSON.parse(keyEl.textContent) as { passingScore: number; questions: KeyQuestion[] };
     const byId = new Map(key.questions.map((q) => [q.id, q]));
 
     const submitBtn = form.querySelector<HTMLButtonElement>('[data-quiz-submit]');
     const retryBtn = form.querySelector<HTMLButtonElement>('[data-quiz-retry]');
     const progressEl = form.querySelector<HTMLElement>('[data-quiz-progress]');
     const resultEl = form.querySelector<HTMLElement>('[data-quiz-result]');
+    const barEl = form.querySelector<HTMLElement>('[data-result-bar]');
     const headlineEl = form.querySelector<HTMLElement>('[data-result-headline]');
     const detailEl = form.querySelector<HTMLElement>('[data-result-detail]');
     const fieldsets = [...form.querySelectorAll<HTMLFieldSetElement>('[data-question]')];
@@ -200,9 +178,7 @@ function citationPages(citation: string): { page: number; to?: number } | null {
     let graded = false;
 
     function answeredCount(): number {
-      return fieldsets.filter(
-        (fs) => fs.querySelectorAll<HTMLInputElement>('input:checked').length > 0,
-      ).length;
+      return fieldsets.filter((fs) => fs.querySelectorAll<HTMLInputElement>('input:checked').length > 0).length;
     }
 
     function updateProgress(): void {
@@ -217,8 +193,7 @@ function citationPages(citation: string): { page: number; to?: number } | null {
       let correctCount = 0;
 
       for (const fs of fieldsets) {
-        const qid = fs.dataset.questionId!;
-        const spec = byId.get(qid);
+        const spec = byId.get(fs.dataset.questionId!);
         if (!spec) continue;
 
         const chosen = [...fs.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value);
@@ -231,27 +206,23 @@ function citationPages(citation: string): { page: number; to?: number } | null {
           const mark = label.querySelector<HTMLElement>('[data-option-mark]');
           if (input) input.disabled = true;
 
-          const shouldBeChecked = spec.correct.includes(oid);
-          const wasChecked = chosen.includes(oid);
+          label.classList.remove('hover:bg-[var(--surface-raised)]');
 
-          label.classList.remove('hover:bg-[var(--color-paper-sunk)]');
-
-          if (shouldBeChecked) {
-            label.classList.add(
-              'border-[var(--color-inforce)]/40',
-              'bg-[var(--color-inforce-wash)]',
-            );
+          if (spec.correct.includes(oid)) {
+            label.style.borderLeftColor = 'var(--inforce)';
+            label.style.backgroundColor = 'var(--inforce-wash)';
             if (mark) {
               mark.textContent = '✓';
               mark.style.opacity = '1';
-              mark.style.color = 'var(--color-inforce)';
+              mark.style.color = 'var(--inforce)';
             }
-          } else if (wasChecked) {
-            label.classList.add('border-[var(--color-caution)]/40', 'bg-[var(--color-caution-wash)]');
+          } else if (chosen.includes(oid)) {
+            label.style.borderLeftColor = 'var(--caution)';
+            label.style.backgroundColor = 'var(--caution-wash)';
             if (mark) {
               mark.textContent = '✕';
               mark.style.opacity = '1';
-              mark.style.color = 'var(--color-caution)';
+              mark.style.color = 'var(--caution)';
             }
           }
         }
@@ -261,10 +232,11 @@ function citationPages(citation: string): { page: number; to?: number } | null {
         if (exp) {
           exp.hidden = false;
           exp.classList.remove('hidden');
+          exp.style.borderLeftColor = isCorrect ? 'var(--inforce)' : 'var(--caution)';
         }
         if (verdict) {
           verdict.textContent = isCorrect ? 'Correct' : 'Not quite';
-          verdict.style.color = isCorrect ? 'var(--color-inforce)' : 'var(--color-caution)';
+          verdict.style.color = isCorrect ? 'var(--inforce)' : 'var(--caution)';
         }
       }
 
@@ -274,14 +246,12 @@ function citationPages(citation: string): { page: number; to?: number } | null {
       if (resultEl && headlineEl && detailEl) {
         resultEl.hidden = false;
         resultEl.classList.remove('hidden');
-        resultEl.classList.add(
-          passed ? 'border-[var(--color-inforce)]/40' : 'border-[var(--color-caution)]/40',
-          passed ? 'bg-[var(--color-inforce-wash)]' : 'bg-[var(--color-caution-wash)]',
-        );
-        headlineEl.textContent = `${correctCount} of ${total} — ${pct}%`;
+        if (barEl) barEl.style.backgroundColor = passed ? 'var(--inforce)' : 'var(--caution)';
+        headlineEl.textContent = `${correctCount} of ${total}, ${pct}%`;
+        headlineEl.style.color = passed ? 'var(--inforce)' : 'var(--caution)';
         detailEl.textContent = passed
           ? 'Passed. Read the explanations for anything you guessed, then move on.'
-          : `Below the ${key.passingScore}% pass mark. Re-read the module sections cited above and try again.`;
+          : `Below the ${key.passingScore}% pass mark. Re-read the sections cited above and try again.`;
       }
 
       if (submitBtn) submitBtn.classList.add('hidden');
@@ -295,29 +265,20 @@ function citationPages(citation: string): { page: number; to?: number } | null {
           const prev = prevRaw ? (JSON.parse(prevRaw) as { best?: number }) : {};
           localStorage.setItem(
             STORAGE_PREFIX + quizId,
-            JSON.stringify({
-              best: Math.max(pct, prev.best ?? 0),
-              last: pct,
-              at: new Date().toISOString(),
-            }),
+            JSON.stringify({ best: Math.max(pct, prev.best ?? 0), last: pct, at: new Date().toISOString() }),
           );
         } catch {
-          // Private browsing or storage disabled -- grading still worked.
+          // Private browsing or storage disabled; grading still worked.
         }
       }
     }
 
     form.addEventListener('change', updateProgress);
-
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!graded) grade();
     });
-
-    retryBtn?.addEventListener('click', () => {
-      // Simplest correct reset: re-render the page section from scratch.
-      window.location.reload();
-    });
+    retryBtn?.addEventListener('click', () => window.location.reload());
 
     updateProgress();
   }
@@ -327,6 +288,5 @@ function citationPages(citation: string): { page: number; to?: number } | null {
   }
 
   initAll();
-  // ClientRouter swaps the DOM without a full reload, so re-init each navigation.
   document.addEventListener('astro:page-load', initAll);
 </script>
