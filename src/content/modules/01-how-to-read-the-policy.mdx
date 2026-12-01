@@ -5,8 +5,8 @@ order: 1
 part: 'shell'
 summary: >-
   Purpose, scope, and the priority system that decides which of the 182 control rows are
-  actually sanctionable today. Read this before anything else — it changes how every later
-  module lands.
+  actually sanctionable today. Read this before anything else, because it changes how every
+  later module lands.
 pdfPages: { start: 22, end: 24 }
 covers: ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1', '2.2', '2.3']
 enforcement: 'existing'
@@ -20,20 +20,20 @@ objectives:
 ---
 
 import Callout from '@/components/Callout.astro';
-import PageCite from '@/components/PageCite.astro';
+import Cite from '@/components/Cite.astro';
 
 The policy is 473 pages, but almost all of its force is concentrated in a handful of
 structural rules stated in the first three pages. Get those wrong and you will mis-read
-every control family that follows — most commonly by treating requirements as binding
-when they are not yet, or by assuming a term means what it means in ordinary security
-writing.
+every control family that follows. The two most common ways: treating requirements as
+binding when they are not yet, and assuming a term means what it means in ordinary
+security writing.
 
 ## What the policy is for, and who it binds
 
 §1.1 states the purpose narrowly: to give Criminal Justice Agencies (CJA), Noncriminal
 Justice Agencies (NCJA), and Interface Agencies (IA) a **minimum set of security
 requirements** for access to FBI CJIS systems and information, and to protect Criminal
-Justice Information (CJI). <PageCite page={22} section="§1.1" />
+Justice Information (CJI). <Cite page={22} section="§1.1" />
 
 The scope in §1.2 is deliberately broad, and it is worth reading as two separate tests:
 
@@ -43,7 +43,7 @@ The scope in §1.2 is deliberately broad, and it is worth reading as two separat
 
 The second test catches organisations that never read a record. A hosting provider, a
 backup vendor, or a managed-service contractor is in scope on the strength of operating
-the system alone. <PageCite page={22} section="§1.2" />
+the system alone. <Cite page={22} section="§1.2" />
 
 The protected lifecycle is enumerated, not left to inference: **creation, viewing,
 modification, transmission, dissemination, storage, or destruction.** Destruction is in
@@ -64,12 +64,12 @@ this one, not an alternative to it.
 3. In every case the policy **"shall always be the minimum standard."**
 
 State, local, Tribal, territorial (SLTT), and Federal agencies **may augment or implement
-more stringent** requirements. <PageCite page={22} section="§1.3" />
+more stringent** requirements. <Cite page={22} section="§1.3" />
 
 <Callout type="trap" title="Where this goes wrong">
 "We follow our state's policy instead" is not a coherent position. A local policy can
 only add to this one. If a local requirement is *weaker* on any point, the CJIS
-requirement still governs — and the agency is measured against the CJIS requirement at
+requirement still governs, and the agency is measured against the CJIS requirement at
 audit.
 </Callout>
 
@@ -88,22 +88,22 @@ Priority and implementation markings were added in version 5.9.5. Beginning
 - requirements that existed **prior to modernisation** (i.e. version 5.9), **plus**
 - those marked **`[Priority 1]`**.
 
-<PageCite page={22} section="§1.4" />
+<Cite page={22} section="§1.4" />
 
 Everything else is marked and scheduled:
 
 | Marking | Status |
 | --- | --- |
-| *(no marking)* | Non-modernized section. Considered "existing" — **auditable and sanctionable**. |
+| *(no marking)* | Non-modernized section. Considered "existing", so **auditable and sanctionable**. |
 | `[Existing]` | Modernized requirement that already existed. In force. |
 | `[Priority 1]` | In force. Sanctionable. |
 | `[Priority 2]`, `[Priority 3]`, `[Priority 4]` | **Zero-cycle status.** |
 
 The zero-cycle **begins October 1, 2024 and ends September 30, 2027.**
-<PageCite page={23} section="§1.4" />
+<Cite page={23} section="§1.4" />
 
 <Callout type="enforcement" title="What the numbers actually look like">
-The policy's own List of Priorities (<PageCite page={17} to={21} />) contains **182
+The policy's own List of Priorities (<Cite page={17} to={21} />) contains **182
 control rows**. Classifying each row by whether it is a v5.9 carryover or Priority 1:
 
 - **75 rows (41%) are in force today.**
@@ -132,7 +132,7 @@ weakest.
 ## Five words that do not mean what you think
 
 §1.4 closes by declaring terms interchangeable. These are definitions, not style notes,
-and each one widens the reach of controls written later. <PageCite page={23} section="§1.4" />
+and each one widens the reach of controls written later. <Cite page={23} section="§1.4" />
 
 | In the text | What it actually means |
 | --- | --- |
@@ -143,8 +143,8 @@ and each one widens the reach of controls written later. <PageCite page={23} sec
 | **Requirement** / **Control** | A condition or capability that must be met to satisfy an agreement, standard, specification, or other formally imposed document. |
 
 <Callout type="trap" title="The two that bite hardest">
-**"Organizational Personnel" includes contractors.** Every personnel-security control —
-screening, training, termination handling — reaches your vendors' staff, not just your
+**"Organizational Personnel" includes contractors.** Every personnel-security control
+(screening, training, termination handling) reaches your vendors' staff, not just your
 employees.
 
 **"System" includes the connecting equipment.** A control that says "the system" is not
@@ -159,10 +159,10 @@ references.
 ## You are allowed to share this document
 
 §1.5, in full: the CJISSECPOL **version 6.0 and later is a publicly available document and
-may be posted and shared without restrictions.** <PageCite page={23} section="§1.5" />
+may be posted and shared without restrictions.** <Cite page={23} section="§1.5" />
 
 This is a change worth knowing. Older versions circulated as controlled documents, and
-agencies still occasionally treat the current one that way — refusing to send it to a
+agencies still occasionally treat the current one that way, refusing to send it to a
 vendor who needs to build against it. There is no basis for that under v6.0+.
 
 ## The three stated design principles
@@ -172,23 +172,23 @@ of objection you will otherwise keep raising.
 
 **Shared management.** Protection of CJI is a shared responsibility between FBI CJIS, the
 CJIS Systems Agency (CSA), State Identification Bureaus (SIB), and Interface Agencies (IA).
-<PageCite page={24} section="§2" />
+<Cite page={24} section="§2" />
 
 **Architecture independence.** The policy deliberately addresses data and protection
 controls "regardless of the implementation architecture," so that one technology can be
 replaced by another while the controls stay constant. This is why controls rarely name
-products or protocols — and why, when one *does* name a specific standard, that specificity
-is a deliberate signal rather than an oversight. <PageCite page={24} section="§2.2" />
+products or protocols. It is also why, when one *does* name a specific standard, that
+specificity is a deliberate signal rather than an oversight. <Cite page={24} section="§2.2" />
 
 **Risk versus realism.** Each agency faces its own risk, and two agencies facing the same
 risk may mitigate it differently depending on resources. The policy explicitly endorses
-**"a risk-based approach … when implementing requirements."** <PageCite page={24} section="§2.3" />
+**"a risk-based approach … when implementing requirements."** <Cite page={24} section="§2.3" />
 
 <Callout type="trap" title="How far 'risk-based' goes">
 §2.3 licenses variation in *how* a requirement is met. It does not license deciding a
 requirement does not apply. The minimum-standard rule in §1.3 sits above it, and the
-mechanism for genuine inapplicability is a documented exception through your CSA/ISO — not
-a unilateral risk judgement.
+mechanism for genuine inapplicability is a documented exception through your CSA or ISO,
+not a unilateral risk judgement.
 </Callout>
 
 ## Where this leaves you
@@ -201,5 +201,5 @@ requirement you meet:
 2. **Who does "organizational personnel" reach here?** Almost always including contractors.
 3. **What does "the system" cover?** The connection and its equipment, not just the app.
 
-The next module takes §3 and §4 — the roles that the policy assigns, and the definitions of
+The next module takes §3 and §4: the roles that the policy assigns, and the definitions of
 CJI, CHRI, and PII that every control downstream depends on.

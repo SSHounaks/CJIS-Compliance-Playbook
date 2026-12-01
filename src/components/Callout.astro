@@ -1,9 +1,11 @@
 ---
+import { TONE_CLASS, type StatusTone } from '@/lib/site';
+
 interface Props {
   /**
-   * `trap` marks something people reliably get wrong.
-   * `source` quotes or paraphrases the policy directly.
-   * `note` is ordinary emphasis.
+   * `trap` marks something readers reliably get wrong.
+   * `source` quotes or closely paraphrases the policy.
+   * `enforcement` concerns priority, sanctionability or dates.
    */
   type?: 'note' | 'trap' | 'source' | 'enforcement';
   title?: string;
@@ -11,41 +13,26 @@ interface Props {
 
 const { type = 'note', title } = Astro.props;
 
-const styles = {
-  note: {
-    wrap: 'border-[var(--color-rule-strong)] bg-[var(--color-paper-sunk)]',
-    bar: 'bg-[var(--color-ink-faint)]',
-    label: 'text-[var(--color-ink-soft)]',
-    fallback: 'Note',
-  },
-  trap: {
-    wrap: 'border-[var(--color-caution)]/35 bg-[var(--color-caution-wash)]',
-    bar: 'bg-[var(--color-caution)]',
-    label: 'text-[var(--color-caution)]',
-    fallback: 'Common misreading',
-  },
-  source: {
-    wrap: 'border-[var(--color-accent)]/30 bg-[var(--color-accent-wash)]',
-    bar: 'bg-[var(--color-accent)]',
-    label: 'text-[var(--color-accent)]',
-    fallback: 'From the policy',
-  },
-  enforcement: {
-    wrap: 'border-[var(--color-inforce)]/35 bg-[var(--color-inforce-wash)]',
-    bar: 'bg-[var(--color-inforce)]',
-    label: 'text-[var(--color-inforce)]',
-    fallback: 'Enforcement',
-  },
-}[type];
+const config: Record<string, { tone: StatusTone; fallback: string }> = {
+  note: { tone: 'neutral', fallback: 'Note' },
+  trap: { tone: 'caution', fallback: 'Common misreading' },
+  source: { tone: 'neutral', fallback: 'From the policy' },
+  enforcement: { tone: 'inforce', fallback: 'Enforcement' },
+};
+
+const { tone, fallback } = config[type];
+const t = TONE_CLASS[tone];
+// `source` borrows the brass apparatus colour rather than a status hue.
+const barClass = type === 'source' ? 'bg-[var(--accent-border)]' : t.bar;
+const labelClass = type === 'source' ? 'text-[var(--accent)]' : t.text;
 ---
 
-<aside class={`not-prose my-6 flex gap-0 overflow-hidden rounded-[var(--radius-card)] border ${styles.wrap}`}>
-  <div class={`w-[3px] shrink-0 ${styles.bar}`} aria-hidden="true"></div>
-  <div class="px-4 py-3">
-    <p class={`mb-1 font-mono text-[0.7rem] font-semibold tracking-wider uppercase ${styles.label}`}>
-      {title ?? styles.fallback}
-    </p>
-    <div class="callout-body text-[0.95rem] leading-relaxed text-[var(--color-ink)]">
+{/* Side-ruled, not boxed. No card, no icon chrome. DESIGN.md §8. */}
+<aside class="not-prose my-6 flex gap-0">
+  <div class={`w-[3px] shrink-0 rounded-[1px] ${barClass}`} aria-hidden="true"></div>
+  <div class="min-w-0 flex-1 py-0.5 pl-4">
+    <p class={`eyebrow mb-1.5 ${labelClass}`}>{title ?? fallback}</p>
+    <div class="callout-body font-serif text-[0.97rem] leading-relaxed text-[var(--text-subtle)]">
       <slot />
     </div>
   </div>
@@ -56,31 +43,66 @@ const styles = {
     margin-block-start: 0.7em;
   }
 
+  .callout-body :global(strong) {
+    font-weight: 600;
+    color: var(--text);
+  }
+
   .callout-body :global(ul) {
     list-style: disc;
-    padding-inline-start: 1.25em;
+    padding-inline-start: 1.2em;
   }
 
   .callout-body :global(ol) {
     list-style: decimal;
-    padding-inline-start: 1.25em;
+    padding-inline-start: 1.2em;
   }
 
   .callout-body :global(li + li) {
     margin-block-start: 0.3em;
   }
 
-  .callout-body :global(a) {
-    color: var(--color-accent);
+  .callout-body :global(li::marker) {
+    color: var(--text-subtlest);
+  }
+
+  .callout-body :global(a:not(.cite):not(.ctrl)) {
+    color: var(--accent);
     text-decoration: underline;
-    text-underline-offset: 0.18em;
+    text-underline-offset: 0.17em;
   }
 
   .callout-body :global(code) {
     font-family: var(--font-mono);
-    font-size: 0.88em;
-    border-radius: 0.25rem;
-    padding: 0.1em 0.3em;
-    background-color: color-mix(in oklch, var(--color-ink) 8%, transparent);
+    font-size: 0.85em;
+    border-radius: var(--radius-sm);
+    padding: 0.08em 0.3em;
+    background-color: color-mix(in oklch, var(--text) 9%, transparent);
+  }
+
+  .callout-body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .callout-body :global(th) {
+    text-align: start;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-subtlest);
+    padding: 0 1rem 0.4rem 0;
+    white-space: nowrap;
+  }
+
+  .callout-body :global(td) {
+    padding: 0.4rem 1rem 0.4rem 0;
+    border-block-start: 1px solid var(--border);
+    vertical-align: top;
   }
 </style>

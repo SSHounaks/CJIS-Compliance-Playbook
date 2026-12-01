@@ -4,31 +4,29 @@ import { href } from '@/lib/site';
 ---
 
 <BaseLayout title="Not found" description="That page does not exist.">
-  <div class="mx-auto max-w-md py-20 text-center">
-    <p class="font-mono text-[0.75rem] font-semibold tracking-[0.2em] text-[var(--color-ink-faint)] uppercase">
-      404
-    </p>
-    <h1 class="mt-3 font-serif text-[var(--text-step-2)] font-semibold tracking-tight">
+  <div class="max-w-[52ch] py-12">
+    <p class="eyebrow mb-3">Error 404</p>
+    <h1 class="font-serif text-headline leading-tight font-semibold tracking-[-0.015em] text-[var(--text)]">
       That page does not exist
     </h1>
-    <p class="mt-3 text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">
-      It may have moved as modules were reorganised. Try searching with
-      <kbd class="rounded border border-[var(--color-rule)] bg-[var(--color-paper-sunk)] px-1 font-mono text-[0.75rem]"
-        >/</kbd
-      >, or start from the module list.
+    <p class="mt-3 font-serif text-[1rem] leading-relaxed text-[var(--text-subtle)]">
+      It may have moved as modules were reorganised. Use the navigation to find a section of the
+      instrument, or press
+      <kbd class="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-sunken)] px-1 font-mono text-[0.78rem]">/</kbd>
+      to search.
     </p>
-    <div class="mt-6 flex flex-wrap justify-center gap-3">
-      <a
-        href={href('/modules')}
-        class="rounded-md bg-[var(--color-accent)] px-4 py-2 text-[0.9rem] font-medium text-white no-underline transition-colors hover:bg-[var(--color-accent-hover)]"
-      >
-        All modules
-      </a>
+    <div class="mt-6 flex flex-wrap gap-3">
       <a
         href={href('/')}
-        class="rounded-md border border-[var(--color-rule-strong)] px-4 py-2 text-[0.9rem] font-medium no-underline transition-colors hover:bg-[var(--color-paper-sunk)]"
+        class="rounded-[var(--radius-sm)] bg-[var(--accent)] px-4 py-2 text-[0.87rem] font-medium text-[var(--surface)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
       >
-        Home
+        Overview
+      </a>
+      <a
+        href={href('/reference')}
+        class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-4 py-2 text-[0.87rem] font-medium text-[var(--text)] no-underline transition-colors hover:bg-[var(--surface-raised)]"
+      >
+        Control register
       </a>
     </div>
   </div>

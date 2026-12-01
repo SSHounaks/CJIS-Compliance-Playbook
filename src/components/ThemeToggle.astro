@@ -1,39 +1,39 @@
 ---
-// Theme state lives on <html class="dark">. The no-flash script in BaseLayout
-// sets it before first paint; this control only flips and persists it.
+// Dark is the default. The `light` class on <html> is the override, set before
+// first paint by the inline script in BaseLayout.
 ---
 
 <button
   type="button"
   data-theme-toggle
-  class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--color-rule)] text-[var(--color-ink-soft)] transition-colors hover:bg-[var(--color-paper-sunk)] hover:text-[var(--color-ink)]"
+  class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] text-[var(--text-subtle)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)]"
   aria-label="Toggle colour theme"
   title="Toggle colour theme"
 >
+  {/* Moon shows in dark (the default), sun shows in light. */}
   <svg
-    class="h-4 w-4 dark:hidden"
+    class="h-4 w-4 light:hidden"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.75"
-    stroke-linecap="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="4"></circle>
-    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
-    ></path>
-  </svg>
-  <svg
-    class="hidden h-4 w-4 dark:block"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.75"
+    stroke-width="1.7"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
   >
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+  </svg>
+  <svg
+    class="hidden h-4 w-4 light:block"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
   </svg>
 </button>
 
@@ -43,9 +43,9 @@
       if (btn.dataset.wired === 'true') return;
       btn.dataset.wired = 'true';
       btn.addEventListener('click', () => {
-        const next = document.documentElement.classList.toggle('dark');
+        const nowLight = document.documentElement.classList.toggle('light');
         try {
-          localStorage.setItem('cjis-theme', next ? 'dark' : 'light');
+          localStorage.setItem('cjis-theme', nowLight ? 'light' : 'dark');
         } catch {
           // Storage unavailable; the toggle still works for this page view.
         }

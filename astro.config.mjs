@@ -4,6 +4,8 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import pagefind from 'astro-pagefind';
 import tailwindcss from '@tailwindcss/vite';
+import { satteri } from '@astrojs/markdown-satteri';
+import { satteriBaseHref } from './src/lib/satteri-base-href.mjs';
 
 const site = process.env.SITE_URL ?? 'https://sshounaks.github.io/CJIS-Compliance-Playbook';
 
@@ -19,6 +21,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
+    processor: satteri({ hastPlugins: [satteriBaseHref({ base })] }),
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
       wrap: true,

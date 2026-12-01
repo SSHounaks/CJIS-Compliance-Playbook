@@ -1,0 +1,42 @@
+---
+import { ENFORCEMENT, TONE_CLASS } from '@/lib/site';
+
+interface Props {
+  enforcement: string;
+  /** `flag` is the default bar + label. `dot` is the compact nav variant. */
+  variant?: 'flag' | 'dot';
+  /** Show the priority name (Priority 2) rather than the status (Zero-cycle). */
+  showPriority?: boolean;
+  class?: string;
+}
+
+const { enforcement, variant = 'flag', showPriority = false, class: className = '' } = Astro.props;
+
+const meta = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
+const tone = TONE_CLASS[meta.tone];
+const text = showPriority ? meta.short : meta.label;
+---
+
+{
+  variant === 'dot' ? (
+    <span
+      class={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${tone.bar} ${className}`}
+      title={meta.detail}
+      role="img"
+      aria-label={meta.label}
+    />
+  ) : (
+    <span
+      class={`inline-flex shrink-0 items-stretch overflow-hidden rounded-[var(--radius-sm)] ${className}`}
+      title={meta.detail}
+    >
+      {/* Fixed 3px bar then label. The Westlaw-flag analogue. DESIGN.md §8. */}
+      <span class={`w-[3px] shrink-0 ${tone.bar}`} aria-hidden="true" />
+      <span
+        class={`px-1.5 py-[0.15rem] font-mono text-[0.68rem] leading-snug font-medium tracking-[0.03em] ${tone.wash} ${tone.text}`}
+      >
+        {text}
+      </span>
+    </span>
+  )
+}

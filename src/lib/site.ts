@@ -1,6 +1,6 @@
 export const SITE = {
   title: 'CJIS Compliance Playbook',
-  tagline: 'A study site for the FBI CJIS Security Policy v6.1',
+  tagline: 'A working reader for the FBI CJIS Security Policy v6.1',
   policy: {
     name: 'Criminal Justice Information Services (CJIS) Security Policy',
     version: '6.1',
@@ -11,7 +11,7 @@ export const SITE = {
     publisher: 'U.S. Department of Justice, FBI, CJIS Division',
   },
   repo: 'https://github.com/SSHounaks/CJIS-Compliance-Playbook',
-  /** The zero-cycle window for Priority 2-4 controls, from §1.4. */
+  /** The zero-cycle window for Priority 2 to 4 controls, from §1.4. */
   zeroCycle: { start: '2024-10-01', end: '2027-09-30' },
 } as const;
 
@@ -30,42 +30,55 @@ export function pdfPage(page: number): string {
   return `${SITE.policy.pdf}#page=${page}`;
 }
 
-export const ENFORCEMENT_META: Record<
+/**
+ * The status vocabulary. Fixed meanings, never used decoratively.
+ * DESIGN.md §4.
+ */
+export type StatusTone = 'inforce' | 'zerocycle' | 'advisory' | 'caution' | 'neutral';
+
+export const ENFORCEMENT: Record<
   string,
-  { label: string; detail: string; tone: 'inforce' | 'zerocycle' | 'caution' | 'neutral' }
+  { label: string; short: string; detail: string; tone: StatusTone }
 > = {
   existing: {
-    label: 'Existing',
-    detail: 'In force now. Carried forward from pre-modernisation policy.',
+    label: 'In force',
+    short: 'Existing',
+    detail: 'Carried forward from v5.9. Sanctionable today.',
     tone: 'inforce',
   },
   p1: {
-    label: 'Priority 1',
-    detail: 'In force now. Assessed at audit.',
+    label: 'In force',
+    short: 'Priority 1',
+    detail: 'Priority 1. Sanctionable today.',
     tone: 'inforce',
   },
   p2: {
-    label: 'Priority 2',
-    detail: `Zero-cycle until ${SITE.zeroCycle.end}. Not yet enforced at audit.`,
+    label: 'Zero-cycle',
+    short: 'Priority 2',
+    detail: `Priority 2. A real requirement, not sanctionable until ${SITE.zeroCycle.end}.`,
     tone: 'zerocycle',
   },
   p3: {
-    label: 'Priority 3',
-    detail: `Zero-cycle until ${SITE.zeroCycle.end}. Not yet enforced at audit.`,
+    label: 'Zero-cycle',
+    short: 'Priority 3',
+    detail: `Priority 3. A real requirement, not sanctionable until ${SITE.zeroCycle.end}.`,
     tone: 'zerocycle',
   },
   p4: {
-    label: 'Priority 4',
-    detail: `Zero-cycle until ${SITE.zeroCycle.end}. Not yet enforced at audit.`,
+    label: 'Zero-cycle',
+    short: 'Priority 4',
+    detail: `Priority 4. A real requirement, not sanctionable until ${SITE.zeroCycle.end}.`,
     tone: 'zerocycle',
   },
   'non-normative': {
-    label: 'Non-normative',
+    label: 'Advisory',
+    short: 'Advisory',
     detail: 'Guidance, not a requirement. Appendix G.',
-    tone: 'caution',
+    tone: 'advisory',
   },
   mixed: {
-    label: 'Mixed priorities',
+    label: 'Mixed',
+    short: 'Mixed',
     detail: 'Contains controls at several priority levels. Check each control.',
     tone: 'neutral',
   },
@@ -77,15 +90,44 @@ export const PART_META: Record<string, { label: string; blurb: string }> = {
     blurb: 'Purpose, scope, roles, and the definitions everything else rests on.',
   },
   family: {
-    label: 'Control family',
-    blurb: 'One of the 18 NIST SP 800-53 families that §5 is built from.',
+    label: 'Control families',
+    blurb: 'The 18 NIST SP 800-53 families that §5 is built from.',
   },
   'policy-area': {
-    label: 'Policy area',
-    blurb: 'A themed area that cuts across families.',
+    label: 'Policy areas',
+    blurb: 'Themed areas that cut across families.',
   },
   appendix: {
-    label: 'Appendix',
+    label: 'Appendices',
     blurb: 'Terms, agreements, topologies, best practices, and the Security Addendum.',
+  },
+};
+
+/** Tailwind class fragments per status tone, so components stay consistent. */
+export const TONE_CLASS: Record<StatusTone, { bar: string; text: string; wash: string }> = {
+  inforce: {
+    bar: 'bg-[var(--inforce)]',
+    text: 'text-[var(--inforce)]',
+    wash: 'bg-[var(--inforce-wash)]',
+  },
+  zerocycle: {
+    bar: 'bg-[var(--zerocycle)]',
+    text: 'text-[var(--zerocycle)]',
+    wash: 'bg-[var(--zerocycle-wash)]',
+  },
+  advisory: {
+    bar: 'bg-[var(--advisory)]',
+    text: 'text-[var(--advisory)]',
+    wash: 'bg-[var(--advisory-wash)]',
+  },
+  caution: {
+    bar: 'bg-[var(--caution)]',
+    text: 'text-[var(--caution)]',
+    wash: 'bg-[var(--caution-wash)]',
+  },
+  neutral: {
+    bar: 'bg-[var(--text-subtlest)]',
+    text: 'text-[var(--text-subtle)]',
+    wash: 'bg-[var(--surface-sunken)]',
   },
 };

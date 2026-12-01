@@ -11,7 +11,7 @@ bun install
 bun run dev      # http://localhost:4321/CJIS-Compliance-Playbook
 ```
 
-`bun` is the package manager. Do not use npm, pnpm or yarn — the lockfile is `bun.lock`
+`bun` is the package manager. Do not use npm, pnpm or yarn. The lockfile is `bun.lock`
 and CI installs with `--frozen-lockfile`.
 
 | Command | What it does |
@@ -19,11 +19,11 @@ and CI installs with `--frozen-lockfile`.
 | `bun run dev` | Dev server with HMR |
 | `bun run build` | Production build, including the Pagefind search index |
 | `bun run preview` | Serve the production build |
-| `bun run check` | `astro check` — type-checks `.astro`, `.ts` and content schemas |
+| `bun run check` | `astro check`, which type-checks `.astro`, `.ts` and content schemas |
 
 Search only works against a production build; `bun run dev` has no Pagefind index.
 
-`astro check` needs TypeScript 6 — it refuses to run under TS 7 outright — and is itself
+`astro check` needs TypeScript 6, refusing to run under TS 7 outright, and is itself
 slated for deprecation in favour of `@astrojs/ts-content-mapper`.
 
 **TypeScript is pinned to `6.0.3` deliberately. Do not bump it to 7.x.** Doing so does not
@@ -67,26 +67,26 @@ import PageCite from '@/components/PageCite.astro';
    family codes. The failure mode this repository was rebuilt to escape was inventing
    taxonomies that look authoritative and map to nothing.
 3. **Mark enforcement honestly.** A Priority 2 control is a real requirement in the
-   zero-cycle, not an optional one — and an unmarked non-modernized section is
+   zero-cycle, not an optional one, and an unmarked non-modernized section is
    sanctionable. Get this right; it is the thing readers most need.
 4. **Quote sparingly and exactly.** Policy §1.5 permits sharing, but a paraphrase
    presented as a quotation is still wrong.
 
 ### Callouts
 
-- `type="trap"` — something readers reliably get wrong. Use these heavily; they are the
+- `type="trap"`: something readers reliably get wrong. Use these heavily; they are the
   highest-value part of a module.
-- `type="source"` — direct from the policy text.
-- `type="enforcement"` — priority, sanctionability, dates.
-- `type="note"` — ordinary emphasis.
+- `type="source"`: direct from the policy text.
+- `type="enforcement"`: priority, sanctionability, dates.
+- `type="note"`: ordinary emphasis.
 
 ## Writing a quiz
 
 One JSON file per module in `src/content/quizzes/`, named **exactly** after the module id,
 otherwise it will not be linked from the module page.
 
-Every question needs an `explanation` and a `citation` (`"p. 23"` or `"pp. 17-21"` — the
-page is parsed out and turned into a deep link). Explanations should say why the wrong
+Every question needs an `explanation` and a `citation` (`"p. 23"` or `"pp. 17-21"`); the
+page is parsed out and turned into a deep link. Explanations should say why the wrong
 answers are tempting, not just restate the right one.
 
 Grading happens in the browser. The answer key ships in the page; this is a study aid, not

@@ -1,8 +1,9 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
-import PriorityBadge from '@/components/PriorityBadge.astro';
-import { href, pdfPage, PART_META } from '@/lib/site';
+import StatusFlag from '@/components/StatusFlag.astro';
+import ControlId from '@/components/ControlId.astro';
+import { href, pdfPage, PART_META, ENFORCEMENT } from '@/lib/site';
 
 interface NavLink {
   id: string;
@@ -28,208 +29,169 @@ interface Props {
 }
 
 const {
-  title,
-  summary,
-  order,
-  part,
-  family,
-  enforcement,
-  readingMinutes,
-  pdfPages,
-  covers,
-  objectives,
-  headings,
-  hasQuiz,
-  moduleId,
-  prev,
-  next,
+  title, summary, order, part, family, enforcement, readingMinutes, pdfPages,
+  covers, objectives, headings, hasQuiz, moduleId, prev, next,
 } = Astro.props;
 
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
-const partMeta = PART_META[part];
+const partLabel = PART_META[part]?.label ?? part;
+const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
 ---
 
-<BaseLayout title={title} description={summary}>
-  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_15rem]">
-    <article>
-      <nav class="mb-5 flex items-center gap-1.5 text-[0.8rem] text-[var(--color-ink-faint)]" aria-label="Breadcrumb">
-        <a href={href('/modules')} class="no-underline hover:text-[var(--color-ink-soft)]">Modules</a>
-        <span aria-hidden="true">/</span>
-        <span>{partMeta?.label ?? part}</span>
-        {family && <><span aria-hidden="true">/</span><span class="font-mono">{family}</span></>}
+<BaseLayout title={title} description={summary} currentModule={moduleId}>
+  <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_13rem]">
+    <article class="min-w-0">
+      {/* Running head: where you are in the instrument. */}
+      <nav class="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.78rem] text-[var(--text-subtlest)]" aria-label="Breadcrumb">
+        <a href={href('/')} class="no-underline transition-colors hover:text-[var(--text-subtle)]">CJISSECPOL v6.1</a>
+        <span aria-hidden="true" class="opacity-50">/</span>
+        <span>{partLabel}</span>
+        {family && <><span aria-hidden="true" class="opacity-50">/</span><ControlId id={family} /></>}
       </nav>
 
-      <header class="mb-9">
-        <p class="mb-2 font-mono text-[0.75rem] font-semibold tracking-wider text-[var(--color-ink-faint)] uppercase">
-          Module {String(order).padStart(2, '0')}
-        </p>
-        <h1 class="font-serif text-[var(--text-step-3)] leading-[1.08] font-semibold tracking-tight">
+      <header class="mb-8">
+        <p class="eyebrow mb-2">Module {String(order).padStart(2, '0')}</p>
+        <h1 class="font-serif text-display leading-[1.08] font-semibold tracking-[-0.02em] text-[var(--text)]">
           {title}
         </h1>
-        <p class="mt-3 max-w-[60ch] text-[1.03rem] leading-relaxed text-[var(--color-ink-soft)]">
+        <p class="mt-3.5 max-w-[58ch] font-serif text-[1.06rem] leading-relaxed text-[var(--text-subtle)]">
           {summary}
         </p>
 
-        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-y border-[var(--color-rule)] py-3 text-[0.8rem] text-[var(--color-ink-faint)]">
-          <PriorityBadge enforcement={enforcement} />
-          <span class="font-mono">{readingMinutes} min read</span>
-          <a
-            href={pdfPage(pdfPages.start)}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-mono text-[var(--color-accent)] no-underline hover:underline"
-          >
-            Source pp. {pdfPages.start}–{pdfPages.end} ↗
-          </a>
-          {
-            covers.length > 0 && (
-              <span class="font-mono">
-                Covers {covers.slice(0, 6).join(', ')}
-                {covers.length > 6 && ` +${covers.length - 6}`}
-              </span>
-            )
-          }
-        </div>
+        {/* Document header block: status, extent, authority. */}
+        <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-[var(--border)] py-3.5 sm:grid-cols-4">
+          <div>
+            <dt class="eyebrow mb-1">Status</dt>
+            <dd><StatusFlag enforcement={enforcement} /></dd>
+          </div>
+          <div>
+            <dt class="eyebrow mb-1">Source</dt>
+            <dd>
+              <a href={pdfPage(pdfPages.start)} target="_blank" rel="noopener noreferrer" class="font-mono text-[0.8rem] tabular-nums text-[var(--accent)] no-underline hover:underline">
+                pp. {pdfPages.start}–{pdfPages.end}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="eyebrow mb-1">Reading</dt>
+            <dd class="font-mono text-[0.8rem] tabular-nums text-[var(--text-subtle)]">{readingMinutes} min</dd>
+          </div>
+          {covers.length > 0 && (
+            <div class="col-span-2 sm:col-span-1">
+              <dt class="eyebrow mb-1">Covers</dt>
+              <dd class="font-mono text-[0.78rem] tabular-nums text-[var(--text-subtle)]">
+                {covers.slice(0, 4).join(', ')}{covers.length > 4 && ` +${covers.length - 4}`}
+              </dd>
+            </div>
+          )}
+        </dl>
+        <p class="mt-2 text-[0.78rem] text-[var(--text-subtlest)]">{status.detail}</p>
       </header>
 
-      <section
-        class="not-prose mb-10 rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-paper-sunk)] p-5"
-        aria-labelledby="objectives-heading"
-      >
-        <h2
-          id="objectives-heading"
-          class="mb-2.5 font-mono text-[0.72rem] font-semibold tracking-wider text-[var(--color-ink-faint)] uppercase"
-        >
-          After this module you should be able to
-        </h2>
-        <ul class="space-y-1.5">
-          {
-            objectives.map((o) => (
-              <li class="flex gap-2.5 text-[0.92rem] leading-relaxed">
-                <span class="mt-[0.5em] h-1 w-1 shrink-0 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
+      <section class="not-prose mb-9 flex gap-0" aria-labelledby="objectives-heading">
+        <div class="w-[3px] shrink-0 rounded-[1px] bg-[var(--accent-border)]" aria-hidden="true"></div>
+        <div class="pl-4">
+          <h2 id="objectives-heading" class="eyebrow mb-2 text-[var(--accent)]">
+            After this module you should be able to
+          </h2>
+          <ol class="space-y-1.5">
+            {objectives.map((o, i) => (
+              <li class="flex gap-2.5 font-serif text-[0.95rem] leading-relaxed text-[var(--text-subtle)]">
+                <span class="shrink-0 font-mono text-[0.72rem] tabular-nums text-[var(--text-subtlest)] pt-[0.3em]">
+                  {i + 1}
+                </span>
                 <span>{o}</span>
               </li>
-            ))
-          }
-        </ul>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <div class="prose-policy" data-pagefind-body>
+      <div class="prose" data-pagefind-body>
         <slot />
       </div>
 
-      {
-        hasQuiz && (
-          <div class="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-card)] border border-[var(--color-accent)]/30 bg-[var(--color-accent-wash)] p-5">
-            <div>
-              <p class="font-serif text-[1.1rem] font-semibold">Check your understanding</p>
-              <p class="mt-0.5 text-[0.875rem] text-[var(--color-ink-soft)]">
-                Graded in your browser. Every answer cites the page that settles it.
-              </p>
-            </div>
-            <a
-              href={href(`/quiz/${moduleId}`)}
-              class="shrink-0 rounded-md bg-[var(--color-accent)] px-4 py-2 text-[0.9rem] font-medium text-white no-underline transition-colors hover:bg-[var(--color-accent-hover)]"
-            >
-              Take the quiz
-            </a>
+      {hasQuiz && (
+        <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-[var(--border)] bg-[var(--surface-sunken)] px-5 py-5">
+          <div>
+            <p class="font-serif text-[1.05rem] font-semibold text-[var(--text)]">Check your understanding</p>
+            <p class="mt-0.5 text-[0.85rem] text-[var(--text-subtle)]">
+              Graded in your browser. Every answer cites the page that settles it.
+            </p>
           </div>
-        )
-      }
+          <a
+            href={href(`/quiz/${moduleId}`)}
+            class="shrink-0 rounded-[var(--radius-sm)] bg-[var(--accent)] px-4 py-2 text-[0.85rem] font-medium text-[var(--surface)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            Take the quiz
+          </a>
+        </div>
+      )}
 
-      <nav class="mt-12 grid gap-3 border-t border-[var(--color-rule)] pt-6 sm:grid-cols-2" aria-label="Module">
-        {
-          prev ? (
-            <a
-              href={href(`/modules/${prev.id}`)}
-              class="group rounded-[var(--radius-card)] border border-[var(--color-rule)] p-4 no-underline transition-colors hover:border-[var(--color-rule-strong)]"
-            >
-              <span class="font-mono text-[0.7rem] tracking-wider text-[var(--color-ink-faint)] uppercase">
-                ← Previous
-              </span>
-              <p class="mt-1 font-medium text-[var(--color-ink)] group-hover:text-[var(--color-accent)]">
-                {prev.title}
-              </p>
-            </a>
-          ) : (
-            <div />
-          )
-        }
-        {
-          next && (
-            <a
-              href={href(`/modules/${next.id}`)}
-              class="group rounded-[var(--radius-card)] border border-[var(--color-rule)] p-4 text-right no-underline transition-colors hover:border-[var(--color-rule-strong)] sm:col-start-2"
-            >
-              <span class="font-mono text-[0.7rem] tracking-wider text-[var(--color-ink-faint)] uppercase">
-                Next →
-              </span>
-              <p class="mt-1 font-medium text-[var(--color-ink)] group-hover:text-[var(--color-accent)]">
-                {next.title}
-              </p>
-            </a>
-          )
-        }
+      <nav class="mt-10 grid gap-px border-t border-[var(--border)] sm:grid-cols-2" aria-label="Module">
+        {prev ? (
+          <a href={href(`/modules/${prev.id}`)} class="group border-b border-[var(--border)] py-4 no-underline transition-colors hover:bg-[var(--surface-raised)] sm:border-r sm:pr-4">
+            <span class="eyebrow">Previous</span>
+            <p class="mt-1 font-serif text-[0.98rem] text-[var(--text)] group-hover:text-[var(--accent)]">{prev.title}</p>
+          </a>
+        ) : <div class="hidden sm:block" />}
+        {next && (
+          <a href={href(`/modules/${next.id}`)} class="group border-b border-[var(--border)] py-4 text-right no-underline transition-colors hover:bg-[var(--surface-raised)] sm:col-start-2 sm:pl-4">
+            <span class="eyebrow">Next</span>
+            <p class="mt-1 font-serif text-[0.98rem] text-[var(--text)] group-hover:text-[var(--accent)]">{next.title}</p>
+          </a>
+        )}
       </nav>
     </article>
 
-    <aside class="hidden lg:block" data-pagefind-ignore>
+    <aside class="hidden xl:block" data-pagefind-ignore>
       <div class="sticky top-20">
-        {
-          toc.length > 0 && (
-            <>
-              <p class="mb-2.5 font-mono text-[0.7rem] font-semibold tracking-wider text-[var(--color-ink-faint)] uppercase">
-                On this page
-              </p>
-              <ul class="space-y-1 border-l border-[var(--color-rule)] text-[0.825rem]">
-                {toc.map((h) => (
-                  <li>
-                    <a
-                      href={`#${h.slug}`}
-                      class:list={[
-                        'block border-l-2 border-transparent py-1 leading-snug text-[var(--color-ink-faint)] no-underline transition-colors hover:border-[var(--color-rule-strong)] hover:text-[var(--color-ink)]',
-                        h.depth === 2 ? '-ml-px pl-3' : '-ml-px pl-6',
-                      ]}
-                      data-toc-link
-                    >
-                      {h.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )
-        }
+        {toc.length > 0 && (
+          <>
+            <p class="eyebrow mb-2">On this page</p>
+            <ul class="space-y-px border-l border-[var(--border)] text-[0.8rem]">
+              {toc.map((h) => (
+                <li>
+                  <a
+                    href={`#${h.slug}`}
+                    class:list={[
+                      '-ml-px block border-l-2 border-transparent py-1 leading-snug text-[var(--text-subtlest)] no-underline transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]',
+                      h.depth === 2 ? 'pl-3' : 'pl-6',
+                    ]}
+                    data-toc-link
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </aside>
   </div>
 </BaseLayout>
 
 <script>
-  // Highlight the section currently in view in the on-this-page list.
   function wireToc(): void {
     const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
     if (links.length === 0) return;
 
-    const byId = new Map(
-      links.map((a) => [decodeURIComponent(a.getAttribute('href')!.slice(1)), a]),
-    );
+    const byId = new Map(links.map((a) => [decodeURIComponent(a.getAttribute('href')!.slice(1)), a]));
     const targets = [...byId.keys()]
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     if (targets.length === 0) return;
 
-    const active = 'border-[var(--color-accent)]! text-[var(--color-ink)]! font-medium';
+    const on = ['border-[var(--accent)]', 'text-[var(--text)]', 'font-medium'];
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           const link = byId.get(entry.target.id);
-          if (!link) continue;
-          if (entry.isIntersecting) {
-            links.forEach((l) => l.classList.remove(...active.split(' ')));
-            link.classList.add(...active.split(' '));
-          }
+          if (!link || !entry.isIntersecting) continue;
+          links.forEach((l) => l.classList.remove(...on));
+          link.classList.add(...on);
         }
       },
       { rootMargin: '-80px 0px -70% 0px', threshold: 0 },

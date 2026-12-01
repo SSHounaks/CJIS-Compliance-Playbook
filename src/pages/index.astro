@@ -1,149 +1,143 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ModuleCard from '@/components/ModuleCard.astro';
-import { SITE, href } from '@/lib/site';
+import RegisterRow from '@/components/RegisterRow.astro';
+import Cite from '@/components/Cite.astro';
+import { SITE, href, PART_META } from '@/lib/site';
+import { priorityTotals } from '@/lib/nav';
+import { PARTS } from '@/content.config';
 
 const modules = (await getCollection('modules')).sort((a, b) => a.data.order - b.data.order);
-const published = modules.filter((m) => !m.data.draft);
 const first = modules[0];
+const totals = priorityTotals();
 
-const structure = [
-  { label: '§1–2', title: 'Introduction & approach', pages: '22–24' },
-  { label: '§3', title: 'Roles and responsibilities', pages: '25–30' },
-  { label: '§4', title: 'CJI, CHRI, NCIC files, PII', pages: '31–34' },
-  { label: '§5', title: '18 control families + Mobile', pages: '35–295' },
-  { label: 'A–I', title: 'Appendices', pages: '296–473' },
-];
+const grouped = PARTS.map((part) => ({
+  part,
+  meta: PART_META[part],
+  items: modules.filter((m) => m.data.part === part),
+})).filter((g) => g.items.length > 0);
 ---
 
-<BaseLayout title={SITE.title}>
-  <section class="mx-auto max-w-3xl text-center">
-    <p
-      class="mb-4 font-mono text-[0.72rem] font-semibold tracking-[0.18em] text-[var(--color-ink-faint)] uppercase"
-    >
-      {SITE.policy.publisher}
-    </p>
-    <h1 class="font-serif text-[var(--text-step-3)] leading-[1.05] font-semibold tracking-tight text-balance">
-      The CJIS Security Policy v6.1, learned properly
+<BaseLayout title={SITE.title} currentPath="/">
+  {/* Masthead, left-aligned like a document title page. */}
+  <header class="max-w-[62ch] border-b border-[var(--border)] pb-8">
+    <p class="eyebrow mb-3">{SITE.policy.publisher}</p>
+    <h1 class="font-serif text-display leading-[1.06] font-semibold tracking-[-0.02em] text-[var(--text)]">
+      Criminal Justice Information Services Security Policy
     </h1>
-    <p class="mx-auto mt-5 max-w-[58ch] text-[1.05rem] leading-relaxed text-[var(--color-ink-soft)]">
-      473 pages, 18 control families, and one enforcement nuance that decides what you actually have
-      to care about today. Module-by-module study guides, browser-graded quizzes, and a citation to
-      the exact PDF page behind every claim.
+    <p class="mt-3 font-mono text-[0.85rem] tabular-nums text-[var(--accent)]">
+      Version {SITE.policy.version} · {SITE.policy.published} · {SITE.policy.pages} pages
+    </p>
+    <p class="mt-5 font-serif text-[1.05rem] leading-relaxed text-[var(--text-subtle)]">
+      A working reader for the instrument itself. Module study guides, browser-graded quizzes,
+      and the complete control register, with every claim linked to the page of the official PDF
+      that settles it.
     </p>
 
-    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-      {
-        first && (
-          <a
-            href={href(`/modules/${first.id}`)}
-            class="rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-[0.92rem] font-medium text-white no-underline transition-colors hover:bg-[var(--color-accent-hover)]"
-          >
-            Start with module 01
-          </a>
-        )
-      }
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      {first && (
+        <a
+          href={href(`/modules/${first.id}`)}
+          class="rounded-[var(--radius-sm)] bg-[var(--accent)] px-4 py-2 text-[0.87rem] font-medium text-[var(--surface)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
+        >
+          Start reading
+        </a>
+      )}
       <a
-        href={href('/modules')}
-        class="rounded-md border border-[var(--color-rule-strong)] px-5 py-2.5 text-[0.92rem] font-medium no-underline transition-colors hover:bg-[var(--color-paper-sunk)]"
+        href={href('/reference')}
+        class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-4 py-2 text-[0.87rem] font-medium text-[var(--text)] no-underline transition-colors hover:bg-[var(--surface-raised)]"
       >
-        Browse all modules
+        Control register
       </a>
     </div>
-  </section>
+  </header>
 
-  <section class="mt-16" aria-labelledby="structure-heading">
-    <h2
-      id="structure-heading"
-      class="mb-4 font-mono text-[0.72rem] font-semibold tracking-wider text-[var(--color-ink-faint)] uppercase"
-    >
-      How the document is laid out
+  {/* The enforcement split, as a figure rather than a paragraph. */}
+  <section class="mt-10" aria-labelledby="enforcement-heading">
+    <h2 id="enforcement-heading" class="font-serif text-headline font-semibold tracking-[-0.015em] text-[var(--text)]">
+      What binds you today
     </h2>
-    <ol class="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-rule)] sm:grid-cols-5">
-      {
-        structure.map((s) => (
-          <li class="bg-[var(--color-paper-raised)] p-4">
-            <p class="font-mono text-[0.78rem] font-semibold text-[var(--color-accent)]">{s.label}</p>
-            <p class="mt-1.5 text-[0.875rem] leading-snug font-medium">{s.title}</p>
-            <p class="mt-1 font-mono text-[0.7rem] text-[var(--color-ink-faint)]">pp. {s.pages}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
+    <p class="mt-2 max-w-[62ch] font-serif text-[0.97rem] leading-relaxed text-[var(--text-subtle)]">
+      Every control carries a priority marking, and the marking decides whether it is sanctionable
+      now or sits in the zero-cycle running to {SITE.zeroCycle.end}. Of the {totals.total} control
+      rows in the policy's own List of Priorities <Cite page={17} to={21} />, fewer than half bind
+      today.
+    </p>
 
-  <section class="mt-14 grid gap-4 md:grid-cols-2" aria-labelledby="orient-heading">
-    <h2 id="orient-heading" class="sr-only">Two things to know before reading</h2>
-
-    <div
-      class="rounded-[var(--radius-card)] border border-[var(--color-inforce)]/35 bg-[var(--color-inforce-wash)] p-5"
-    >
-      <p
-        class="mb-2 font-mono text-[0.7rem] font-semibold tracking-wider text-[var(--color-inforce)] uppercase"
+    <div class="mt-5 flex h-9 w-full max-w-[42rem] overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)]">
+      <div
+        class="flex items-center justify-center bg-[var(--inforce-wash)] font-mono text-[0.75rem] font-medium tabular-nums text-[var(--inforce)]"
+        style={`width:${(totals.inForce / totals.total) * 100}%`}
+        title={`${totals.inForce} control rows in force`}
       >
-        Enforcement
-      </p>
-      <p class="text-[0.92rem] leading-relaxed">
-        Every control carries a priority marking. <strong>Existing</strong>{' '}and{' '}<strong
-          >Priority 1</strong
-        >{' '}are in force and assessed at audit.{' '}<strong
-          >Priority 2, 3 and 4 sit in a zero-cycle</strong
-        >{' '}running {SITE.zeroCycle.start} to {SITE.zeroCycle.end} — real requirements, but not yet
-        enforced. Knowing which is which is the single highest-value thing to take from the policy.
-      </p>
+        {totals.inForce}
+      </div>
+      <div
+        class="flex items-center justify-center border-l border-[var(--border)] bg-[var(--zerocycle-wash)] font-mono text-[0.75rem] font-medium tabular-nums text-[var(--zerocycle)]"
+        style={`width:${(totals.zeroCycle / totals.total) * 100}%`}
+        title={`${totals.zeroCycle} control rows in the zero-cycle`}
+      >
+        {totals.zeroCycle}
+      </div>
+    </div>
+    <div class="mt-2 flex max-w-[42rem] flex-wrap gap-x-6 gap-y-1 text-[0.8rem]">
+      <span class="flex items-center gap-2">
+        <span class="h-2 w-2 rounded-[1px] bg-[var(--inforce)]" aria-hidden="true"></span>
+        <span class="text-[var(--text-subtle)]">In force now, of which {totals.p1} are Priority 1</span>
+      </span>
+      <span class="flex items-center gap-2">
+        <span class="h-2 w-2 rounded-[1px] bg-[var(--zerocycle)]" aria-hidden="true"></span>
+        <span class="text-[var(--text-subtle)]">Zero-cycle until {SITE.zeroCycle.end}</span>
+      </span>
     </div>
 
-    <div
-      class="rounded-[var(--radius-card)] border border-[var(--color-caution)]/35 bg-[var(--color-caution-wash)] p-5"
-    >
-      <p
-        class="mb-2 font-mono text-[0.7rem] font-semibold tracking-wider text-[var(--color-caution)] uppercase"
-      >
-        Proportion
-      </p>
-      <p class="text-[0.92rem] leading-relaxed">
-        <strong>Appendix G is 110 pages — about 23% of the document — and is non-normative.</strong
-        >{' '}It is best-practice guidance, not requirement. Meanwhile{' '}<strong
-          >Identification and Authentication runs 75 pages</strong
-        >, roughly 3.5× the next largest family, because it absorbed the NIST SP 800-63B
-        authenticator rules.
-      </p>
-    </div>
+    <p class="mt-4 max-w-[62ch] font-serif text-[0.95rem] leading-relaxed text-[var(--text-subtle)]">
+      The inverse trap matters as much. Sections carrying <strong class="font-semibold text-[var(--text)]">no
+      marking at all</strong> are non-modernized text, and §1.4 says they remain auditable and
+      sanctionable. Absence of a marking is the strongest status, not the weakest. <Cite page={22} section="§1.4" />
+    </p>
   </section>
 
-  <section class="mt-16" aria-labelledby="modules-heading">
-    <div class="mb-5 flex items-baseline justify-between gap-4">
-      <h2 id="modules-heading" class="font-serif text-[var(--text-step-2)] font-semibold tracking-tight">
+  {/* Modules, as a register. */}
+  <section class="mt-12" aria-labelledby="modules-heading">
+    <div class="flex items-baseline justify-between gap-4 border-b border-[var(--border-strong)] pb-2">
+      <h2 id="modules-heading" class="font-serif text-headline font-semibold tracking-[-0.015em] text-[var(--text)]">
         Modules
       </h2>
-      <p class="font-mono text-[0.78rem] text-[var(--color-ink-faint)]">
-        {published.length} published{modules.length > published.length && ` · ${modules.length - published.length} draft`}
-      </p>
+      <span class="font-mono text-[0.78rem] tabular-nums text-[var(--text-subtlest)]">
+        {modules.length} of 32
+      </span>
     </div>
 
-    {
-      modules.length === 0 ? (
-        <p class="rounded-[var(--radius-card)] border border-dashed border-[var(--color-rule-strong)] p-10 text-center text-[0.9rem] text-[var(--color-ink-faint)]">
-          No modules yet.
+    {modules.length === 0 ? (
+      <p class="py-10 text-center text-[0.9rem] text-[var(--text-subtlest)]">No modules yet.</p>
+    ) : (
+      <div class="space-y-8">
+        {grouped.map((g) => (
+          <div>
+            <h3 class="eyebrow mt-6 mb-1">{g.meta?.label ?? g.part}</h3>
+            <ul>
+              {g.items.map((m) => (
+                <RegisterRow
+                  id={m.id}
+                  title={m.data.shortTitle ?? m.data.title}
+                  summary={m.data.summary}
+                  order={m.data.order}
+                  family={m.data.family}
+                  enforcement={m.data.enforcement}
+                  readingMinutes={m.data.readingMinutes}
+                  pdfPages={m.data.pdfPages}
+                  draft={m.data.draft}
+                />
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="pt-2 text-[0.83rem] text-[var(--text-subtlest)]">
+          The remaining parts of the instrument are listed in the navigation and are not written
+          yet. Their page ranges are shown so you can read them in the source meanwhile.
         </p>
-      ) : (
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {modules.map((m) => (
-            <ModuleCard
-              id={m.id}
-              title={m.data.shortTitle ?? m.data.title}
-              summary={m.data.summary}
-              order={m.data.order}
-              family={m.data.family}
-              enforcement={m.data.enforcement}
-              readingMinutes={m.data.readingMinutes}
-              pdfPages={m.data.pdfPages}
-              draft={m.data.draft}
-            />
-          ))}
-        </div>
-      )
-    }
+      </div>
+    )}
   </section>
 </BaseLayout>
