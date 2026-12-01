@@ -1,5 +1,6 @@
 ---
 import { href } from '@/lib/site';
+import locator from '@/data/locator.json';
 
 interface Props {
   variant?: 'trigger' | 'none';
@@ -7,6 +8,9 @@ interface Props {
 
 const { variant = 'trigger' } = Astro.props;
 const bundlePath = href('/pagefind/pagefind.js');
+const sourceBase = href('/source');
+// Refs are resolved client-side so Cmd-K can jump, not only search.
+const jumpIndex = locator.entries.map((e) => ({ r: e.ref, l: e.label, p: e.page }));
 ---
 
 {
@@ -45,7 +49,7 @@ const bundlePath = href('/pagefind/pagefind.js');
         type="search"
         data-search-input
         class="w-full bg-transparent py-3.5 text-[0.95rem] text-[var(--text)] outline-none placeholder:text-[var(--text-subtlest)]"
-        placeholder="Search modules, controls, definitions"
+        placeholder="Search, or jump to AC-2, §1.4, p. 38"
         autocomplete="off"
         spellcheck="false"
       />
@@ -66,7 +70,9 @@ const bundlePath = href('/pagefind/pagefind.js');
   </div>
 </div>
 
-<script define:vars={{ bundlePath }}>
+<script type="application/json" data-search-jump set:html={JSON.stringify(jumpIndex)} />
+
+<script define:vars={{ bundlePath, sourceBase }}>
   let pagefind = null;
   let loading = null;
 
@@ -87,6 +93,42 @@ const bundlePath = href('/pagefind/pagefind.js');
       /[&<>"']/g,
       (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
     );
+  }
+
+  let JUMPS = null;
+  function jumps() {
+    if (JUMPS) return JUMPS;
+    const el = document.querySelector('[data-search-jump]');
+    JUMPS = el?.textContent ? JSON.parse(el.textContent) : [];
+    return JUMPS;
+  }
+
+  const norm = (s) => String(s).toLowerCase().replace(/[§\s.]/g, '');
+
+  /**
+   * Resolve a typed ref to a destination. Handles a bare page number, a page
+   * citation, a section mark and a control id, so Cmd-K is a jump box as well
+   * as a search box.
+   */
+  function resolveJump(q) {
+    const raw = q.trim();
+    if (!raw) return [];
+
+    const page = raw.match(/^(?:p+\.?\s*)?(\d{1,3})$/i);
+    if (page) {
+      const n = Number(page[1]);
+      if (n >= 1 && n <= 473) {
+        return [{ ref: `p. ${n}`, label: 'Open the source document at this page', page: n }];
+      }
+    }
+
+    const n = norm(raw);
+    if (n.length < 2) return [];
+    const hits = jumps()
+      .filter((j) => norm(j.r).startsWith(n))
+      .slice(0, 4)
+      .map((j) => ({ ref: j.r, label: j.l, page: j.p }));
+    return hits;
   }
 
   const EMPTY =
@@ -130,6 +172,21 @@ const bundlePath = href('/pagefind/pagefind.js');
         return;
       }
 
+      const jumpHits = resolveJump(query);
+      const jumpHtml = jumpHits.length
+        ? `<p class="px-4 pt-2.5 pb-1 font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-[var(--text-subtlest)]">Jump to</p>` +
+          jumpHits
+            .map(
+              (j) => `
+          <a href="${sourceBase}?page=${j.page}" class="flex items-baseline gap-2.5 border-b border-[var(--border)] px-4 py-2 no-underline transition-colors hover:bg-[var(--surface-raised)]">
+            <span class="w-[5.5rem] shrink-0 font-mono text-[0.8rem] text-[var(--accent)]">${escapeHtml(j.ref)}</span>
+            <span class="min-w-0 flex-1 truncate text-[0.85rem] text-[var(--text)]">${escapeHtml(j.label)}</span>
+            <span class="shrink-0 font-mono text-[0.72rem] tabular-nums text-[var(--text-subtlest)]">p. ${j.page}</span>
+          </a>`,
+            )
+            .join('')
+        : '';
+
       const search = await pf.search(query);
       if (mine !== token) return;
 
@@ -137,11 +194,13 @@ const bundlePath = href('/pagefind/pagefind.js');
       if (mine !== token) return;
 
       if (top.length === 0) {
-        resultsEl.innerHTML = `<p class="px-4 py-6 text-center text-[0.86rem] text-[var(--text-subtlest)]">No matches for &ldquo;${escapeHtml(query)}&rdquo;.</p>`;
+        resultsEl.innerHTML =
+          jumpHtml ||
+          `<p class="px-4 py-6 text-center text-[0.86rem] text-[var(--text-subtlest)]">No matches for &ldquo;${escapeHtml(query)}&rdquo;.</p>`;
         return;
       }
 
-      resultsEl.innerHTML = top
+      resultsEl.innerHTML = jumpHtml + top
         .map(
           (d) => `
         <a href="${escapeHtml(d.url)}" class="block border-b border-[var(--border)] px-4 py-3 no-underline transition-colors last:border-0 hover:bg-[var(--surface-raised)]">

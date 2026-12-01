@@ -1,7 +1,8 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Cite from '@/components/Cite.astro';
-import { SITE, pdfPage, pdfRef } from '@/lib/site';
+import { SITE, pdfPage, pdfRef, href } from '@/lib/site';
 import priorities from '@/data/priorities.json';
 import families from '@/data/families.json';
 import discrepancies from '@/data/marking-discrepancies.json';
@@ -23,6 +24,13 @@ const contested = discrepancies.filter((d) => d.verdictDiffers);
 
 // Controls that carry a priority marking but have no control text printed in §5.
 const noText = noTextControls;
+
+// The register used to dead-end into the raw PDF. Map each family to the module
+// that explains it so a reader can go from a row to the prose.
+const modules = await getCollection('modules');
+const moduleFor = new Map(
+  modules.filter((m) => m.data.family).map((m) => [m.data.family as string, m]),
+);
 ---
 
 <BaseLayout
@@ -63,7 +71,15 @@ const noText = noTextControls;
           {famIndex.map((f) => (
             <tr class="border-t border-[var(--border)] transition-colors hover:bg-[var(--surface-raised)]">
               <td class="py-1.5 pr-4 font-mono font-medium text-[var(--accent)]">{f.code}</td>
-              <td class="py-1.5 pr-4 text-[var(--text)]">{f.name}</td>
+              <td class="py-1.5 pr-4 text-[var(--text)]">
+                {moduleFor.has(f.code) ? (
+                  <a href={href(`/modules/${moduleFor.get(f.code)!.id}`)} class="text-[var(--text)] no-underline hover:text-[var(--accent)] hover:underline">
+                    {f.name}
+                  </a>
+                ) : (
+                  f.name
+                )}
+              </td>
               <td class="py-1.5 pr-4 text-right font-mono tabular-nums text-[var(--text-subtlest)]">{f.pages}</td>
               <td class="py-1.5 pr-4 text-right font-mono tabular-nums text-[var(--text-subtle)]">{f.total}</td>
               <td class="py-1.5 pr-4 text-right font-mono tabular-nums">
@@ -102,6 +118,17 @@ const noText = noTextControls;
           autocomplete="off"
           class="w-52 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-sunken)] px-2.5 py-1.5 text-[0.83rem] text-[var(--text)] outline-none placeholder:text-[var(--text-subtlest)] focus:border-[var(--accent)]"
         />
+        <label class="sr-only" for="fam-filter">Filter by family</label>
+        <select
+          id="fam-filter"
+          data-ctrl-family
+          class="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-sunken)] px-2 py-1.5 text-[0.82rem] text-[var(--text)] outline-none focus:border-[var(--accent)]"
+        >
+          <option value="all">All families</option>
+          {families.map((f) => (
+            <option value={f.code}>{f.code} · {f.name}</option>
+          ))}
+        </select>
         <div class="flex overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)]" role="group" aria-label="Filter by status">
           {[
             { v: 'all', l: `All ${rows.length}` },
@@ -131,7 +158,8 @@ const noText = noTextControls;
             <th scope="col" class="eyebrow py-2 pr-4 text-left">No.</th>
             <th scope="col" class="eyebrow py-2 pr-4 text-left">Control name</th>
             <th scope="col" class="eyebrow py-2 pr-4 text-left">Enhancements</th>
-            <th scope="col" class="eyebrow py-2 text-left">Priority</th>
+            <th scope="col" class="eyebrow py-2 pr-4 text-left">Priority</th>
+            <th scope="col" class="eyebrow py-2 text-left">Module</th>
           </tr>
         </thead>
         <tbody data-ctrl-body>
@@ -140,6 +168,7 @@ const noText = noTextControls;
               class="border-t border-[var(--border)] align-top transition-colors hover:bg-[var(--surface-raised)]"
               data-ctrl-row
               data-scope={isInForce(r) ? 'inforce' : 'zero'}
+              data-family={r.id.slice(0, 2)}
               data-haystack={`${r.id} ${r.name}`.toLowerCase()}
             >
               <td class="py-1.5 pr-4 whitespace-nowrap">
@@ -153,7 +182,7 @@ const noText = noTextControls;
               </td>
               <td class="py-1.5 pr-4 text-[var(--text)]">{r.name}</td>
               <td class="py-1.5 pr-4 font-mono text-[0.8rem] text-[var(--text-subtlest)] tabular-nums">{r.enhancements}</td>
-              <td class="py-1.5 whitespace-nowrap">
+              <td class="py-1.5 pr-4 whitespace-nowrap">
                 <span class="inline-flex items-stretch overflow-hidden rounded-[var(--radius-sm)]">
                   <span class={`w-[3px] shrink-0 ${isInForce(r) ? 'bg-[var(--inforce)]' : 'bg-[var(--zerocycle)]'}`} aria-hidden="true" />
                   <span
@@ -172,6 +201,19 @@ const noText = noTextControls;
                     {r.priority}{r.existing && '*'}
                   </span>
                 </span>
+              </td>
+              <td class="py-1.5 whitespace-nowrap">
+                {moduleFor.has(r.id.slice(0, 2)) ? (
+                  <a
+                    href={href(`/modules/${moduleFor.get(r.id.slice(0, 2))!.id}`)}
+                    class="text-[0.82rem] text-[var(--accent)] no-underline hover:underline"
+                  >
+                    {moduleFor.get(r.id.slice(0, 2))!.data.shortTitle ??
+                      moduleFor.get(r.id.slice(0, 2))!.data.title}
+                  </a>
+                ) : (
+                  <span class="text-[0.82rem] text-[var(--text-subtlest)]">not written</span>
+                )}
               </td>
             </tr>
           ))}
@@ -282,6 +324,7 @@ const noText = noTextControls;
 
     const rows = [...body.querySelectorAll<HTMLTableRowElement>('[data-ctrl-row]')];
     const input = document.querySelector<HTMLInputElement>('[data-ctrl-filter]');
+    const famSel = document.querySelector<HTMLSelectElement>('[data-ctrl-family]');
     const scopeBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-ctrl-scope]')];
     const countEl = document.querySelector<HTMLElement>('[data-ctrl-count]');
     let scope = 'all';
@@ -290,8 +333,10 @@ const noText = noTextControls;
       const q = (input?.value ?? '').trim().toLowerCase();
       let shown = 0;
       for (const row of rows) {
+        const fam = famSel?.value ?? 'all';
         const visible =
           (scope === 'all' || row.dataset.scope === scope) &&
+          (fam === 'all' || (row.dataset.family ?? '') === fam) &&
           (q === '' || (row.dataset.haystack ?? '').includes(q));
         row.hidden = !visible;
         if (visible) shown++;
@@ -305,6 +350,7 @@ const noText = noTextControls;
     }
 
     input?.addEventListener('input', apply);
+    famSel?.addEventListener('change', apply);
     for (const btn of scopeBtns) {
       btn.addEventListener('click', () => {
         scope = btn.dataset.ctrlScope ?? 'all';

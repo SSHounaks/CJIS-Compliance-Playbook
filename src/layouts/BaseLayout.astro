@@ -192,5 +192,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com
       wireRail();
       document.addEventListener('astro:page-load', wireRail);
     </script>
+    <script is:inline define:vars={{ swUrl: href('/sw.js'), swScope: href('/') }}>
+      // Offline support. Registered after load so it never competes with the
+      // first paint, and only where the page is served over a secure context.
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register(swUrl, { scope: swScope }).catch(() => {
+            // Registration can fail on a scope mismatch or in private mode.
+            // The site works online regardless, so this stays silent.
+          });
+        });
+      }
+    </script>
   </body>
 </html>

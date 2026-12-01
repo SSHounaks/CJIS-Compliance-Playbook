@@ -49,6 +49,20 @@ const grouped = PARTS.map((part) => ({
       >
         Control register
       </a>
+      <a
+        data-resume
+        hidden
+        href={href('/')}
+        class="rounded-[var(--radius-sm)] border border-[var(--accent-border)] px-4 py-2 text-[0.87rem] font-medium text-[var(--accent)] no-underline transition-colors hover:bg-[var(--accent-wash)]"
+      >
+      </a>
+      <a
+        data-review-cta
+        hidden
+        href={href('/review')}
+        class="text-[0.85rem] text-[var(--accent)] no-underline hover:underline"
+      >
+      </a>
     </div>
   </header>
 
@@ -63,6 +77,21 @@ const grouped = PARTS.map((part) => ({
       rows in the policy's own List of Priorities <Cite page={17} to={21} />, fewer than half bind
       today.
     </p>
+
+    {/* The zero-cycle is a real deadline, so the urgency does not need inventing. */}
+    <div
+      class="mt-4 flex max-w-[42rem] flex-wrap items-baseline gap-x-3 gap-y-1 border-l-[3px] border-[var(--advisory)] bg-[var(--advisory-wash)] py-2.5 pl-3.5"
+      data-zero-countdown
+      hidden
+    >
+      <span class="font-serif text-[1.35rem] leading-none font-semibold tabular-nums text-[var(--advisory)]" data-countdown-days></span>
+      <span class="text-[0.88rem] text-[var(--text-subtle)]">
+        until {totals.zeroCycle} further control rows become sanctionable on {SITE.zeroCycle.end}.
+      </span>
+      <a href={href('/reference')} class="text-[0.82rem] text-[var(--accent)] no-underline hover:underline">
+        See which
+      </a>
+    </div>
 
     <div class="mt-5 flex h-9 w-full max-w-[42rem] overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)]">
       <div
@@ -141,3 +170,53 @@ const grouped = PARTS.map((part) => ({
     )}
   </section>
 </BaseLayout>
+
+<script>
+  import { load, dueCount } from '@/lib/srs';
+
+  function paintOverview(): void {
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+    // Countdown is client-side: a build-time date would be stale on every
+    // page view after the deploy.
+    const cd = document.querySelector<HTMLElement>('[data-zero-countdown]');
+    const daysEl = document.querySelector<HTMLElement>('[data-countdown-days]');
+    if (cd && daysEl) {
+      const end = Date.parse('2027-09-30T00:00:00Z');
+      const days = Math.ceil((end - Date.now()) / 86_400_000);
+      if (days > 0) {
+        daysEl.textContent = `${days.toLocaleString()} days`;
+        cd.hidden = false;
+      }
+    }
+
+    const resume = document.querySelector<HTMLAnchorElement>('[data-resume]');
+    if (resume) {
+      try {
+        const raw = localStorage.getItem('cjis-last-module');
+        if (raw) {
+          const { id, title } = JSON.parse(raw) as { id: string; title: string };
+          if (id) {
+            resume.href = `${base}/modules/${id}`;
+            resume.textContent = `Continue: ${title}`;
+            resume.hidden = false;
+          }
+        }
+      } catch {
+        // No storage; the primary actions still work.
+      }
+    }
+
+    const cta = document.querySelector<HTMLAnchorElement>('[data-review-cta]');
+    if (cta) {
+      const n = dueCount(load(), Date.now());
+      if (n > 0) {
+        cta.textContent = `${n} card${n === 1 ? '' : 's'} due for review`;
+        cta.hidden = false;
+      }
+    }
+  }
+
+  paintOverview();
+  document.addEventListener('astro:page-load', paintOverview);
+</script>

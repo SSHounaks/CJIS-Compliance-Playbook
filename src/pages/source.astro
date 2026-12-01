@@ -202,6 +202,12 @@ const entries = locator.entries;
     background: color-mix(in oklch, var(--accent) 45%, transparent);
   }
 
+  /* ?hl= match. Sits under the transparent glyphs, so the text stays readable. */
+  .textLayer span.hl {
+    background-color: color-mix(in oklch, var(--accent) 55%, transparent);
+    border-radius: 2px;
+  }
+
   .textLayer .endOfContent {
     position: absolute;
     inset: 100% 0 0;
@@ -260,6 +266,35 @@ const entries = locator.entries;
     let current = 1;
     let zoom = 1;
     let renderTask: { cancel: () => void } | null = null;
+
+    /**
+     * Highlight ?hl= in the rendered text layer.
+     *
+     * pdf.js splits a line across many spans, so an exact phrase often has no
+     * single span to match. Fall back to the longest word, which is enough to
+     * put the reader's eye in the right place.
+     */
+    function applyHighlight(): void {
+      const q = new URLSearchParams(window.location.search).get('hl');
+      if (!q || !textLayerEl) return;
+      const spans = [...textLayerEl.querySelectorAll<HTMLSpanElement>('span')];
+      if (spans.length === 0) return;
+
+      const needle = q.trim().toLowerCase();
+      const hit = (el: HTMLSpanElement) => el.textContent?.toLowerCase().includes(needle);
+      let matches = spans.filter(hit);
+
+      if (matches.length === 0) {
+        const word = needle
+          .split(/\s+/)
+          .filter((w) => w.length >= 4)
+          .sort((a, b) => b.length - a.length)[0];
+        if (word) matches = spans.filter((el) => el.textContent?.toLowerCase().includes(word));
+      }
+
+      for (const m of matches) m.classList.add('hl');
+      matches[0]?.scrollIntoView({ block: 'center' });
+    }
 
     /**
      * Resolve ?page= / ?ref= into a starting page. An unknown ref is reported
@@ -334,12 +369,14 @@ const entries = locator.entries;
         await textLayer.render().catch(() => {});
       }
 
+      applyHighlight();
       status.hidden = true;
 
       if (pushUrl) {
         const url = new URL(window.location.href);
         url.searchParams.set('page', String(current));
         url.searchParams.delete('ref');
+        url.searchParams.delete('hl');
         window.history.replaceState({}, '', url);
       }
     }

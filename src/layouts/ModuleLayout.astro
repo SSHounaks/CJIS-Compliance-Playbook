@@ -3,7 +3,8 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import StatusFlag from '@/components/StatusFlag.astro';
 import ControlId from '@/components/ControlId.astro';
-import { href, pdfPage, PART_META, ENFORCEMENT } from '@/lib/site';
+import RelatedControls from '@/components/RelatedControls.astro';
+import { href, pdfPage, PART_META, ENFORCEMENT, SITE } from '@/lib/site';
 
 interface NavLink {
   id: string;
@@ -36,11 +37,19 @@ const {
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const partLabel = PART_META[part]?.label ?? part;
 const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
+const shortTitleOrTitle = title;
 ---
 
 <BaseLayout title={title} description={summary} currentModule={moduleId}>
+  <div
+    class="fixed top-14 right-0 left-0 z-30 h-0.5 origin-left scale-x-0 bg-[var(--accent)]"
+    data-read-progress
+    aria-hidden="true"
+  >
+  </div>
+
   <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_13rem]">
-    <article class="min-w-0">
+    <article class="min-w-0" data-module-id={moduleId} data-module-title={shortTitleOrTitle}>
       {/* Running head: where you are in the instrument. */}
       <nav class="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.78rem] text-[var(--text-subtlest)]" aria-label="Breadcrumb">
         <a href={href('/')} class="no-underline transition-colors hover:text-[var(--text-subtle)]">CJISSECPOL v6.1</a>
@@ -85,7 +94,19 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
             </div>
           )}
         </dl>
-        <p class="mt-2 text-[0.78rem] text-[var(--text-subtlest)]">{status.detail}</p>
+        <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <p class="text-[0.78rem] text-[var(--text-subtlest)]">{status.detail}</p>
+          <button
+            type="button"
+            data-copy-cite
+            data-cite={`CJISSECPOL v${SITE.policy.version} (${SITE.policy.published}), ${
+              family ? `${family}, ` : ''
+            }${title}, pp. ${pdfPages.start}-${pdfPages.end}.`}
+            class="text-[0.78rem] text-[var(--accent)] underline-offset-2 hover:underline"
+          >
+            Copy citation
+          </button>
+        </div>
       </header>
 
       <section class="not-prose mb-9 flex gap-0" aria-labelledby="objectives-heading">
@@ -107,9 +128,39 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
         </div>
       </section>
 
-      <div class="prose" data-pagefind-body>
+      {toc.length > 0 && (
+        <details class="not-prose mb-8 rounded-[var(--radius-md)] border border-[var(--border)] xl:hidden">
+          <summary class="eyebrow cursor-pointer list-none px-4 py-2.5 marker:content-none">
+            On this page ({toc.length})
+          </summary>
+          <ul class="border-t border-[var(--border)] px-4 py-2.5 text-[0.85rem]">
+            {toc.map((h) => (
+              <li>
+                <a
+                  href={`#${h.slug}`}
+                  class:list={[
+                    'block py-1 leading-snug text-[var(--text-subtle)] no-underline hover:text-[var(--accent)]',
+                    h.depth === 3 && 'pl-4',
+                  ]}
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <div
+        class="prose"
+        data-pagefind-body
+        data-pagefind-filter={`part:${partLabel}`}
+        data-pagefind-meta={`family:${family ?? ''}, status:${status.label}`}
+      >
         <slot />
       </div>
+
+      {family && <RelatedControls family={family} />}
 
       {hasQuiz && (
         <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-[var(--border)] bg-[var(--surface-sunken)] px-5 py-5">
@@ -201,6 +252,81 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
     document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
   }
 
+  function wireProgress(): void {
+    const bar = document.querySelector<HTMLElement>('[data-read-progress]');
+    const article = document.querySelector<HTMLElement>('article');
+    if (!bar || !article) return;
+
+    const update = (): void => {
+      // Progress through the article itself, not the whole document, so the
+      // footer and related-controls block do not read as unfinished prose.
+      const start = article.offsetTop;
+      const span = article.offsetHeight - window.innerHeight;
+      if (span <= 0) {
+        bar.style.transform = 'scaleX(0)';
+        return;
+      }
+      const p = Math.min(Math.max((window.scrollY - start) / span, 0), 1);
+      bar.style.transform = `scaleX(${p})`;
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    document.addEventListener('astro:before-swap', () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    }, { once: true });
+  }
+
+  function rememberModule(): void {
+    const article = document.querySelector<HTMLElement>('article[data-module-id]');
+    if (!article) return;
+    try {
+      localStorage.setItem(
+        'cjis-last-module',
+        JSON.stringify({ id: article.dataset.moduleId, title: article.dataset.moduleTitle }),
+      );
+    } catch {
+      // No storage; resume is a convenience, not a requirement.
+    }
+  }
+
+  function wireCopyCite(): void {
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy-cite]')) {
+      if (btn.dataset.wired === 'true') continue;
+      btn.dataset.wired = 'true';
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.cite ?? '';
+        const original = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied';
+        } catch {
+          // Clipboard blocked, e.g. insecure context. Select it instead so the
+          // reader can copy by hand rather than getting silence.
+          btn.textContent = text;
+          const r = document.createRange();
+          r.selectNodeContents(btn);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(r);
+        }
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      });
+    }
+  }
+
   wireToc();
-  document.addEventListener('astro:page-load', wireToc);
+  wireProgress();
+  wireCopyCite();
+  rememberModule();
+  document.addEventListener('astro:page-load', () => {
+    wireToc();
+    wireProgress();
+    wireCopyCite();
+    rememberModule();
+  });
 </script>

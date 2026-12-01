@@ -1,0 +1,23 @@
+name: Policy version watch
+
+# A stale compliance reference is worse than none. This fails loudly when the
+# FBI publishes a newer CJIS Security Policy than the one this site ships.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check for a newer policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          cache: true
+      - run: bun run check-version

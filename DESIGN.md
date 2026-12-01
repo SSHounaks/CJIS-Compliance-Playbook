@@ -312,6 +312,10 @@ entire value is being trustworthy.
 En dashes are **correct and retained** in numeric ranges: `pp. 17–21`, `2024-10-01`. That is
 typography, not an affectation.
 
+The rule binds authored prose, not quotations. `src/data/` holds text extracted verbatim
+from the policy, and Appendix A's definitions contain em dashes, so CI excludes it. Editing
+a quotation to satisfy our own house style would be the wrong trade.
+
 Also banned:
 - Uppercase monospace micro-labels as section headers. Use a real heading.
 - "Delve", "leverage", "robust", "seamless", "comprehensive".
