@@ -7,7 +7,7 @@ study guides, per-module quizzes, searchable notes, and citations back to the ex
 page of the source PDF.
 
 > **Status:** being rebuilt. This repository previously contained generated scaffolding
-> with no policy content; see [#1](https://github.com/SSHounaks/CJIS-Compliance-Playbook/pull/1)
+> with no policy content; see [#2](https://github.com/SSHounaks/CJIS-Compliance-Playbook/pull/2)
 > for what was removed and why. The Astro site lands next.
 
 ## What the policy actually looks like
