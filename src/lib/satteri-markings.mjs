@@ -40,12 +40,29 @@ function classify(token, hasExisting) {
   };
 }
 
+/** What the marking means in plain terms, for Normal mode. */
+const PLAIN = {
+  inforce: 'Required now',
+  zero: 'Required from Oct 2027',
+  band: null,
+};
+
 function pill(label, tone, title) {
+  const plain = PLAIN[tone];
   return {
     type: 'element',
     tagName: 'span',
     properties: { className: ['marking', `marking-${tone}`], title },
-    children: [{ type: 'text', value: label }],
+    children: plain
+      ? [
+          // Both labels ship; the mode class decides which shows. The policy's
+          // own wording is never removed, only accompanied.
+          { type: 'element', tagName: 'span', properties: { className: ['only-legal'] },
+            children: [{ type: 'text', value: label }] },
+          { type: 'element', tagName: 'span', properties: { className: ['only-normal'] },
+            children: [{ type: 'text', value: plain }] },
+        ]
+      : [{ type: 'text', value: label }],
   };
 }
 

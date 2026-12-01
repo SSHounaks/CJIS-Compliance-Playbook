@@ -1,0 +1,54 @@
+---
+import useCases from '@/data/use-cases.json';
+import Cite from './Cite.astro';
+
+interface Props {
+  family: string;
+}
+
+const { family } = Astro.props;
+const cases = useCases.filter((u) => u.family === family);
+---
+
+{
+  cases.length > 0 && (
+    /*
+     * The policy writes its own worked examples and they were going unused.
+     * They are the best beginner material available precisely because they
+     * are not ours: concrete, and authoritative.
+     */
+    <section class="only-normal not-prose mt-10 border-t border-[var(--border)] pt-7" aria-labelledby="usecases-heading">
+      <h2 id="usecases-heading" class="font-serif text-title font-semibold text-[var(--text)]">
+        Worked examples from the policy
+      </h2>
+      <p class="mt-1.5 max-w-[62ch] font-serif text-[0.92rem] leading-relaxed text-[var(--text-subtle)]">
+        {cases.length} scenarios the policy itself prints for {family}, quoted in full. These are
+        the FBI's own words, not a paraphrase.
+      </p>
+
+      <ol class="mt-5 space-y-4">
+        {cases.map((u) => (
+          <li class="flex gap-0">
+            <div class="w-[3px] shrink-0 rounded-[1px] bg-[var(--accent-border)]" aria-hidden="true" />
+            <div class="min-w-0 pl-4">
+              <p class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <span class="font-mono text-[0.72rem] font-medium text-[var(--text-subtlest)]">
+                  Use Case {u.n}
+                </span>
+                <span class="font-serif text-[0.98rem] font-semibold text-[var(--text)]">
+                  {u.title}
+                </span>
+              </p>
+              <p class="mt-1.5 font-serif text-[0.92rem] leading-relaxed text-[var(--text-subtle)]">
+                {u.text}
+              </p>
+              <p class="mt-1.5">
+                <Cite page={u.page} />
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}

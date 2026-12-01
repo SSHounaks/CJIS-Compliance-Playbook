@@ -4,6 +4,8 @@ import BaseLayout from './BaseLayout.astro';
 import StatusFlag from '@/components/StatusFlag.astro';
 import ControlId from '@/components/ControlId.astro';
 import RelatedControls from '@/components/RelatedControls.astro';
+import UseCases from '@/components/UseCases.astro';
+import JargonKey from '@/components/JargonKey.astro';
 import { href, pdfPage, PART_META, ENFORCEMENT, SITE } from '@/lib/site';
 
 interface NavLink {
@@ -151,6 +153,8 @@ const shortTitleOrTitle = title;
         </details>
       )}
 
+      <JargonKey />
+
       <div
         class="prose"
         data-pagefind-body
@@ -159,6 +163,8 @@ const shortTitleOrTitle = title;
       >
         <slot />
       </div>
+
+      {family && <UseCases family={family} />}
 
       {family && <RelatedControls family={family} />}
 

@@ -53,46 +53,53 @@ export type StatusTone = 'inforce' | 'zerocycle' | 'advisory' | 'caution' | 'neu
 
 export const ENFORCEMENT: Record<
   string,
-  { label: string; short: string; detail: string; tone: StatusTone }
+  { label: string; plain: string; short: string; detail: string; tone: StatusTone }
 > = {
   existing: {
     label: 'In force',
+    plain: 'Required now',
     short: 'Existing',
     detail: 'Carried forward from v5.9. Sanctionable today.',
     tone: 'inforce',
   },
   p1: {
     label: 'In force',
+    plain: 'Required now',
     short: 'Priority 1',
     detail: 'Priority 1. Sanctionable today.',
     tone: 'inforce',
   },
   p2: {
     label: 'Zero-cycle',
+    plain: 'Required from Oct 2027',
     short: 'Priority 2',
     detail: `Priority 2. A real requirement, not sanctionable until ${SITE.zeroCycle.end}.`,
     tone: 'zerocycle',
   },
   p3: {
     label: 'Zero-cycle',
+    plain: 'Required from Oct 2027',
     short: 'Priority 3',
     detail: `Priority 3. A real requirement, not sanctionable until ${SITE.zeroCycle.end}.`,
     tone: 'zerocycle',
   },
   p4: {
     label: 'Zero-cycle',
+    plain: 'Required from Oct 2027',
     short: 'Priority 4',
     detail: `Priority 4. A real requirement, not sanctionable until ${SITE.zeroCycle.end}.`,
     tone: 'zerocycle',
   },
   'non-normative': {
     label: 'Advisory',
+    plain: 'Advice, not required',
     short: 'Advisory',
     detail: 'Guidance, not a requirement. Appendix G.',
     tone: 'advisory',
   },
   mixed: {
     label: 'Mixed',
+    plain: 'Some now, some from 2027',
     short: 'Mixed',
     detail: 'Contains controls at several priority levels. Check each control.',
     tone: 'neutral',

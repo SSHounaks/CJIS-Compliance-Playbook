@@ -1,0 +1,55 @@
+---
+/**
+ * Normal / Legal reading mode.
+ *
+ * Legal is the base render: the policy's exact wording. Normal reveals glosses
+ * that are already in the page. The toggle only flips a class, so switching is
+ * instant and no content is re-fetched or re-rendered.
+ */
+---
+
+<div
+  class="inline-flex items-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)]"
+  role="group"
+  aria-label="Reading mode"
+>
+  {
+    [
+      { v: 'normal', label: 'Normal', hint: 'Plain language, acronyms spelled out, worked examples' },
+      { v: 'legal', label: 'Legal', hint: "The policy's exact wording, nothing added" },
+    ].map((m, i) => (
+      <button
+        type="button"
+        data-mode-set={m.v}
+        title={m.hint}
+        aria-pressed="false"
+        class:list={[
+          'px-2.5 py-1.5 text-[0.78rem] font-medium text-[var(--text-subtlest)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-subtle)] aria-pressed:bg-[var(--accent-wash)] aria-pressed:text-[var(--accent)]',
+          i > 0 && 'border-l border-[var(--border)]',
+        ]}
+      >
+        {m.label}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  import { applyMode, getMode, setMode, paintModeButtons } from '@/lib/mode';
+
+  function wire(): void {
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-mode-set]')) {
+      if (btn.dataset.wired === 'true') continue;
+      btn.dataset.wired = 'true';
+      btn.addEventListener('click', () => {
+        setMode(btn.dataset.modeSet === 'legal' ? 'legal' : 'normal');
+        paintModeButtons();
+      });
+    }
+    applyMode(getMode());
+    paintModeButtons();
+  }
+
+  wire();
+  document.addEventListener('astro:page-load', wire);
+</script>

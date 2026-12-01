@@ -326,9 +326,37 @@ Required:
 - Cite the page for every factual claim about the policy.
 - Name the trap. The most valuable sentence in any module is the one explaining what people
   get wrong.
-- Say "sanctionable" where the policy says sanctionable. Do not soften its vocabulary.
+- Say "sanctionable" where the policy says sanctionable. Do not soften it in the default
+  view. Normal mode may gloss a term alongside, never replace it; see Reading modes.
 
-## 12. Sources
+## 12. Reading modes
+
+Legal mode is the base render. Normal mode is **additive only**: it reveals glosses that
+already sit in the DOM beside the policy's wording, and never replaces a term.
+
+That constraint is the whole point. The moment "sanctionable" is swapped for "you will get
+in trouble", a reader quotes the wrong word into an assessment response. Both labels ship in
+the HTML and a class decides which is visible, which also means the two modes cannot drift
+apart.
+
+A first-time reader is **asked** rather than guessed at, because the right default depends on
+whether they have met a federal security policy before. Dismissing the chooser settles on
+Normal rather than leaving them unset and asked again on the next page.
+
+What Normal mode may do:
+
+- Spell an acronym out on first use.
+- Add a plain label beside a status or marking: "Required now" beside "In force".
+- Show the policy's own worked examples.
+- Offer a jargon key for the six words that carry the most weight.
+
+What it may not do:
+
+- Remove or rewrite the policy's wording.
+- Paraphrase a requirement.
+- Invent an example. The 12 worked examples are quoted from the policy, not written by us.
+
+## 13. Sources
 
 - [Atlassian Design System: Elevation](https://atlassian.design/foundations/elevation),
   for the surface-layering model and the rule against shadow-only depth in dark mode.
