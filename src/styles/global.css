@@ -174,6 +174,29 @@
   }
 }
 
+/*
+ * Reading mode visibility.
+ *
+ * Deliberately unlayered. These rules have to beat Tailwind's utilities layer,
+ * because a plain-mode block that also carries `flex` would otherwise stay
+ * visible in Legal mode: `.flex` in the utilities layer outranks a
+ * `display: none` written inside `@layer components`.
+ *
+ * The content is in the HTML either way; only visibility changes, so the two
+ * modes cannot drift apart.
+ */
+.only-normal {
+  display: none !important;
+}
+
+:root.normal .only-normal {
+  display: revert !important;
+}
+
+:root.normal .only-legal {
+  display: none !important;
+}
+
 @layer components {
   /* Long-form policy prose. Serif body is the point. DESIGN.md §5. */
   .prose {
@@ -404,23 +427,6 @@
   }
 
   .marking-band::before {
-    display: none;
-  }
-
-  /*
-   * Reading mode. `.only-normal` content is present in the HTML at all times
-   * and revealed by the mode class, so there is no second render path and
-   * nothing can drift out of sync with the legal text beside it.
-   */
-  .only-normal {
-    display: none;
-  }
-
-  :root.normal .only-normal {
-    display: revert-layer;
-  }
-
-  :root.normal .only-legal {
     display: none;
   }
 

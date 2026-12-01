@@ -13,6 +13,14 @@ pdfPages: { start: 283, end: 288 }
 covers: ['SR-1', 'SR-2', 'SR-5', 'SR-8', 'SR-10', 'SR-12']
 enforcement: 'p2'
 readingMinutes: 10
+plainSummary: >-
+  This part of the policy is about the people you buy from: suppliers, contracts, checking
+  that hardware has not been tampered with, and getting rid of kit safely. None of its nine
+  rows can be held against you at an audit yet, and the family's own start date is
+  2027-10-01. That is not the same as nothing to do now, because most of the same behaviour
+  is already required by rules in other families that bind today. The real cost of skipping
+  it is timing: the suppliers and contracts you choose now are the ones still in place when
+  the date arrives.
 objectives:
   - State how many SR control rows bind at audit today and how many sit in the zero-cycle.
   - Name the in-force controls SR cross-references, and explain why disposal and tamper detection are already reachable.
@@ -24,6 +32,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Supply chain work has the longest lead time of anything in the policy and the weakest
 enforcement date attached to it. Nothing in this family is sanctionable today, and the
@@ -72,6 +81,8 @@ in this section and you will produce a six-row family and under-count it by thre
 from the List of Priorities instead, and treat a row with no text here as a row you still
 have to account for.
 </Callout>
+
+<Plain>Three of the nine rules are named in the policy's master list but printed with no text in this section. Count from the master list, or your own checklist comes out three rows short.</Plain>
 
 <Callout type="trap" title="The zero-cycle does not make your supply chain unauditable">
 SR is not where supply chain practice gets assessed in 2026. The related controls are, and
@@ -137,6 +148,8 @@ and in SR-10. <Cite page={286} /> Where another standard would let the organisat
 which systems are in play, CJIS has already defined them, and an agency narrowing that scope
 is not tailoring, it is deviating.
 
+<Plain>Most standards let you decide which systems a plan has to cover. Here the policy has already decided: every system that handles CJI, so cutting that list down is a deviation rather than tailoring.</Plain>
+
 Clause (b) sets the review as annually **or as required, to address threat, organizational or
 environmental changes**, and clause (c) requires the plan to be protected from unauthorized
 disclosure and modification. <Cite page={284} />
@@ -190,6 +203,8 @@ alternatives, so a supplier's signed attestation satisfies the clause on its own
 which is a lower bar than most procurement teams assume when they read the discussion first.
 </Callout>
 
+<Plain>Everything printed after the word Discussion explains the rule; only the Control paragraph is the rule. Here the rule is short: use preferred suppliers who can attest to, or demonstrate, compliance with state or federal standards.</Plain>
+
 ## SR-8: an agreement with someone else, not a procedure for yourself
 
 <ControlId id="SR-8" /> requires the agency to establish **agreements and procedures** with
@@ -224,6 +239,8 @@ organization-controlled areas. <Cite page={287} /> That reaches travel kit, equi
 returned from a vendor's repair depot, and anything that spent time outside your control,
 which is a far wider population than a procurement-only reading produces.
 </Callout>
+
+<Plain>Buying something is not the only trigger for an inspection. A laptop coming back from a trip abroad is covered too, because it spent time outside your control.</Plain>
 
 ## SR-12: the family's one borrowed obligation
 

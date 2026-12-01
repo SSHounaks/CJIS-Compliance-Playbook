@@ -13,6 +13,14 @@ pdfPages: { start: 22, end: 24 }
 covers: ['1.1', '1.2', '1.3', '1.4', '1.5', '2.1', '2.2', '2.3']
 enforcement: 'existing'
 readingMinutes: 9
+plainSummary: >-
+  The opening pages set the rules for reading every page after them. They say who has to
+  follow the policy, and that a stricter local policy can add to it but never cut it back.
+  They also say which requirements are sanctionable today, meaning an agency can be
+  penalised now for not meeting them. Five everyday words, "agency" and "system" among
+  them, are given special meanings that widen the reach of controls written later. Skip this
+  part and you will either chase requirements that do not bind yet, or miss the ones that
+  already do.
 objectives:
   - State who the policy binds and what it does to a stricter local policy.
   - Explain the four priority markings and name the set that is sanctionable today.
@@ -23,6 +31,7 @@ objectives:
 
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
+import Plain from '@/components/Plain.astro';
 
 The policy is 473 pages, but almost all of its force is concentrated in a handful of
 structural rules stated in the first three pages. Get those wrong and you will mis-read
@@ -57,6 +66,10 @@ exchange of CHRI for noncriminal justice purposes** are *also* governed by stand
 rules promulgated by the Compact Council. That is a second rulebook layered on top of
 this one, not an alternative to it.
 
+<Plain>If your agency sends criminal history records across state lines for purposes
+outside criminal justice, a second set of rules from the Compact Council applies as well as
+this policy. You have to satisfy both.</Plain>
+
 ## It is a floor, never a ceiling
 
 §1.3 is short and frequently misquoted. Three things are true at once:
@@ -79,6 +92,10 @@ audit.
 **shall develop, disseminate, and maintain formal, documented policy and procedures** to
 implement the CJISSECPOL. Having compliant systems is not sufficient; the paperwork is
 itself a requirement, and it recurs as the `XX-1` control in all 18 families.
+
+<Plain>Running secure systems is not enough by itself. You also have to write your policy
+and procedures down, keep them current and hand them out, and that written-document duty
+comes back as the first control in each of the 18 families.</Plain>
 
 ## The priority system
 
@@ -103,6 +120,10 @@ Everything else is marked and scheduled:
 
 The zero-cycle **begins October 1, 2024 and ends September 30, 2027.**
 <Cite page={23} section="§1.4" />
+
+<Plain>A requirement counts against you today if it already existed in version 5.9 or is
+marked Priority 1. The rest are genuine requirements with a start date: no agency is
+penalised for missing them until the zero-cycle ends on September 30, 2027.</Plain>
 
 <Callout type="enforcement" title="What the numbers actually look like">
 The policy's own List of Priorities (<Cite page={17} to={21} />) contains **182

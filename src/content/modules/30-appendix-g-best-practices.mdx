@@ -13,6 +13,14 @@ pdfPages: { start: 352, end: 461 }
 covers: ['G.1', 'G.2', 'G.3', 'G.4', 'G.5', 'G.6', 'G.7', 'G.8', 'G.9']
 enforcement: 'non-normative'
 readingMinutes: 12
+plainSummary: >-
+  Appendix G is 110 pages of advice, about a quarter of the whole 473-page document, and none
+  of it is a requirement. It is other people's material gathered together: NIST papers, a SANS
+  table, a conference handout, some of it years out of date. Nobody can raise a finding against
+  any of it, so read it or skip it as you like. Two pieces repay the time: the mobile appendix,
+  and the three pages on how to check a vendor's encryption certificate. Mistake the rest for
+  policy and you build controls nobody asked for; read it instead of §5 and you arrive at an
+  audit with good practice and a finding.
 objectives:
   - State what Appendix G is, what it weighs, and why neither fact makes it enforceable.
   - Name the nine sub-appendices, their page ranges, and what each one actually contains.
@@ -24,6 +32,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Appendix G introduces itself in one sentence: "This appendix contains best practices."
 <Cite page={352} /> That sentence governs the next 110 pages, through to the start of
@@ -33,6 +42,8 @@ both times inside quoted NIST text about cloning an authenticator key,
 <Cite page={458} /> <Cite page={460} /> and no bracketed priority marking appears anywhere.
 The operative verbs are "should", which appears over a hundred times, and "must", which
 appears over fifty.
+
+<Plain>Those counts are the evidence. "Shall" is the policy's word for a duty, and across 110 pages it appears twice, both times inside text quoted from NIST, so the "should" and "must" around them are advice rather than something CJIS is asking of you.</Plain>
 
 This module is a map, not a summary. You cannot usefully compress 110 pages, and most of
 them do not deserve the compression. What follows is what each sub-appendix contains, which
@@ -99,6 +110,8 @@ is about what a certificate number proves. The standard named beside it does not
 vendor for a certificate number, then check which standard it was issued against.
 </Callout>
 
+<Plain>Appendix G only ever names FIPS 140-2, while <ControlId id="SC-13" /> requires modules certified against FIPS 140-3 and puts an end date on FIPS 140-2 certificates. What still works here is the method: get the validation certificate number, then check which standard it was issued against.</Plain>
+
 ## Skim these, skip the rest
 
 G.3's three scenarios, pp. 370 to 371, are worth ten minutes because they turn key custody
@@ -158,6 +171,8 @@ CJIS Security Policy" and "were the genesis of the Policy".
 Priorities, never from the reprint.
 </Callout>
 
+<Plain>Two different schemes both use the label P1 and they do not mean the same thing. A P1 copied out of the NIST text reprinted in G.5 tells you nothing about what CJIS requires, so take your list from the List of Priorities.</Plain>
+
 ## Three kinds of sentence that read as mandatory
 
 **Restatements of a §5 rule.** G.4 says access to CJI using only the device PIN and embedded
@@ -199,6 +214,8 @@ defers enforcement of `[Priority 2]` through `[Priority 4]`, and there is nothin
 defer. An assessor cannot write a finding against Appendix G. An assessor can and will
 write one against the §5 control that a piece of Appendix G was describing.
 </Callout>
+
+<Plain>The zero-cycle is the grace period holding back enforcement of the Priority 2 to 4 requirements until 2027-09-30. Appendix G is outside it, not because it is already in force, but because it asks nothing of you for enforcement to attach to.</Plain>
 
 ## Two checks to leave with
 

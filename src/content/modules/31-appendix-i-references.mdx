@@ -12,6 +12,13 @@ pdfPages: { start: 470, end: 473 }
 covers: ['FIPS 199', 'FIPS 200', 'FIPS 201', 'NIST IR 8523', 'NIST SP 800-series', 'CNSS Instruction No. 4009', 'FISMA', 'OMB Circular A-130', 'OMB M-07-16', 'USC Title 5 Section 552', 'USC Title 44 Section 3506', 'FBI Security Addendum', 'CJIS Security Policy Risk Assessment']
 enforcement: 'non-normative'
 readingMinutes: 5
+plainSummary: >-
+  Appendix I is a reading list: sixty outside documents named over four pages. Being named
+  there makes nothing required, and the appendix asks nothing of you at all. A document binds
+  you only when a control in §5 points at it, so the force comes from the control and never
+  from this list. The list is also incomplete: the two cryptography standards doing the most
+  work in §5 are not on it. Skip it and you risk either following a document nobody asked for,
+  or assuming these four pages are the full set of standards you have to meet.
 objectives:
   - Name the categories of document Appendix I lists and the issuer behind each.
   - Explain why listing a document here creates no obligation, and say what does create one.
@@ -23,6 +30,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Appendix I is a bibliography: sixty entries over four pages, carrying no priority marking,
 no "shall", and nothing an assessor could write up as a finding. <Cite page={470} to={473} />
@@ -33,6 +41,8 @@ Several of the documents named here are load-bearing elsewhere in the policy. Wh
 control tells you to buy from a named approved list, that external document starts governing
 your build. The obligation comes from the control. Appendix I only supplies the full title of
 what the control pointed at.
+
+<Plain>So a document on this list starts to matter only once a control sends you to it. The control is the thing you have to obey, and Appendix I just tells you the document's full name.</Plain>
 
 ## What the sixty entries are
 
@@ -84,6 +94,8 @@ on FIPS 140-3 and FIPS 197, and neither number appears anywhere in Appendix I.
 external standards will miss the two that do the most work.
 </Callout>
 
+<Plain>The list misleads in both directions: being on it does not make a document required, and being absent from it does not make a document safe to ignore. The test either way is whether a control in §5 names it.</Plain>
+
 ## Which entries a reader will actually meet
 
 Most of the SP 800-series entries are background reading that no control turns into a
@@ -132,6 +144,8 @@ Resolve by **title**, which is the field no other field in the same entry contra
 there is no title, as with 800-64, the entry identifies nothing beyond a number, so confirm
 it against the control that cites it rather than against this page.
 </Callout>
+
+<Plain>Four entries contradict themselves, so the short code in square brackets can send you to the wrong document. Go by the title, and where there is no title, check the control that cites the document instead.</Plain>
 
 ## Three questions to put to any entry
 

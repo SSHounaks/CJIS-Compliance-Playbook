@@ -34,6 +34,18 @@ covers:
   ]
 enforcement: 'mixed'
 readingMinutes: 12
+plainSummary: >-
+  This is the biggest family in the policy, and it holds the technical defences: the edges of
+  your network, encryption for data in transit and data sitting on disk, the keys and
+  certificates behind that encryption, and where in the world criminal justice data may be
+  kept. Nine of the eighteen controls can be penalised at an audit today, and eight of those
+  nine bind because they carry over from the previous version of the policy, not because of
+  their priority number. The figures are exact: a symmetric key of at least 256-bit strength,
+  modules certified under the federal standard FIPS 140-3, and no FIPS 140-2 certificates
+  accepted after September 21, 2026. Storing CJI in a cloud outside the listed countries
+  breaks the rule even when the data is encrypted, and location is only half of that test.
+  Read the priority number first and you will put this family's encryption duties off until
+  2027 by mistake.
 objectives:
   - Name the nine SC controls that are sanctionable today and explain why the priority number alone gives the wrong answer for eight of them.
   - List the six SC-7 enhancements and say why every one of them binds now.
@@ -46,6 +58,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Two numbers set up everything else here. SC is the largest family in the policy, 18 control
 rows against Access Control's 17, and exactly nine of those 18 bind at audit today. The
@@ -107,6 +120,8 @@ publicly accessible components, physically or logically separated from internal 
 connect to external networks only through managed interfaces made of boundary protection
 devices arranged per an organizational security and privacy architecture. <Cite page={258} />
 
+<Plain>Watch and control the traffic where your network meets other networks, and at the important junctions inside it. Keep anything the public can reach on its own separate piece of the network, and go out to other networks only through those managed meeting points.</Plain>
+
 What makes this the control to audit first is that **all six of its enhancements are also
 Priority 1**, so each is sanctionable in its own right.
 
@@ -141,6 +156,8 @@ modules, or a FIPS validated algorithm for symmetric encryption and decryption (
 AES), **with a symmetric cipher key of at least 256-bit strength for CJI in transit**.
 <Cite page={264} />
 
+<Plain>Once CJI travels outside a physically secure location, the encryption protecting it has to come from a module certified under FIPS 140-3, or use an approved algorithm such as AES, and the key has to be at least 256 bits long.</Plain>
+
 <ControlId id="SC-28" /> sets the matching floor at rest: protect CJI outside physically
 secure locations using cryptographic modules certified FIPS 140-3 with a symmetric cipher key
 of at least 256-bit strength, or FIPS 197 with a symmetric cipher key of at least 256-bit
@@ -154,6 +171,8 @@ by the agency** <Cite page={263} />, which is a procurement question before it i
 one. <ControlId id="SC-17" /> requires certificates issued under an agency-level certificate
 authority or obtained from an approved service provider, and only approved trust anchors in
 the stores you manage. <Cite page={265} />
+
+<Plain>Making the keys, handing them out, storing them and destroying them is the agency's job, not the provider's. Certificates have to come from your own certificate authority or an approved provider, and only approved root certificates belong in the certificate stores you run.</Plain>
 
 <Callout type="trap" title="The use cases contradict the control, and the control wins">
 <ControlId id="SC-13" /> carries a dated note: subsequent versions of approved modules under
@@ -186,6 +205,8 @@ environments that reside within the physical boundaries of an APB-member country
 States, U.S. territories, Indian Tribes, and Canada) **and** are under the legal authority of
 an APB-member agency (United States federal, state or territory, Indian Tribe, or the Royal
 Canadian Mounted Police). <Cite page={268} />
+
+<Plain>Two tests, and both have to pass: the machines holding the data sit physically inside one of those countries, and the body legally in charge of them is one of those listed authorities.</Plain>
 
 <Callout type="trap" title="Encryption does not buy you a region">
 "The data is encrypted and we hold the keys, so the storage location does not matter" is the

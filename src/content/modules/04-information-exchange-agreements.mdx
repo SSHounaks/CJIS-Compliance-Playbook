@@ -12,6 +12,16 @@ pdfPages: { start: 35, end: 36 }
 covers: ['5', '5.1', '5.1.1', '5.1.2', '5.1.2.1']
 enforcement: 'existing'
 readingMinutes: 7
+plainSummary: >-
+  Before criminal justice information moves between two bodies, a formal agreement has to
+  exist that sets out the security controls, who is responsible for what, and who owns the
+  data. "Exchange" is wider than a computer link here: fax, paper handed across a counter,
+  e-mail and instant messages are all named. If you pay someone else to run a service, you
+  keep the job of monitoring it, and their incident process has to match this policy rather
+  than their own house standard. There is no control number to tick off anywhere in this
+  part, so a team working from a control spreadsheet can miss all of it. An agreement
+  signed after the data started moving is not a late deliverable, it is a failed
+  requirement, and every rule here can be enforced now.
 objectives:
   - Say at what point an information exchange agreement has to exist, and what happens to an exchange that starts before one does.
   - List the six forms of exchange §5.1.1 names, and explain why an inventory of system interfaces covers only two of them.
@@ -24,6 +34,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Policy Area 1 is two pages long, carries no control ids, and contains a requirement that is
 ordered in time. <ControlId id="§5.1.1" /> opens with three words that do most of the work:
@@ -40,6 +51,9 @@ reasoning and tactical implementation requirements and standards", and the listi
 closes the section has twenty entries: Information Exchange Agreements first, the eighteen
 lettered control families in the middle (AC through SR), and Mobile Devices last.
 <Cite page={35} section="§5" />
+
+<Plain>Section 5 is where the requirements themselves begin. It lists twenty subject areas,
+and only the eighteen in the middle carry a letter code such as AC or SR.</Plain>
 
 The first and last entries carry no family code. That changes how you find things here.
 There is no `IEA-1` to look up and no control row to tick off. Every requirement in Policy
@@ -115,6 +129,10 @@ monitored and reviewed. The CJA, authorized agency, or FBI shall maintain suffic
 overall control and visibility into all security aspects, to include but not limited to
 identification of vulnerabilities and information security incident reporting/response.
 <Cite page={36} section="§5.1.2" />
+
+<Plain>Someone on your side has to keep reading what the provider sends, and stay close
+enough to the work to see weaknesses and incidents for themselves. Hiring a provider does
+not hand that watching job over to them.</Plain>
 
 Then the clause that catches people: the incident reporting/response process used by the
 service provider shall conform to the incident reporting/response specifications provided

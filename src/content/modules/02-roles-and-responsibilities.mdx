@@ -26,6 +26,14 @@ covers:
   - '3.2.13'
 enforcement: 'existing'
 readingMinutes: 9
+plainSummary: >-
+  The policy names thirteen roles and says who is allowed to hold each one. Three of them
+  cannot be filled by a contractor, and the agency keeps the power to decide who gets access
+  to criminal justice information even when an outside company runs the system. It also
+  fixes who you tell about a security incident: your CSA's information security officer,
+  who passes the serious ones on, rather than the FBI direct. None of this has a waiting
+  period, so an auditor expects these people to be named now. A contractor holding a role
+  the policy reserves is a finding by itself, however well the system is run.
 objectives:
   - Name the three roles §3 restricts by who may hold them, and quote the wording each uses.
   - State where management and control of security requirements remains when a system is operated externally.
@@ -37,6 +45,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Two mistakes make §3 useless to you. The first is reading it as an organisation chart, a
 list of titles to be matched against whoever already holds something similar. The second
@@ -123,6 +132,10 @@ administration of criminal justice pursuant to a statute or executive order** *a
 justice**. State and federal Inspectors General Offices are named as included.
 <Cite page={27} section="§3.2.4" />
 
+<Plain>Both halves have to be true at the same time. A law or an executive order must give
+you criminal justice work, and a large share of your yearly budget must go on doing it, so
+doing some of that work is not enough on its own.</Plain>
+
 An NCJA is defined, **for the purposes of access to CJI**, as an entity or any subunit
 thereof that **provides services primarily for purposes other than the administration of
 criminal justice**. <Cite page={27} section="§3.2.5" />
@@ -143,6 +156,10 @@ instruments: the CJIS Security Addendum, the Security and Management Control Out
 Standard for Non-Channeling, or the Security and Management Control Outsourcing Standard
 for Channeling. The CA entering that agreement **shall appoint an Agency Coordinator**.
 <Cite page={28} section="§3.2.6" />
+
+<Plain>Any agency that signs one of those three standard agreements with a private firm is
+the Contracting Agency, whether it is a CJA or either kind of NCJA. Naming an Agency
+Coordinator to manage that relationship comes with the signature.</Plain>
 
 The AC manages the agreement between the Contractor and the agency, and is responsible for
 the supervision and integrity of the system, training and continuing education of employees
@@ -228,6 +245,10 @@ law to promulgate rules and procedures for use of the Interstate Identification 
 for noncriminal justice purposes, and it **depends on the CJISSECPOL as the definitive
 source** for standards defining the security and privacy of records exchanged with
 noncriminal justice practitioners. <Cite page={25} section="§3.1" />
+
+<Plain>The Compact Council writes its own rules for using the national index of criminal
+history records outside criminal justice work, but for the security and privacy of those
+records it points back at this policy. The two rulebooks stack, they do not compete.</Plain>
 
 <Callout type="enforcement" title="§3 carries no priority markings at all">
 Nothing across these six pages carries a bracketed Priority or Existing marking of any kind.

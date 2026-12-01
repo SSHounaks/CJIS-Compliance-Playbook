@@ -72,6 +72,35 @@ import PageCite from '@/components/PageCite.astro';
 4. **Quote sparingly and exactly.** Policy §1.5 permits sharing, but a paraphrase
    presented as a quotation is still wrong.
 
+### The plain layer
+
+Every module carries a `plainSummary` in frontmatter: three to five short sentences for a
+reader who has never opened a security policy. It shows only in Normal mode, above the
+precise summary.
+
+```yaml
+plainSummary: >-
+  This part of the policy is about who may touch criminal justice data. It matters because
+  the rules reach your contractors, not just your own staff. Skip it and you will scope an
+  assessment too narrowly.
+```
+
+Inside the body, `<Plain>` glosses a hard paragraph in one or two sentences:
+
+```mdx
+import Plain from '@/components/Plain.astro';
+
+<Plain>In practice this means a password alone is not enough from outside the building.</Plain>
+```
+
+Rules for both:
+
+- **Simplify the language, never the substance.** No rounded numbers, no softened
+  deadlines, no dropped conditions.
+- Introduce no fact, citation, control id or date that is not already in the module.
+- Place a gloss **after** the paragraph it explains, never before, and never in place of it.
+- Use glosses sparingly. Two to four per module. If a module needs more, rewrite the prose.
+
 ### Callouts
 
 - `type="trap"`: something readers reliably get wrong. Use these heavily; they are the

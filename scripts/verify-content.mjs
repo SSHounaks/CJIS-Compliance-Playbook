@@ -95,6 +95,11 @@ for (const file of moduleFiles) {
   if (seenOrders.has(order)) err(file, `duplicate order ${order}, also in ${seenOrders.get(order)}`);
   seenOrders.set(order, file);
 
+  // Every module carries a plain summary. It is the only part of Normal mode
+  // that is authored rather than derived, so a missing one is a silent gap
+  // for exactly the reader it was added for.
+  if (!/^plainSummary:/m.test(raw)) err(file, 'missing plainSummary (DESIGN.md §12)');
+
   const ref = fm.outlineRef?.replace(/^['"]|['"]$/g, '');
   if (!ref) err(file, 'missing outlineRef');
   else if (!outlineRefs.has(ref)) err(file, `outlineRef '${ref}' is not in outline.json`);

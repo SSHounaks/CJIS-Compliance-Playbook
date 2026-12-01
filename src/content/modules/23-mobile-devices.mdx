@@ -13,6 +13,15 @@ pdfPages: { start: 289, end: 295 }
 covers: ['5.20.1.2', '5.20.1.2.1', '5.20.1.2.2', '5.20.1.3', '5.20.1.4', '5.20.2', '5.20.3', '5.20.4', '5.20.4.1', '5.20.4.2', '5.20.4.3', '5.20.5', '5.20.6', '5.20.7', '5.20.7.1', '5.20.7.2', '5.20.7.2.1', '5.20.7.3']
 enforcement: 'existing'
 readingMinutes: 10
+plainSummary: >-
+  Policy Area 20 covers the phones, tablets and laptops that leave the building. A device
+  that has been rooted or jailbroken, meaning someone has unlocked parts the maker sealed,
+  may not be used for CJI at any time. Reach CJI directly from a device with a limited-feature
+  operating system, which here means a phone or tablet rather than a Windows or Linux
+  machine, and you need management software doing eleven named things. Where an exception is
+  allowed, the CSO (the CJIS Systems Officer) is the one who decides it applies, not the
+  agency reading the page. Every "shall" in these seven pages is enforceable today, so none
+  of it waits for 2027.
 objectives:
   - State exactly what §5.20.1.2.2 exempts, and name requirements the same handset still carries.
   - List the eleven MDM controls §5.20.2 requires, say which devices they are scoped to, and name who makes the final determination on the exception.
@@ -25,6 +34,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Policy Area 20 closes §5; the appendices open on the page after it. <Cite page={295} />
 Most of it describes technology rather than naming controls. Three of its sentences are
@@ -54,6 +64,8 @@ device, and erasure of cached authenticators when the session is terminated.
 procedures of <ControlId id="§5.20.5" />. <Cite page={293} section="§5.20.5" />
 </Callout>
 
+<Plain>The exemption lets go of two things, encryption and authentication, and only for the voice call itself. The same handset still has to meet every other mobile rule.</Plain>
+
 ## Abroad is inspected twice
 
 Internal functions may be modified or compromised by the cellular carrier during
@@ -75,6 +87,8 @@ could have changed yet. <ControlId id="§5.20.5" /> reinforces it, listing "devi
 compromise outside the United States" as a reporting situation of its own.
 <Cite page={293} section="§5.20.5" />
 </Callout>
+
+<Plain>Inspect the device before it goes and again when it comes back. The second check is the one that counts, because the change you are looking for happens while the device is abroad.</Plain>
 
 ## Hotspots, and the access points above them
 
@@ -129,6 +143,8 @@ repositories, applications or services. <Cite page={291} section="§5.20.2" />
 **The determination is not yours.** The CSO makes it. An agency running without an MDM on
 the strength of its own reading has not met the exception.
 </Callout>
+
+<Plain>Eleven features is the floor, so a product doing nine of them has not got most of the way there. And if you think your setup qualifies for the exception, the CSO has to be the one who says so.</Plain>
 
 The ban on rooted and jailbroken devices sits above that list, and detection of them is
 separately item (d). Two obligations, not one: detecting the device does not discharge the
@@ -225,6 +241,8 @@ non-modernized section, treated as an existing requirement, and it continues to 
 and sanctionable. That is the opposite of a section printed with `[Priority 2]`, which sits
 in the zero-cycle ending 2027-09-30. Every "shall" above binds now.
 </Callout>
+
+<Plain>A section printed with no priority label is older text the policy carried over unchanged, and carried-over text is enforceable now. Unmarked means in force, not exempt.</Plain>
 
 ## Two checks to leave with
 

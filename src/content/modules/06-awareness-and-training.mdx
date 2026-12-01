@@ -13,6 +13,15 @@ pdfPages: { start: 58, end: 65 }
 covers: ['AT-1', 'AT-2', 'AT-3', 'AT-4']
 enforcement: 'mixed'
 readingMinutes: 11
+plainSummary: >-
+  These rules decide who has to be taught about security, what the lessons have to cover, and
+  how long you keep proof that the lesson happened. The test is not whether someone logs in to
+  a system. Anyone who can enter a secure room without an escort, or see criminal justice
+  information that is not encrypted, is in scope, cleaning staff and contractors included.
+  People are trained before they get access, every year after that, and within 30 days of a
+  security incident they were involved in. Three of the five rows here can already be used
+  against you at an audit, and individual training records have to be kept for at least three
+  years.
 objectives:
   - Decide who inside an agency needs AT training using the unescorted-access test rather than a list of job titles.
   - Name the training deadlines in AT-2 and AT-3, including the 30 day post-incident clock.
@@ -24,6 +33,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 The word that decides who needs training here is not "user". It is "unescorted".
 <ControlId id="AT-1" /> scopes itself to personnel whose "unescorted logical or physical
@@ -94,6 +104,8 @@ review of both policy and procedures annually and following changes in the opera
 environment, security incidents, or changes to the CJIS Security Policy.
 <Cite page={58} section="AT-1" />
 
+<Plain>In practice this means writing a policy of your own, covering why the training exists, who it applies to, who runs it and how compliance is handled, plus the procedures that carry it out. Both get reviewed every year, and again after a security incident, a change in how you operate, or a change to the CJIS Security Policy.</Plain>
+
 <Callout type="source" title="AT-1 discussion">
 "Simply restating controls does not constitute an organizational policy or procedure."
 <Cite page={59} />
@@ -145,6 +157,8 @@ gather information about the organization to support future attacks <Cite page={
 <ControlId id="AT-2" />(3) then reappears as a mandatory General User topic inside
 <ControlId id="AT-3" /> d 2 <Cite page={62} />, so it is owed twice over.
 
+<Plain>Both add-ons bind alongside the main control, so staff have to be taught to spot a colleague turning into an insider risk, and to spot someone tricking them into handing over access or quietly collecting facts about the agency for a later attack. That second topic then turns up again as a required General User topic, so it is owed in two places.</Plain>
+
 ## AT-3: role-based training, and why the lists stack
 
 Four role categories: all individuals with unescorted access to a physically secure
@@ -172,6 +186,8 @@ Policy" <Cite page={62} />. d 4 adds §3.2.9, the Authorized Recipient
 Security Officer role, additional agency roles, a summary of audit findings from previous
 state audits of local agencies, and findings from the last FBI CJIS Division audit
 <Cite page={62} to={63} />.
+
+<Plain>Each role's list is added to the ones above it, so a privileged user owes d 3 plus everything in d 1 and d 2. That is why the counts in the table climb from 8 to 43 instead of starting again for each role.</Plain>
 
 <Callout type="trap" title="Accepting another agency's training moves the risk onto you">
 The CSO or SIB Chief may accept documentation of completed role-based training from another

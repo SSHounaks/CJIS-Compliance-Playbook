@@ -12,6 +12,15 @@ pdfPages: { start: 317, end: 322 }
 covers: ['C.1-A', 'C.1-B', 'C.1-C', 'C.1-D']
 enforcement: 'non-normative'
 readingMinutes: 4
+plainSummary: >-
+  Appendix C prints four example network drawings plus two pages about them. None of it is a
+  rule: the appendix says twice on one page that the drawings are not a required method, so
+  nobody can fault your network for looking different. Your own diagram is still required
+  though, by a separate control called CM-2 Baseline Configuration, and an auditor reads it as
+  proof that you know where the data goes. The examples leave out three things on purpose, and
+  the appendix tells you to put all three in your own version: maker and model, every
+  component, and how many client machines you have. Skip it and you risk copying those gaps, or
+  letting someone argue your network is wrong because it does not match the picture.
 objectives:
   - State what Appendix C says its diagrams are for, and the limit it puts on them twice on one page.
   - Name the control the appendix ties the diagrams to, and say where the obligation to produce a drawing actually comes from.
@@ -23,6 +32,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Appendix C is six pages: two of prose and four full-page drawings. The prose opens by saying
 what the drawings are not. The diagrams labeled C.1-A through C.1-D are examples for agencies
@@ -37,6 +47,8 @@ and their stated purpose is to aid agencies in their understanding of diagram ex
 It makes the same point a second time, about C.1-A, in different words: these diagrams in no
 way constitute a standard for network engineering, but rather, for the expected quality of
 documentation. <Cite page={317} />
+
+<Plain>These four drawings are advice about how to document a network, not a rule about how to build one. You can follow them or ignore them, and an auditor cannot mark you down either way.</Plain>
 
 <Callout type="trap" title="An appendix is not automatically a requirement, and that cuts both ways">
 The first wrong reading treats the drawings as a template, so an agency redraws its network
@@ -59,6 +71,8 @@ during transit and at rest. <Cite page={317} /> That is the sentence to quote wh
 is treated as an operations convenience that engineering will update when it gets time. The
 appendix gives an operational reason as well, troubleshooting and optimization, but the audit
 reason is the one above. <Cite page={317} />
+
+<Plain>The diagram is evidence, not an engineering convenience. If it is out of date you have no way to show an auditor how the data is protected while it moves and while it sits in storage.</Plain>
 
 ## The four figures, and where to look at them
 
@@ -114,6 +128,8 @@ product by the FBI CJIS Division. <Cite page={317} /> Those are two separate sta
 first frees your drawing conventions. The second forecloses a procurement argument: a product
 shown in a federal security policy's own example has not been blessed by the FBI, and citing
 it that way in a bid misrepresents the source.
+
+<Plain>A product drawn in one of these pictures is not the FBI recommending it. A supplier who says otherwise, or a bid that leans on it, is misreading the appendix.</Plain>
 
 <Callout type="enforcement" title="Nothing in Appendix C is independently sanctionable">
 No priority marking and no "shall" appears in the appendix's prose. <Cite page={317} to={318} />

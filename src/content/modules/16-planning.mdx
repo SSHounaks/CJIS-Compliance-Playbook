@@ -13,6 +13,15 @@ pdfPages: { start: 217, end: 224 }
 covers: ['PL-1', 'PL-2', 'PL-4', 'PL-8', 'PL-9', 'PL-10', 'PL-11']
 enforcement: 'p2'
 readingMinutes: 10
+plainSummary: >-
+  Planning is the family about writing things down: a security and privacy plan for the
+  system, rules of behavior that staff sign, architecture documents, and a record of which
+  controls you picked and why. That plan is usually the first thing an assessor opens,
+  because it is where you state what you chose and the reasoning behind it. None of these
+  seven controls can be penalised at an audit before 2027-10-01, so the pressure here is
+  self-imposed. Skip them anyway and you collect the quiet failures: a plan with no privacy
+  content, a signature taken on someone's first day and never renewed, and tailoring
+  decisions nobody wrote a reason for.
 objectives:
   - State how many PL controls bind at audit today and how many sit in the zero-cycle.
   - List what the system security and privacy plan must contain, who approves it, and when.
@@ -25,6 +34,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Two things go wrong in this family before anyone reads a word of it. The first is treating
 it as paperwork: the plan <ControlId id="PL-2" /> requires is the document an assessor
@@ -128,6 +138,8 @@ modifications**, updates to address changes or problems found during implementat
 control assessments, and protection of the plans from unauthorized disclosure and
 modification. <Cite page={218} />
 
+<Plain>The sign-off has to come before the plan is put into effect, not after. From then on you re-read it at least once a year and again when the system changes, you pass on copies and tell people what has changed, and you keep the plan itself safe from anyone reading or altering it who should not.</Plain>
+
 <Callout type="trap" title="The plan is not required to be one document">
 The discussion is explicit that security and privacy plans need not be single documents.
 They can be a collection of various documents, including documents that already exist, and
@@ -152,6 +164,8 @@ privacy; receive a documented acknowledgment **before authorizing access**; revi
 update the rules at least annually; and require individuals who acknowledged a previous
 version to read and re-acknowledge **annually, or when the rules are revised or updated.**
 <Cite page={220} />
+
+<Plain>Four jobs in order: write the rules down, collect a signature before you hand over access, refresh the rules every year, and have people read and sign again every year as well as when the rules change.</Plain>
 
 <Callout type="trap" title="Signing at onboarding does not satisfy PL-4">
 Clause (d) is a yearly obligation on top of the version-change obligation, and the word in
@@ -199,6 +213,8 @@ individuals; how the architectures integrate into and support the enterprise arc
 and any assumptions about, and dependencies on, external systems and services.
 <Cite page={221} /> They are reviewed and updated at least annually or when changes to the
 system or its environment occur.
+
+<Plain>A written description of how the system keeps information secret, correct and available, how it handles personal information, how it fits into the rest of the agency's setup, and what it relies on from outside. It is looked at again every year, and whenever the system or its surroundings change.</Plain>
 
 The fourth item is the one that matters most for cloud-hosted CJI: the discussion is direct
 that organizations increasingly do not control all information resources, and that key

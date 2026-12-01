@@ -37,6 +37,7 @@ const quiz = await getEntry('quizzes', entry.id);
   pdfPages={entry.data.pdfPages}
   covers={entry.data.covers}
   objectives={entry.data.objectives}
+  plainSummary={entry.data.plainSummary}
   headings={headings}
   hasQuiz={quiz !== undefined}
   moduleId={entry.id}

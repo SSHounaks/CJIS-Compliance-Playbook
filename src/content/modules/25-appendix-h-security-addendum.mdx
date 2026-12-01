@@ -12,6 +12,14 @@ pdfPages: { start: 462, end: 469 }
 covers: ['1.01', '1.02', '2.01', '3.01', '4.01', '4.02', '4.03', '5.01', '6.01', '6.02', '6.03', '6.04', '6.05']
 enforcement: 'existing'
 readingMinutes: 8
+plainSummary: >-
+  Appendix H is the part a private company actually signs. It is contract text, attached to
+  the agreement between a government agency and its contractor, and it does create duties: on
+  the agency, on the company, and on each employee who signs the certification page. Those
+  duties are not mirror images of each other, so check which side every clause names before
+  you assume it is yours or theirs. None of it is waiting for a future date. Break it and the
+  consequences run from suspended access to the contract ending, and for an individual, to
+  losing a job or being prosecuted.
 objectives:
   - Name the four parts of Appendix H and say which one an individual contractor employee signs.
   - State what 2.01 puts on the Contracting Government Agency, and who keeps the signed acknowledgments.
@@ -24,6 +32,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Everywhere else in this document an agency adopts a policy. Appendix H is the part a private
 company signs: contract text, appended to and incorporated by reference in a
@@ -44,6 +53,8 @@ amendment on H-5 is executed by representatives of both contracting parties.
 and by a contractor representative. <Cite page={469} /> The Addendum itself has no signature
 block.
 
+<Plain>Three different signatures appear across these pages. Both organisations sign the example amendment, the individual employee and a company representative sign the certification page, and the Addendum itself is signed by nobody.</Plain>
+
 ## Where the authority comes from
 
 Until mid-1999, 28 C.F.R. Part 20 subpart C and the NCIC policy paper approved December 6,
@@ -61,6 +72,8 @@ designee, and where functions are privatized the contractor's access is restrict
 that necessary to perform the privatized tasks, with no authority to access, modify, use or
 disseminate the data in any manner not expressly authorized by the government agency in
 consultation with the FBI. <Cite page={465} />
+
+<Plain>Until 1999 this data had to stay in government hands. The rule that changed it lets a private company in only under an agreement carrying this Addendum, and only for as much access as the contracted work actually needs.</Plain>
 
 ## The two parties, and who is in scope
 
@@ -114,6 +127,8 @@ locked in a version omits the operative clause. Pair it with 6.04: the Contracto
 obligations move forward with each release, while the instrument imposing them cannot be
 edited by either signatory.
 </Callout>
+
+<Plain>The signed receipts stay with the government agency, not in the vendor's own files, and it is the agency's job to collect them. Signing also does not freeze the policy at that day's version: later versions bind the contractor too.</Plain>
 
 ## Security violations
 
@@ -177,6 +192,8 @@ Agreement which impose more stringent requirements upon the Contractor.
 contract cannot ask for more" is backwards, and 6.04 does not rescue it: 6.04 protects the
 Addendum's own text, not the agreement it is attached to.
 </Callout>
+
+<Plain>This Addendum sets a minimum, not a maximum. A contract is free to ask more of the contractor, and the clause that stops people editing the Addendum does not stop that.</Plain>
 
 ## The Certification page is personal
 

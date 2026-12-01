@@ -58,6 +58,13 @@ const modules = defineCollection({
     /** Policy section numbers covered, e.g. ['1.1', '1.2'] or ['AC-2', 'AC-3']. */
     covers: z.array(z.string()).default([]),
     enforcement: z.enum(ENFORCEMENT).default('mixed'),
+    /**
+     * Three to five plain sentences shown only in Normal mode, above the
+     * precise summary. This is the one place the site is allowed to explain
+     * a part of the policy in its own words rather than the policy's, which
+     * is why it sits beside the exact wording instead of replacing it.
+     */
+    plainSummary: z.string().optional(),
     /** What a reader should be able to do after this module. */
     objectives: z.array(z.string()).min(1),
     readingMinutes: z.number().int().positive(),

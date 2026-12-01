@@ -12,6 +12,12 @@ pdfPages: { start: 296, end: 312 }
 covers: ['Criminal Justice Agency', 'Noncriminal Justice Agency', 'Administration of Criminal Justice', 'Authorized Recipient', 'Authorized User/Personnel', 'Dissemination', 'Secondary Dissemination', 'Outsourcing', 'Outsourcing Standard', 'Physically Secure Location', 'Criminal Justice Conveyance', 'Escort', 'Virtual Escort', 'Agency Controlled Mobile Device', 'Agency Issued Mobile Device', 'Mobile Device', 'Property Data']
 enforcement: 'definitional'
 readingMinutes: 11
+plainSummary: >-
+  Appendix A is the policy's dictionary. It asks nothing of you: no entry here can be written
+  up as a finding against your agency. What it does instead is set how far every other rule
+  reaches, because the rest of the policy is written in these words. Narrow a definition in
+  your own head and you have quietly narrowed the rule that uses it. Read past this appendix
+  and you can end up arguing you are out of scope on a reading the policy never offered.
 objectives:
   - Explain why an appendix that states no requirement still changes which requirements apply to you.
   - Apply the two-part Criminal Justice Agency test and place an agency in the right NCJA subcategory.
@@ -23,6 +29,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Appendix A requires nothing. It carries no priority marking, no "shall", and no entry in it
 can stand as a finding, which is why readers treat it as a lookup table. That is expensive.
@@ -37,6 +44,8 @@ description is often a conjunction, and every element has to hold. The second is
 **attached condition**, a clause that narrows or widens a class after defining it ("when
 accompanied by", "during operational periods", "can be agency issued or BYOD"). The
 condition is the operative part, and the part a local paraphrase drops.
+
+<Plain>Two things go wrong when people read definitions. An entry joined by the word "and" is a test you have to pass on every part, and an entry with a condition hanging off the end means something quite different once that condition is dropped.</Plain>
 
 ## Who counts as a criminal justice agency
 
@@ -67,6 +76,8 @@ though CJI passes through its hands daily. The Management Control Agreement exis
 arrangement, and its entry says the agreement must preserve the CJA's authority over all
 aspects of <ControlId id="§3.2.2" />. <Cite page={306} section="MCA" />
 </Callout>
+
+<Plain>Doing criminal justice work is not enough on its own. You also have to be doing it under a statute or executive order, and spending a large share of your yearly budget on it.</Plain>
 
 ## Administration of criminal justice is the hinge term
 
@@ -182,6 +193,8 @@ is enrolled in central management; one addressed to an **agency issued** device 
 Sorting a fleet by who paid for the hardware gets that first case wrong every time.
 </Callout>
 
+<Plain>Who paid for the phone is not the question. A staff member's own phone becomes agency controlled the moment it is enrolled in the agency's central management, and rules written for controlled devices then reach it.</Plain>
+
 The base term is broader than expected. A Mobile Device is "any portable device used to
 access CJI via a wireless connection (e.g., cellular, Wi-Fi, Bluetooth, etc.)", so the
 class turns on how the device reaches CJI, not on its shape or operating system.
@@ -202,6 +215,8 @@ on: PII is information that distinguishes or traces an identity "alone or when c
 with other personal or identifying information which is linked or linkable to a specific
 individual". <Cite page={308} /> That is a test about context: whether a plate number is
 CJI can change when a second field sits beside it.
+
+<Plain>Whether a piece of data counts can change with what sits next to it. A plate number on its own and the same plate number beside a person's name are not the same thing.</Plain>
 
 The CHRI entry carries a narrowing that is missed in the other direction. After describing
 arrests, detentions, charges and any disposition arising from them, it adds that the term

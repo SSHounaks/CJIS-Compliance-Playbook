@@ -12,6 +12,13 @@ pdfPages: { start: 313, end: 316 }
 covers: ['AA', 'AC', 'AP', 'APB', 'CGA', 'CSA', 'CSIRC', 'CSO', 'CSP', 'DAA', 'HIDS', 'HIPS', 'IDS', 'IP', 'IPS', 'ISO', 'IT', 'LASO', 'NIDS', 'NIPS', 'QA', 'RF', 'RP', 'SA', 'SCO', 'SP', 'SPRC', 'TAC', 'VM']
 enforcement: 'definitional'
 readingMinutes: 5
+plainSummary: >-
+  Appendix B is a list of 94 short forms and what the letters stand for. It asks nothing of
+  you and it defines nothing: an expansion gives you the words, never the test behind them.
+  Its value is in the clashes, because some two-letter codes mean one thing in this table and
+  something unrelated in the body of the policy. Look a short form up here, find nothing, and
+  conclude it is not a term of art, and you will have walked past a real definition sitting
+  in Appendix A.
 objectives:
   - Tell an Appendix B acronym apart from a §5 control family code when both are two letters.
   - Name the short form that carries three meanings in this policy and appears in Appendix B under none of them.
@@ -22,6 +29,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Appendix B is one table: 94 rows, an acronym on the left and its expansion on the right.
 <Cite page={313} to={316} /> It carries no requirement, and unlike
@@ -53,6 +61,8 @@ A bare `AC` or `SA` in prose is the Appendix B reading: a person or a contract, 
 control.
 </Callout>
 
+<Plain>Two letters followed by a hyphen and a number is a control, as in AC-2. The same two letters standing alone is the Appendix B reading: a person or a document, not a control.</Plain>
+
 ## CA is the collision the table does not list
 
 Appendix B lists **CGA**, Contracting Government Agency. <Cite page={313} /> It does not
@@ -70,6 +80,8 @@ Looking one up here and finding nothing reads as "not a term of art". It is the 
 those are defined terms, and their definitions sit in Appendix A. Appendix B is a list of
 expansions, not an index of every short form the document uses.
 </Callout>
+
+<Plain>A short form missing from this table has not been ruled out. Eight of them are proper defined terms, with their entries over in Appendix A.</Plain>
 
 ## Neighbours that differ by one letter
 

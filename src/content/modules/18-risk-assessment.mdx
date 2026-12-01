@@ -13,6 +13,14 @@ pdfPages: { start: 234, end: 240 }
 covers: ['RA-1', 'RA-2', 'RA-3', 'RA-5', 'RA-7', 'RA-9']
 enforcement: 'mixed'
 readingMinutes: 9
+plainSummary: >-
+  Risk assessment sounds like a planning exercise, and five of these six controls really are
+  deferred to 2027. The sixth is not. You have to scan your systems and the applications they
+  host for known weaknesses at least monthly, and again whenever a new weakness affecting you
+  is reported, then fix what you find on a clock: 15 days for critical, 30 for high, 60 for
+  medium, 90 for low. You also have to run a channel the public can find for reporting flaws
+  to you, worded so that good-faith research is allowed. All of that can be penalised at an
+  audit today, so the family that reads like paperwork is the one carrying live deadlines.
 objectives:
   - Name the one RA control that binds at audit today and the five that sit in the zero-cycle.
   - Recite the four RA-5 remediation deadlines and the scanning frequency that starts the clock.
@@ -24,6 +32,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 The mistake that costs agencies money in this family is reading its name. "Risk Assessment"
 sounds like a planning exercise, and five of the six controls here are in fact deferred.
@@ -92,6 +101,8 @@ Database as sources. <Cite page={237} /> Clause (c) requires analysis of the res
 assessment and vulnerability scanning responsibilities, and clause (f) requires tooling that
 can readily update the vulnerabilities to be scanned. <Cite page={237} />
 
+<Plain>The scanner has to use the standard naming schemes for flaws, platforms and bad settings, so that a result means the same thing to everyone who reads it. You then have to study what came back, tell the people who hold risk and scanning duties, and be able to load new flaws for the scanner to look for.</Plain>
+
 <Callout type="trap" title="Two things the text does not say">
 It does not say the remediation clock starts at discovery, at scan completion, or at
 report. Clause (d) gives the deadlines and leaves the start point to the agency, so write
@@ -152,6 +163,8 @@ of adverse effects **on individuals** arising from the processing of personally 
 information. <Cite page={235} /> That third limb is a privacy risk determination, distinct
 from the system harm analysis above it.
 
+<Plain>The last part asks a different question from the two before it: not what the agency stands to lose, but what the people whose personal information you handle stand to lose.</Plain>
+
 Then the cadence, which is the part people get wrong. Review risk assessment results **at
 least quarterly**, and update the risk assessment **at least quarterly** or when there are
 significant changes to the system, its environment of operation, or other conditions that
@@ -210,6 +223,8 @@ implementation **and maintenance** stages of the system development life cycle.
 components allowing unmediated access to critical components are themselves critical, and
 that criticality analysis of information is conducted as part of security categorization in
 RA-2. <Cite page={240} />
+
+<Plain>If one part of the system can reach a critical part directly, with nothing in between to check it, that part counts as critical as well.</Plain>
 
 ## RA-1, and the sentence that disqualifies most policies
 

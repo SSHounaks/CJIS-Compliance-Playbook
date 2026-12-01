@@ -12,6 +12,13 @@ pdfPages: { start: 349, end: 351 }
 covers: ['Appendix E', 'Appendix F']
 enforcement: 'non-normative'
 readingMinutes: 2
+plainSummary: >-
+  Appendix E is one page listing about twenty-five security organisations and websites.
+  Appendix F is a single sample form for reporting a security incident. Neither asks anything
+  of you: no rule, no deadline, nothing an assessor can hold you to, so you can skip both and
+  lose nothing. The only thing worth taking away is that they exist, so you recognise that
+  pointing at them adds no authority to a claim. The risk runs the other way: if your own local
+  policy promises to follow the Appendix E list, you will be measured against that promise.
 objectives:
   - State what Appendices E and F contain and, more precisely, what they do not oblige you to do.
   - Explain why a listing in Appendix E is neither an endorsement nor the basis of a finding.
@@ -20,6 +27,7 @@ objectives:
 
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
+import Plain from '@/components/Plain.astro';
 
 Appendix E is a list of names. Appendix F is one sentence and one form. Together they occupy
 three pages and neither states a requirement. <Cite page={349} to={351} /> This module is
@@ -39,6 +47,8 @@ to or consult any entry. It carries no priority marking, no "shall" and no contr
 nothing in it can stand as a finding. It is not an endorsement either: every entry is a bare
 name, with no description, no ranking and no statement of why it was included.
 <Cite page={349} />
+
+<Plain>A priority marking, the word "shall" and a control number are the signs that a passage is asking something of you. This list has none of the three, so nobody can write you up for ignoring a name on it.</Plain>
 
 The list is undated. The policy does not say when it was assembled or last reviewed, and the
 entries are of very different kinds. <Cite page={349} /> Treat it as a starting point for

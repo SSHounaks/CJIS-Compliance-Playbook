@@ -14,6 +14,17 @@ pdfPages: { start: 87, end: 100 }
 covers: ['CM-1', 'CM-2', 'CM-3', 'CM-4', 'CM-5', 'CM-6', 'CM-7', 'CM-8', 'CM-9', 'CM-10', 'CM-11', 'CM-12']
 enforcement: 'mixed'
 readingMinutes: 11
+plainSummary: >-
+  Configuration management is about knowing exactly how your systems are set up, keeping that
+  record current, and controlling who is allowed to change it. Five of the twelve controls
+  can already be used against you at an audit, and all five are technical: a baseline and a
+  network drawing, enforced limits on who may change the system, hardened settings, switching
+  off anything the job does not need, and an inventory of every component. The paperwork
+  half, meaning the written policy, the change board and the configuration management plan,
+  is just as real but is not enforced at audit until the grace period ends on 2027-09-30.
+  Most agencies have built the paperwork half first, which is the wrong way round. Without a
+  current baseline and inventory you cannot tell an approved change from an intruder's, and
+  software nobody approved runs because nothing is in place to stop it.
 objectives:
   - Name the five CM controls that bind today and the seven that sit in the zero-cycle.
   - List the two artefacts CM-2 requires and the four events that force a review of both.
@@ -25,6 +36,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 This family divides almost exactly in half, and the half that binds today is not the half
 most agencies have built. The five sanctionable controls are the technical ones: the
@@ -88,6 +100,8 @@ high risk, then on return examine the device for physical tampering, purge and r
 drives as required, and confirm the controls are still functional.
 <Cite page={89} section="CM-2(7)" />
 
+<Plain>The travel rule is the concrete one: hand the traveller a device built to the policy, then when they return check it for signs of tampering, wipe and rebuild the drives if that is needed, and confirm the controls still work.</Plain>
+
 <Callout type="trap" title="Annual is a floor, not a schedule">
 "We review the baseline every year" satisfies one of four triggers.
 <ControlId id="CM-2" />c says **at least** annually, and then adds two event triggers that
@@ -125,6 +139,8 @@ personnel on that board. <Cite page={91} section="CM-3(4)" /> <ControlId id="CM-
 Priority 3, adds impact analysis before implementation and verification that the impacted
 controls still operate as intended afterwards. <Cite page={91} to={92} section="CM-4" />
 
+<Plain>All of that, the board, the impact analyses and the two year record of controlled changes, is approved and dated rather than enforced at audit today. The single sentence above it, enforcing who may change the system, is the part an auditor can act on now.</Plain>
+
 <Callout type="trap" title="A change board is not what the auditor can sanction you on yet">
 This is the most common inversion in the family. Agencies invest in the board, the ticket
 workflow and the change calendar, which are <ControlId id="CM-3" /> and
@@ -148,6 +164,8 @@ them, identify, document and approve any deviations for components that store, p
 transmit CJI based on operational requirements, and monitor and control changes to the
 settings. <Cite page={93} section="CM-6" /> Deviations are permitted. Undocumented ones are
 not, and the approval is an agency act: CM-6c names no external approver.
+
+<Plain>Set everything to the tightest configuration the work still allows, following a recognised hardening guide. You may depart from it where operations genuinely require it, but each departure has to be written down and approved, and that approval is the agency's own to give.</Plain>
 
 <ControlId id="CM-7" /> is the heaviest lift here, and all of it is Priority 1. Configure
 the system to provide only essential capabilities, and prohibit or restrict functions,
