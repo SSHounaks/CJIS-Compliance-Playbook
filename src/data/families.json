@@ -1,0 +1,20 @@
+[
+  { "code": "AC", "name": "Access Control", "start": 37, "end": 57 },
+  { "code": "AT", "name": "Awareness and Training", "start": 58, "end": 65 },
+  { "code": "AU", "name": "Audit and Accountability", "start": 66, "end": 75 },
+  { "code": "CA", "name": "Assessment, Authorization, and Monitoring", "start": 76, "end": 86 },
+  { "code": "CM", "name": "Configuration Management", "start": 87, "end": 100 },
+  { "code": "CP", "name": "Contingency Planning", "start": 101, "end": 112 },
+  { "code": "IA", "name": "Identification and Authentication", "start": 113, "end": 187 },
+  { "code": "IR", "name": "Incident Response", "start": 188, "end": 195 },
+  { "code": "MA", "name": "Maintenance", "start": 196, "end": 200 },
+  { "code": "MP", "name": "Media Protection", "start": 201, "end": 206 },
+  { "code": "PE", "name": "Physical and Environmental Protection", "start": 207, "end": 216 },
+  { "code": "PL", "name": "Planning", "start": 217, "end": 224 },
+  { "code": "PS", "name": "Personnel Security", "start": 225, "end": 233 },
+  { "code": "RA", "name": "Risk Assessment", "start": 234, "end": 240 },
+  { "code": "SA", "name": "System and Services Acquisition", "start": 241, "end": 255 },
+  { "code": "SC", "name": "System and Communications Protection", "start": 256, "end": 270 },
+  { "code": "SI", "name": "System and Information Integrity", "start": 271, "end": 282 },
+  { "code": "SR", "name": "Supply Chain Risk Management", "start": 283, "end": 288 }
+]

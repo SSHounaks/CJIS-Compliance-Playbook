@@ -1,0 +1,27 @@
+---
+import { pdfPage } from '@/lib/site';
+
+interface Props {
+  /** Page number in the official v6.1 PDF. */
+  page: number;
+  /** Optional end page for a range. */
+  to?: number;
+  /** Policy section or control id, e.g. '§4.1' or 'AC-2(5)'. */
+  section?: string;
+}
+
+const { page, to, section } = Astro.props;
+const label = to && to !== page ? `pp. ${page}–${to}` : `p. ${page}`;
+---
+
+<a
+  href={pdfPage(page)}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="inline-flex items-baseline gap-1 rounded border border-[var(--color-rule)] bg-[var(--color-paper-sunk)] px-1.5 py-px align-baseline font-mono text-[0.72rem] whitespace-nowrap text-[var(--color-ink-soft)] no-underline transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+  title={`Open the official CJISSECPOL v6.1 PDF at page ${page}`}
+  data-pagefind-ignore
+>
+  {section && <span class="font-semibold">{section}</span>}
+  <span>{label}</span>
+</a>

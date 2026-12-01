@@ -1,0 +1,34 @@
+---
+import { ENFORCEMENT_META } from '@/lib/site';
+
+interface Props {
+  enforcement: string;
+  /** Render the explanatory text alongside the badge. */
+  withDetail?: boolean;
+  class?: string;
+}
+
+const { enforcement, withDetail = false, class: className = '' } = Astro.props;
+const meta = ENFORCEMENT_META[enforcement] ?? ENFORCEMENT_META.mixed;
+
+const tones: Record<string, string> = {
+  inforce: 'border-[var(--color-inforce)]/35 bg-[var(--color-inforce-wash)] text-[var(--color-inforce)]',
+  zerocycle: 'border-[var(--color-rule-strong)] bg-[var(--color-zerocycle-wash)] text-[var(--color-zerocycle)]',
+  caution: 'border-[var(--color-caution)]/35 bg-[var(--color-caution-wash)] text-[var(--color-caution)]',
+  neutral: 'border-[var(--color-rule)] bg-[var(--color-paper-sunk)] text-[var(--color-ink-soft)]',
+};
+---
+
+<span class={`inline-flex items-baseline gap-1.5 ${className}`}>
+  <span
+    class={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-[0.7rem] font-semibold tracking-wide uppercase ${tones[meta.tone]}`}
+    title={meta.detail}
+  >
+    {meta.label}
+  </span>
+  {
+    withDetail && (
+      <span class="text-[var(--color-ink-faint)] text-[0.8rem] leading-snug">{meta.detail}</span>
+    )
+  }
+</span>

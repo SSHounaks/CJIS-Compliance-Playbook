@@ -1,0 +1,65 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Quiz from '@/components/Quiz.astro';
+import { href } from '@/lib/site';
+
+export const getStaticPaths = (async () => {
+  const quizzes = await getCollection('quizzes');
+  return quizzes.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const module = await getEntry(entry.data.module);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={`Check your understanding of ${module?.data.title ?? 'this module'}.`}
+>
+  <div class="mx-auto max-w-3xl">
+    <nav
+      class="mb-6 flex items-center gap-1.5 text-[0.8rem] text-[var(--color-ink-faint)]"
+      aria-label="Breadcrumb"
+    >
+      <a href={href('/modules')} class="no-underline hover:text-[var(--color-ink-soft)]">Modules</a>
+      <span aria-hidden="true">/</span>
+      {
+        module && (
+          <a
+            href={href(`/modules/${module.id}`)}
+            class="no-underline hover:text-[var(--color-ink-soft)]"
+          >
+            {module.data.shortTitle ?? module.data.title}
+          </a>
+        )
+      }
+      <span aria-hidden="true">/</span>
+      <span>Quiz</span>
+    </nav>
+
+    <Quiz
+      quizId={entry.id}
+      title={entry.data.title}
+      passingScore={entry.data.passingScore}
+      questions={entry.data.questions}
+    />
+
+    {
+      module && (
+        <div class="mt-10 border-t border-[var(--color-rule)] pt-6">
+          <a
+            href={href(`/modules/${module.id}`)}
+            class="text-[0.9rem] text-[var(--color-accent)] no-underline hover:underline"
+          >
+            ← Back to {module.data.shortTitle ?? module.data.title}
+          </a>
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

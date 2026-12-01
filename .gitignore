@@ -13,6 +13,11 @@ coverage/
 tmp/
 .cache/
 *.tsbuildinfo
+
+# Astro
+.astro/
+.vercel/
+.netlify/
 __pycache__/
 *.py[cod]
 .pytest_cache/

@@ -1,0 +1,86 @@
+---
+interface Props {
+  /**
+   * `trap` marks something people reliably get wrong.
+   * `source` quotes or paraphrases the policy directly.
+   * `note` is ordinary emphasis.
+   */
+  type?: 'note' | 'trap' | 'source' | 'enforcement';
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+
+const styles = {
+  note: {
+    wrap: 'border-[var(--color-rule-strong)] bg-[var(--color-paper-sunk)]',
+    bar: 'bg-[var(--color-ink-faint)]',
+    label: 'text-[var(--color-ink-soft)]',
+    fallback: 'Note',
+  },
+  trap: {
+    wrap: 'border-[var(--color-caution)]/35 bg-[var(--color-caution-wash)]',
+    bar: 'bg-[var(--color-caution)]',
+    label: 'text-[var(--color-caution)]',
+    fallback: 'Common misreading',
+  },
+  source: {
+    wrap: 'border-[var(--color-accent)]/30 bg-[var(--color-accent-wash)]',
+    bar: 'bg-[var(--color-accent)]',
+    label: 'text-[var(--color-accent)]',
+    fallback: 'From the policy',
+  },
+  enforcement: {
+    wrap: 'border-[var(--color-inforce)]/35 bg-[var(--color-inforce-wash)]',
+    bar: 'bg-[var(--color-inforce)]',
+    label: 'text-[var(--color-inforce)]',
+    fallback: 'Enforcement',
+  },
+}[type];
+---
+
+<aside class={`not-prose my-6 flex gap-0 overflow-hidden rounded-[var(--radius-card)] border ${styles.wrap}`}>
+  <div class={`w-[3px] shrink-0 ${styles.bar}`} aria-hidden="true"></div>
+  <div class="px-4 py-3">
+    <p class={`mb-1 font-mono text-[0.7rem] font-semibold tracking-wider uppercase ${styles.label}`}>
+      {title ?? styles.fallback}
+    </p>
+    <div class="callout-body text-[0.95rem] leading-relaxed text-[var(--color-ink)]">
+      <slot />
+    </div>
+  </div>
+</aside>
+
+<style>
+  .callout-body :global(> * + *) {
+    margin-block-start: 0.7em;
+  }
+
+  .callout-body :global(ul) {
+    list-style: disc;
+    padding-inline-start: 1.25em;
+  }
+
+  .callout-body :global(ol) {
+    list-style: decimal;
+    padding-inline-start: 1.25em;
+  }
+
+  .callout-body :global(li + li) {
+    margin-block-start: 0.3em;
+  }
+
+  .callout-body :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .callout-body :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    border-radius: 0.25rem;
+    padding: 0.1em 0.3em;
+    background-color: color-mix(in oklch, var(--color-ink) 8%, transparent);
+  }
+</style>

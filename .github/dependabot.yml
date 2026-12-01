@@ -1,6 +1,32 @@
 version: 2
+
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: '03:00'
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
+
+  # Bun is its own ecosystem in Dependabot; the npm ecosystem will not update
+  # bun.lock. See .github/workflows/ci.yml for how the lockfile is enforced.
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '03:00'
+    cooldown:
+      default-days: 7
+    groups:
+      astro:
+        patterns: ['astro', '@astrojs/*', 'astro-pagefind']
+      tailwind:
+        patterns: ['tailwindcss', '@tailwindcss/*']
+      minor-patch:
+        update-types: [minor, patch]
