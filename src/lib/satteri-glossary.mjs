@@ -49,6 +49,19 @@ const SKIP_PARENTS = new Set([
   'h6',
 ]);
 
+/**
+ * The short expansion for Normal mode.
+ *
+ * Appendix B gives an acronym its expansion directly. Appendix A entries are
+ * full definitions and run to paragraphs, so take the leading clause rather
+ * than dumping a paragraph into the middle of a sentence.
+ */
+function expansion(entry) {
+  if (entry.kind === 'acronym') return entry.def;
+  const first = entry.def.split(/(?<=[a-z])\.\s/)[0];
+  return first.length > 110 ? `${first.slice(0, 107).trimEnd()}...` : first;
+}
+
 export function satteriGlossary() {
   let used;
 
@@ -91,6 +104,14 @@ export function satteriGlossary() {
           },
           children: [
             { type: 'text', value: term },
+            // Normal mode reveals this; Legal mode hides it. Both are in the
+            // DOM so the two modes can never drift apart.
+            {
+              type: 'element',
+              tagName: 'span',
+              properties: { className: ['gloss-expand'] },
+              children: [{ type: 'text', value: ` (${expansion(entry)})` }],
+            },
             {
               type: 'element',
               tagName: 'span',

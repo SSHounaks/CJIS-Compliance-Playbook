@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import Header from '@/components/Header.astro';
+import ModeChooser from '@/components/ModeChooser.astro';
 import NavRail from '@/components/NavRail.astro';
 import { SITE, href } from '@/lib/site';
 import '@/styles/global.css';
@@ -47,6 +48,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com
     <script is:inline>
       (() => {
         try {
+          // Reading mode, set before first paint for the same reason as the
+          // theme: a flash from Legal to Normal would reflow the whole page.
+          // Normal is the default when nothing is stored; the chooser then
+          // asks, and storing a choice stops it asking again.
+          if (localStorage.getItem('cjis-mode') !== 'legal') {
+            document.documentElement.classList.add('normal');
+          }
           if (localStorage.getItem('cjis-theme') === 'light') {
             document.documentElement.classList.add('light');
           }
@@ -59,6 +67,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com
           document.documentElement.classList.toggle(
             'light',
             localStorage.getItem('cjis-theme') === 'light',
+          );
+          document.documentElement.classList.toggle(
+            'normal',
+            localStorage.getItem('cjis-mode') !== 'legal',
           );
         } catch {
           /* no storage */
@@ -76,6 +88,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com
     </a>
 
     <Header />
+
+    <ModeChooser />
 
     <div class="mx-auto flex max-w-[100rem] gap-0 px-4 sm:px-6">
       {/* Permanent rail at lg and up. The principal fix. DESIGN.md §7. */}

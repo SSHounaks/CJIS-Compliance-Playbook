@@ -15,6 +15,8 @@ const { enforcement, variant = 'flag', showPriority = false, class: className = 
 const meta = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
 const tone = TONE_CLASS[meta.tone];
 const text = showPriority ? meta.short : meta.label;
+// Both labels ship; the mode class decides which is visible.
+const plain = showPriority ? meta.short : meta.plain;
 ---
 
 {
@@ -35,7 +37,8 @@ const text = showPriority ? meta.short : meta.label;
       <span
         class={`px-1.5 py-[0.15rem] font-mono text-[0.68rem] leading-snug font-medium tracking-[0.03em] ${tone.wash} ${tone.text}`}
       >
-        {text}
+        <span class="only-legal">{text}</span>
+        <span class="only-normal">{plain}</span>
       </span>
     </span>
   )

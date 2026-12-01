@@ -1,0 +1,126 @@
+---
+/**
+ * First-visit reading mode chooser.
+ *
+ * Asked rather than guessed, because the right default depends entirely on
+ * whether the reader has met a federal security policy before. Shown only when
+ * no choice is stored, and dismissing it picks Normal rather than leaving the
+ * reader in limbo.
+ */
+---
+
+<div
+  data-mode-chooser
+  hidden
+  class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/55 px-4 backdrop-blur-[2px]"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="mode-chooser-title"
+>
+  <div
+    class="w-full max-w-lg overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface-overlay)] shadow-[var(--shadow-overlay)]"
+  >
+    <div class="border-b border-[var(--border)] px-6 py-5">
+      <p class="eyebrow mb-2">Before you start</p>
+      <h2
+        id="mode-chooser-title"
+        class="font-serif text-title leading-tight font-semibold text-[var(--text)]"
+      >
+        How would you like this read to you?
+      </h2>
+      <p class="mt-2 text-[0.88rem] leading-relaxed text-[var(--text-subtle)]">
+        The CJIS Security Policy is written in dense legal and security language. You can switch at
+        any time from the top bar.
+      </p>
+    </div>
+
+    <div class="grid gap-px bg-[var(--border)] sm:grid-cols-2">
+      <button
+        type="button"
+        data-mode-pick="normal"
+        class="group bg-[var(--surface-raised)] p-5 text-left transition-colors hover:bg-[var(--accent-wash)]"
+      >
+        <p class="font-serif text-[1.05rem] font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">
+          Normal mode
+        </p>
+        <p class="mt-1.5 text-[0.84rem] leading-relaxed text-[var(--text-subtle)]">
+          Acronyms spelled out, plain labels on every requirement, and the policy's own worked
+          examples shown alongside. Start here if CJIS is new to you.
+        </p>
+        <p class="mt-2.5 font-mono text-[0.72rem] text-[var(--text-subtlest)]">
+          "Required now" instead of "In force"
+        </p>
+      </button>
+
+      <button
+        type="button"
+        data-mode-pick="legal"
+        class="group bg-[var(--surface-raised)] p-5 text-left transition-colors hover:bg-[var(--surface-sunken)]"
+      >
+        <p class="font-serif text-[1.05rem] font-semibold text-[var(--text)]">Legal mode</p>
+        <p class="mt-1.5 text-[0.84rem] leading-relaxed text-[var(--text-subtle)]">
+          The policy's exact wording, nothing added or softened. Use this when you are writing an
+          assessment response or quoting a requirement.
+        </p>
+        <p class="mt-2.5 font-mono text-[0.72rem] text-[var(--text-subtlest)]">
+          "In force", "sanctionable", "zero-cycle"
+        </p>
+      </button>
+    </div>
+
+    <p class="border-t border-[var(--border)] px-6 py-3 text-[0.78rem] text-[var(--text-subtlest)]">
+      Normal mode never replaces the policy's wording. It adds explanation beside it, so you can
+      always see and quote the exact term.
+    </p>
+  </div>
+</div>
+
+<script>
+  import { modeUnset, setMode, paintModeButtons } from '@/lib/mode';
+
+  function wireChooser(): void {
+    const dialog = document.querySelector<HTMLElement>('[data-mode-chooser]');
+    if (!dialog || dialog.dataset.wired === 'true') return;
+    dialog.dataset.wired = 'true';
+
+    const close = (): void => {
+      dialog.hidden = true;
+      dialog.classList.remove('flex');
+      dialog.classList.add('hidden');
+    };
+
+    for (const btn of dialog.querySelectorAll<HTMLButtonElement>('[data-mode-pick]')) {
+      btn.addEventListener('click', () => {
+        setMode(btn.dataset.modePick === 'legal' ? 'legal' : 'normal');
+        paintModeButtons();
+        close();
+      });
+    }
+
+    // Dismissing settles on Normal rather than leaving the reader unset and
+    // being asked again on the next page.
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      setMode('normal');
+      paintModeButtons();
+      close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || dialog.hidden) return;
+      setMode('normal');
+      paintModeButtons();
+      close();
+    });
+
+    if (modeUnset()) {
+      dialog.hidden = false;
+      dialog.classList.remove('hidden');
+      dialog.classList.add('flex');
+      dialog.querySelector<HTMLButtonElement>('[data-mode-pick="normal"]')?.focus();
+    }
+  }
+
+  wireChooser();
+  document.addEventListener('astro:page-load', wireChooser);
+</script>

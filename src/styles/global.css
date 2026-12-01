@@ -11,6 +11,14 @@
 /* Dark is the default theme, so `light:` is the override variant. */
 @custom-variant light (&:where(.light, .light *));
 
+/*
+ * Reading mode. Legal mode is the base render: the policy's exact wording,
+ * nothing softened. Normal mode is purely additive, revealing glosses that are
+ * already in the DOM. The precise term is never replaced, only accompanied,
+ * so a reader can always quote what the policy actually says.
+ */
+@custom-variant normal (&:where(.normal, .normal *));
+
 @theme {
   --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'IBM Plex Serif', ui-serif, Georgia, serif;
@@ -396,6 +404,44 @@
   }
 
   .marking-band::before {
+    display: none;
+  }
+
+  /*
+   * Reading mode. `.only-normal` content is present in the HTML at all times
+   * and revealed by the mode class, so there is no second render path and
+   * nothing can drift out of sync with the legal text beside it.
+   */
+  .only-normal {
+    display: none;
+  }
+
+  :root.normal .only-normal {
+    display: revert-layer;
+  }
+
+  :root.normal .only-legal {
+    display: none;
+  }
+
+  /* Acronym expansion, e.g. "CJA (Criminal Justice Agency)". */
+  .gloss-expand {
+    display: none;
+    color: var(--text-subtlest);
+    font-size: 0.92em;
+  }
+
+  :root.normal .gloss-expand {
+    display: inline;
+  }
+
+  /* In normal mode the expansion carries the meaning, so drop the dotted hint. */
+  :root.normal .gloss {
+    border-block-end: 0;
+    cursor: auto;
+  }
+
+  :root.normal .gloss > .gloss-card {
     display: none;
   }
 

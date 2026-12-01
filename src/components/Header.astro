@@ -2,6 +2,7 @@
 import { href, SITE } from '@/lib/site';
 import Search from './Search.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import ModeToggle from './ModeToggle.astro';
 ---
 
 <header
@@ -30,6 +31,7 @@ import ThemeToggle from './ThemeToggle.astro';
     </a>
 
     <div class="ml-auto flex items-center gap-1.5">
+      <ModeToggle />
       <Search variant="trigger" />
       <ThemeToggle />
       <a
