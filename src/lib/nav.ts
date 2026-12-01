@@ -39,11 +39,9 @@ export async function getOutline(): Promise<OutlineGroup[]> {
   return (outline as OutlineGroup[]).map((group) => ({
     ...group,
     items: group.items.map((item): OutlineItem => {
-      const match = modules.find((m) =>
-        group.part === 'family'
-          ? m.data.family === item.ref
-          : m.data.part === group.part && m.data.covers.some((c) => c.startsWith(item.ref)),
-      );
+      // Exact match on outlineRef. Inferring from `covers` silently failed for
+      // refs like '1-2' that no section number starts with.
+      const match = modules.find((m) => m.data.outlineRef === item.ref);
 
       const rows = (priorities as PriorityRow[]).filter((r) => r.id.startsWith(`${item.ref}-`));
       const counts =

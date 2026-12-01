@@ -41,6 +41,13 @@ const modules = defineCollection({
     order: z.number(),
     part: z.enum(PARTS),
     family: z.enum(FAMILIES).optional(),
+    /**
+     * The `ref` of the matching entry in src/data/outline.json, so the
+     * navigation rail can link this module exactly rather than inferring a
+     * match from `covers`. Inference broke on refs like '1-2', which no
+     * section number starts with.
+     */
+    outlineRef: z.string(),
     summary: z.string(),
     /** Page range in the official v6.1 PDF, so every claim is traceable. */
     pdfPages,

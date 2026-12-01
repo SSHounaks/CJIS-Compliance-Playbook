@@ -1,0 +1,243 @@
+---
+title: 'Maintenance'
+shortTitle: 'Maintenance'
+order: 13
+part: 'family'
+family: 'MA'
+outlineRef: 'MA'
+summary: >-
+  Six controls governing who touches your equipment, with which tools, from where, and what
+  is left on the box when it leaves the building. Not one of them is sanctionable today,
+  which is the single most misread fact about this family.
+pdfPages: { start: 196, end: 200 }
+covers: ['MA-1', 'MA-2', 'MA-3', 'MA-4', 'MA-5', 'MA-6']
+enforcement: 'p2'
+readingMinutes: 9
+objectives:
+  - State how many MA controls bind at audit today and how many sit in the zero-cycle.
+  - Name the in-force controls MA cross-references, and explain why maintenance conduct is reachable before 2027 anyway.
+  - Define nonlocal maintenance as the policy defines it, and say what counts as strong authentication for those sessions.
+  - List the five fields an organizational maintenance record must contain.
+  - Identify what MA-3 does and does not treat as a maintenance tool.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Five pages, six controls, and nothing in them is sanctionable today. That fact is the
+reason most agencies skip this family, and it is also the reason skipping it is a mistake.
+The zero-cycle sets a commencement date for sanctions, not an exemption from the
+requirement, and the conduct MA governs (a vendor on your network, a disk leaving the
+building, a technician standing over a terminal) is already reachable through controls in
+other families that bind right now.
+
+## What binds today
+
+Every control in this family carries a priority marking, and none carries `[Existing]` or
+`[Priority 1]`. <Cite page={196} to={200} /> So the arithmetic is short.
+
+<Callout type="enforcement" title="Zero in force, six in the zero-cycle">
+**0 of 6 MA controls are sanctionable today. All 6 sit in the zero-cycle, which ends
+2027-09-30.**
+
+The spread, taken from the marking printed under each control id:
+
+- <ControlId id="MA-1" /> Policy and Procedures, `[Priority 2]` <Cite page={196} />
+- <ControlId id="MA-2" /> Controlled Maintenance, `[Priority 3]` <Cite page={197} />
+- <ControlId id="MA-3" /> Maintenance Tools, `[Priority 4]`, and its three enhancements are
+  `[Priority 4]` as well <Cite page={197} to={198} />
+- <ControlId id="MA-4" /> Nonlocal Maintenance, `[Priority 3]` <Cite page={199} />
+- <ControlId id="MA-5" /> Maintenance Personnel, `[Priority 3]` <Cite page={199} />
+- <ControlId id="MA-6" /> Timely Maintenance, `[Priority 3]` <Cite page={200} />
+
+Of the 182 control rows in the policy's List of Priorities, 75 are in force. None of them
+is an MA row. Maintenance is one of only four families (with CP, PL and SR) where that is
+true.
+</Callout>
+
+<Callout type="trap" title="The zero-cycle does not make maintenance unauditable">
+MA is not where your maintenance practice gets assessed in 2026. The related controls are.
+<ControlId id="MA-2" /> points at MP-6 for sanitisation, and MP-6 is a v5.9 carryover that
+binds today. <Cite page={197} /> <ControlId id="MA-4" /> points at IA-2 and AC-17, both
+Priority 1. <Cite page={199} /> <ControlId id="MA-3" /> enhancement (1) points at SI-7 and
+enhancement (2) at SI-3, both Priority 1. <Cite page={198} /> <ControlId id="MA-5" />
+points at AC-6, PE-2, PE-3 and PS-7, all in force. <Cite page={200} />
+
+Read the MA controls as a map of which in-force obligations your maintenance activity
+touches. The family's own sanction date is 2027-10-01; the obligations it routes you to
+started earlier.
+</Callout>
+
+## MA-1: two review triggers, not one
+
+<ControlId id="MA-1" /> is the family's policy-and-procedures control, and it is the
+hardest to fail accidentally and the easiest to fail on a technicality. The agency develops
+and disseminates a maintenance policy and the procedures that implement it, to
+organizational personnel with system maintenance responsibilities, and designates
+organizational personnel with information security responsibilities to manage that work.
+<Cite page={196} />
+
+The review clause is where agencies lose points. Policy and procedures are each reviewed
+and updated **annually and following any security incidents involving unauthorized access
+to CJI or systems used to process, store, or transmit CJI.** <Cite page={196} /> An annual
+calendar reminder satisfies half of it. The incident trigger is event-driven, it fires on
+unauthorised access to the *systems* as well as to CJI itself, and it applies separately to
+the policy and to the procedures.
+
+<Callout type="source" title="MA-1, discussion">
+"Simply restating controls does not constitute an organizational policy or procedure."
+<Cite page={196} />
+</Callout>
+
+That line sits in MA-1's own discussion, and it disposes of the most common maintenance
+policy on file: a document that reproduces MA-2 through MA-6 in the agency's letterhead
+font. By the policy's own statement, that is not a policy.
+
+## MA-2: the five fields, and the step after the work
+
+<ControlId id="MA-2" /> runs to six clauses: schedule, document and review maintenance
+records in line with manufacturer or vendor specifications and organisational
+requirements; approve and monitor all maintenance, on site or remote; require explicit
+approval from personnel with information security and privacy responsibilities before
+anything leaves the facility; sanitise equipment before it leaves; check all potentially
+impacted controls afterwards; and record a fixed set of fields. <Cite page={197} />
+
+The record fields in clause (f) are enumerated, so there is nothing to interpret.
+<Cite page={197} />
+
+1. Component name
+2. Component serial number
+3. Date/time of maintenance
+4. Maintenance performed
+5. Name(s) of entity performing maintenance including escort if required
+
+Clause (e) is the one that gets dropped from every runbook: after maintenance, repair or
+replacement, **check all potentially impacted controls to verify that the controls are
+still functioning properly.** <Cite page={197} /> A board swap that silently resets a
+device to factory defaults is exactly the scenario this clause exists for.
+
+<Callout type="trap" title="Maintenance is not just servers">
+The discussion is explicit that maintenance "includes peripherals such as scanners,
+copiers, and printers." <Cite page={197} /> Multifunction devices hold images on internal
+storage, and they routinely leave a facility for repair with no sanitisation and no
+record. Clause (d) requires equipment to be sanitised
+to remove information from associated media **prior to removal** from organisational
+facilities for off-site maintenance, repair, replacement or destruction.
+</Callout>
+
+## MA-3: a narrow definition of "tool"
+
+<ControlId id="MA-3" /> has two clauses: approve, control and monitor the use of system
+maintenance tools, and review previously approved tools prior to each use.
+<Cite page={197} /> "Prior to each use" is stricter than an annual tooling review, and it
+is the clause that makes an approved-tools list a working document rather than an artefact.
+
+The scope is wider than most people expect in one direction and narrower in another.
+Maintenance tools can be hardware, software or firmware, and may be pre-installed, carried
+in on media by maintenance personnel, cloud-based, or downloaded from a website. Diagnostic
+test equipment and packet sniffers are named. <Cite page={198} />
+
+<Callout type="trap" title="Your shell is not a maintenance tool">
+The discussion carves out the hardware and software that support maintenance and are part
+of the system itself, naming utilities such as "ping," "ls," and "ipconfig," and the
+monitoring port of an Ethernet switch. Those "are not addressed by maintenance tools."
+<Cite page={198} />
+
+Teams that try to inventory and pre-approve every built-in diagnostic command produce an
+unusable list and then abandon the control. MA-3 is aimed at things carried in from outside
+the authorization boundary, because those are the things that can carry malicious code in
+with them.
+</Callout>
+
+The three enhancements are all `[Priority 4]`: (1) inspect the maintenance tools used by
+maintenance personnel for improper or unauthorized modifications; (2) check media
+containing diagnostic and test programs for malicious code before the media are used in the
+system; and (3) prevent the removal of maintenance equipment containing organizational
+information. <Cite page={198} to={199} />
+
+<Callout type="trap" title="MA-3(3) is a choice, not a checklist">
+Enhancement (3) lists four ways to prevent removal: verify that no organizational
+information is on the equipment; sanitize or destroy it; retain it within the facility; **or**
+obtain an exemption from organizational personnel with system maintenance responsibilities
+explicitly authorizing removal. <Cite page={199} />
+
+The list is disjunctive. One of the four satisfies it. Reading it as four cumulative
+obligations is how this enhancement gets written into a procedure nobody can follow, and
+option (d) in particular is a documented exemption path, not a loophole to be designed out.
+</Callout>
+
+## MA-4: "nonlocal" is wider than "remote"
+
+<ControlId id="MA-4" /> requires the agency to approve and monitor nonlocal maintenance and
+diagnostic activities; allow nonlocal tools only as consistent with organisational policy
+and as documented in the system security plan; employ strong authentication when
+establishing those sessions; maintain records; and terminate session and network
+connections when the work is finished. <Cite page={199} />
+
+<Callout type="trap" title="An internal network still makes it nonlocal">
+The policy defines nonlocal activities as those "conducted by individuals who communicate
+through either an external or internal network." Local means physically present at the
+system location and **not** communicating across a network connection. <Cite page={199} />
+
+So a technician sitting in your own building, on your own LAN, running a diagnostic session
+against a server in the next room is performing *nonlocal* maintenance. The common reading,
+that nonlocal means a vendor dialling in over the internet, under-scopes this control
+severely.
+</Callout>
+
+Strong authentication is defined rather than left to judgement, which matters because
+clause (c) is otherwise the vaguest line in the family.
+
+<Callout type="source" title="MA-4, discussion">
+"Strong authentication requires authenticators that are resistant to replay attacks and
+employ multi-factor authentication. Strong authenticators include PKI where certificates
+are stored on a token protected by a password, passphrase, or biometric."
+<Cite page={199} />
+</Callout>
+
+Clause (e), terminating the session and the network connection on completion, is the one
+that shows up in incident reports: the standing vendor VPN opened for one maintenance
+window and never closed.
+
+## MA-5: authorise, verify, supervise
+
+<ControlId id="MA-5" /> is three obligations. Establish a process for maintenance personnel
+authorisation and maintain a list of authorized maintenance organizations or personnel.
+<Cite page={199} /> Verify that non-escorted personnel performing maintenance possess the
+required access authorizations. And designate personnel to supervise the maintenance
+activities of anyone who does not. <Cite page={200} />
+
+The supervisor requirement carries two qualifications that have to hold at the same time:
+the designated person needs the **required access authorizations** and the **technical
+competence** to supervise the work being done. <Cite page={200} /> A cleared administrator
+who cannot tell what the vendor is typing does not satisfy this, and neither does a
+knowledgeable engineer without the authorisations. The discussion separates the two
+explicitly: technical competence relates to the maintenance performed, while access
+authorisation relates to maintenance on and near the systems.
+
+The discussion covers the awkward real case too: manufacturers, vendors, integrators and
+consultants never identified as authorized maintenance personnel, who need privileged
+access at little or no notice. Based on risk assessments, agencies may issue them
+temporary credentials, for one-time use or very limited time periods. <Cite page={200} />
+
+## MA-6: the control that uses your own numbers
+
+<ControlId id="MA-6" /> is a single sentence: obtain maintenance support and/or spare parts
+for critical system components that process, store, or transmit CJI **within agency-defined
+recovery time and recovery point objectives** of failure. <Cite page={200} />
+
+The threshold is yours, which cuts both ways. An agency that never wrote an RTO or RPO has
+nothing to measure MA-6 against; one that wrote ambitious ones into a contingency plan has
+bound its maintenance contracts to them. The discussion names having appropriate contracts
+in place as the mechanism. <Cite page={200} />
+
+## Where this leaves you
+
+Three things to carry out of this family. First, none of these six controls is sanctionable
+before 2027-10-01, and saying so plainly beats pretending otherwise. Second, the behaviour
+they describe is already covered by in-force controls they cross-reference, so the answer
+to "do we have to do this yet" is usually yes, by another route.
+Third, the two definitions worth memorising are nonlocal (any network, internal included)
+and strong authentication (replay-resistant and multi-factor), because both are stated in
+the text and both are routinely guessed at instead.

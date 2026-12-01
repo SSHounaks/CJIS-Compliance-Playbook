@@ -1,0 +1,191 @@
+{
+  "module": "22-supply-chain-risk-management",
+  "title": "Quiz: Supply Chain Risk Management",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-sr-enforcement",
+      "prompt": "How many of the nine SR control rows are sanctionable today?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "None. Every SR row carries a numbered priority marking, so the whole family sits in the zero-cycle that ends 2027-09-30."
+        },
+        {
+          "id": "b",
+          "text": "Four. The Priority 2 rows (SR-1, SR-5, SR-6 and SR-11) bind now; the Priority 3 rows do not."
+        },
+        {
+          "id": "c",
+          "text": "One. SR-1 binds, because a family's policy-and-procedures control is always an existing requirement."
+        },
+        {
+          "id": "d",
+          "text": "Six. The six rows that carry control text in this section bind; the three with no text here do not."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "No SR row is marked [Existing] or [Priority 1], and those are the two things that make a row sanctionable from 2024-10-01. SR-1 and SR-5 print [Priority 2]; SR-2, SR-8, SR-10 and SR-12 print [Priority 3]. Option b is tempting because Priority 2 reads like a high priority, but the numbered priorities are precisely the deferred set. Option c generalises from families whose XX-1 control is a v5.9 carryover. Option d confuses enforcement with where the text was printed: SR-3, SR-6 and SR-11 are rows you still have to account for even though no control text appears for them in this section. SR is one of only four families (with CP, MA and PL) in which nothing is in force.",
+      "citation": "pp. 283-287"
+    },
+    {
+      "id": "q2-sr1-review-triggers",
+      "prompt": "SR-1 clause (c) sets the review and update requirement. Which statement matches the control text?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The policy and the procedures are each reviewed and updated annually, and following any security incidents involving unauthorized access to CJI or to systems used to process, store, or transmit CJI."
+        },
+        {
+          "id": "b",
+          "text": "The policy is reviewed annually; the procedures are reviewed only when the policy changes."
+        },
+        {
+          "id": "c",
+          "text": "The policy and procedures are reviewed annually, and additionally after a security incident of any kind."
+        },
+        {
+          "id": "d",
+          "text": "The policy and procedures are reviewed following any security incident involving unauthorized access to CJI, with no fixed interval."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "Clause (c) splits into (c)(1) for the policy and (c)(2) for the procedures, and gives each the identical pair of triggers, so both the annual cadence and the incident trigger apply to both artefacts. Option b describes what most agencies actually do, and it drops the procedures from the calendar; they are a separately numbered clause for exactly that reason. Option c widens the incident trigger past the text, which is limited to incidents involving unauthorized access to CJI or to the systems used to process, store, or transmit it. Option d keeps the trigger and loses the annual cadence. Note that the trigger reaches the systems as well as the data, so unauthorized access to a system that holds CJI fires it even if no record was read.",
+      "citation": "p. 283"
+    },
+    {
+      "id": "q3-sr2-plan-clauses",
+      "prompt": "Which of these does SR-2's control text require of the supply chain risk management plan? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "That it manage risks across research and development, design, manufacturing, acquisition, delivery, integration, operations and maintenance, and disposal."
+        },
+        {
+          "id": "b",
+          "text": "That it be reviewed and updated annually or as required, to address threat, organizational or environmental changes."
+        },
+        { "id": "c", "text": "That it be protected from unauthorized disclosure and modification." },
+        {
+          "id": "d",
+          "text": "That it be disseminated to all organizational personnel so staff are aware of supply chain risk."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Options a, b and c are clauses (a), (b) and (c) of the control. Option d inverts clause (c) and is the trap: a plan that names your suppliers, your risk tolerance, the mitigations you chose and, by implication, the ones you declined is a map of where to push, so circulating it for awareness breaks a control the agency had otherwise satisfied. Dissemination also sounds right because SR-1 does require dissemination, but of the policy and procedures and only to personnel with supply chain risk management responsibilities. Two further points on clause (a): the eight phases are the control's own list rather than the discussion's, so a plan covering purchasing alone has addressed one of eight, and the systems in scope are pre-filled by the policy as systems used to process, store, or transmit CJI.",
+      "citation": "p. 284"
+    },
+    {
+      "id": "q4-sr5-control-vs-discussion",
+      "prompt": "SR-5 names one acquisition method in its control text. Which one?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use preferred suppliers who can provide attestation or demonstration of compliance with state or federal standards."
+        },
+        {
+          "id": "b",
+          "text": "Require tamper-evident packaging and use trusted or controlled distribution."
+        },
+        {
+          "id": "c",
+          "text": "Use blind or filtered buys that obscure the end use of a system or component."
+        },
+        {
+          "id": "d",
+          "text": "Put contract language in place prohibiting tainted or counterfeit components."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "Options b, c and d are all named in SR-5, which is why they are hard to rule out, but every one of them sits in the discussion, which introduces them as tools and techniques that are available rather than required. The control itself is a single sentence and the method it names is preferred suppliers who can attest to or demonstrate compliance with state or federal standards. Reading a page of discussion as the requirement is the usual over-read here, and it inflates a one-line obligation into a procurement programme. Note also that attestation and demonstration are alternatives, so a supplier's signed attestation meets the clause on its own terms.",
+      "citation": "p. 285"
+    },
+    {
+      "id": "q5-sr2-1-scrm-team",
+      "prompt": "SR-2(1) Establish SCRM Team lists the functions the team leads and supports. Which role appears in the enhancement's discussion but not in its control text?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Risk executive." },
+        { "id": "b", "text": "Legal." },
+        { "id": "c", "text": "Business continuity." },
+        { "id": "d", "text": "Contracting." }
+      ],
+      "correct": ["a"],
+      "explanation": "The control lists information technology, contracting, information security, privacy, mission or business, legal, supply chain and logistics, acquisition, business continuity, and other relevant functions. Options b, c and d feel equally plausible because they are on both lists; the discussion simply repeats the control's list with risk executive added at the front. The difference cuts both ways and is worth holding in both directions: an assessor cannot require a risk executive on the strength of a discussion, and an agency building the team should still read the discussion as the intended shape of it. The structural rule is constant across this policy, the obligation is in the Control paragraph and the Discussion explains it, so when the two lists differ, note the difference instead of merging them.",
+      "citation": "p. 285"
+    },
+    {
+      "id": "q6-sr8-agreement-not-runbook",
+      "prompt": "An agency has written and rehearsed an internal runbook for handling a vendor breach. What does SR-8 still leave outstanding?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agreements with the entities involved in the supply chain, for notification of supply chain compromises to systems used to process, store, or transmit CJI."
+        },
+        { "id": "b", "text": "Nothing. The runbook is the deliverable SR-8 asks for." },
+        {
+          "id": "c",
+          "text": "A notification to the CSA within 24 hours of any supplier compromise."
+        },
+        {
+          "id": "d",
+          "text": "A contract clause requiring suppliers to indemnify the agency for losses arising from a compromise."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SR-8 asks for agreements and procedures with supply chain entities for the notification of supply chain compromises. The procedures half is the part an agency tends to have already, and the agreements half is the new work, because it has to be negotiated with somebody else and it sits upstream in a contract. Option b is tempting because the internal runbook is real work, but it is the half that IR-4 and IR-6 already required; both are listed among SR-8's related controls and both are in force today, so doing only that adds nothing new. Option c invents a reporting deadline the control does not state. Option d is a sensible commercial term and still not this control: the subject of the agreement is notification, not liability.",
+      "citation": "p. 286"
+    },
+    {
+      "id": "q7-sr10-inspection-triggers",
+      "prompt": "Which of these does SR-10, with its discussion, identify as a point at which to inspect systems used to process, store, or transmit CJI? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Upon initial procurement." },
+        { "id": "b", "text": "When an individual returns from travel to a high-risk location." },
+        {
+          "id": "c",
+          "text": "When the packaging, specifications, factory location, or the entity a part is purchased from has changed."
+        },
+        {
+          "id": "d",
+          "text": "At every annual asset inventory, whether or not anything about the component has changed."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Option a is the control's first trigger. The second is periodically as needed to detect tampering, and the discussion supplies the indicators that should fire it, which are options b and c. Option d sounds responsible and is not what the control says: the periodic trigger is as needed rather than on a fixed calendar, and a once-a-year sweep can sit months behind the laptop that came back from a conference. Option b is the one people drop, because nothing was procured; the discussion applies the inspection to systems and components removed from organization-controlled areas, which reaches travel kit, equipment back from a vendor's repair depot, and anything that spent time outside agency control. The inspection addresses physical and logical tampering, not physical seals alone.",
+      "citation": "pp. 286-287"
+    },
+    {
+      "id": "q8-sr12-deferral-claim",
+      "prompt": "SR-12 requires disposal of CJI using the techniques and methods described in Media Protection (MP), and its only related control is MP-6. An agency says it will address CJI disposal when SR-12 commences. Which assessment is correct?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "SR-12 is in the zero-cycle, but MP-6 is an existing requirement in force now, so CJI disposal is assessable today by another route."
+        },
+        {
+          "id": "b",
+          "text": "The agency is right. Nothing about CJI disposal is assessable before 2027-10-01."
+        },
+        {
+          "id": "c",
+          "text": "The agency is wrong, because SR-12 inherits MP-6's enforcement status and is itself sanctionable today."
+        },
+        {
+          "id": "d",
+          "text": "The agency is wrong, because SR-12 is marked Priority 1 and therefore sits outside the zero-cycle."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SR-12 prints [Priority 3], so that row is not sanctionable until the zero-cycle closes. What it delegates to is not deferred: every row of the Media Protection family, MP-6 included, is an existing requirement already in force. Option b is the deferral agencies actually plan around, and it mistakes the label on the row for the obligation behind it. Options c and d reach the right practical conclusion by the wrong route, which makes them the more instructive errors. Pointing at an in-force control does not change the pointing control's own marking, and no SR row carries Priority 1. The same pattern repeats across the family: SR-10 points at SI-4 and SI-7, SR-8 at IR-4 and IR-6, and SR-5 at SA-9.",
+      "citation": "p. 287"
+    }
+  ]
+}

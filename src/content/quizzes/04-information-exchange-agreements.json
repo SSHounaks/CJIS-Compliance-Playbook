@@ -1,0 +1,119 @@
+{
+  "module": "04-information-exchange-agreements",
+  "title": "Quiz: Information Exchange Agreements",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-timing",
+      "prompt": "At what point does §5.1.1 require a formal information exchange agreement to be in place?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Within a reasonable period after the exchange begins, so operations are not delayed." },
+        { "id": "b", "text": "Before exchanging CJI." },
+        { "id": "c", "text": "Before the next triennial audit of either party." },
+        { "id": "d", "text": "Only once the exchange is automated; manual exchanges are covered by existing policy." }
+      ],
+      "correct": ["b"],
+      "explanation": "§5.1.1 opens 'Before exchanging CJI, agencies shall put formal agreements in place that specify security controls.' The requirement is ordered in time, which is what makes the other answers wrong in the same way: each treats the agreement as something to produce for an audit or to catch up on later. Option d also fails on the forms list in the same paragraph, which names hard copy and facsimile as exchanges.",
+      "citation": "p. 36"
+    },
+    {
+      "id": "q2-forms-of-exchange",
+      "prompt": "§5.1.1 says the exchange of information may take several forms. Which of these are named in that list? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Facsimile." },
+        { "id": "b", "text": "Hard copy." },
+        { "id": "c", "text": "Instant messages." },
+        { "id": "d", "text": "Verbal exchange over a radio channel." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "The named forms are electronic mail, instant messages, web services, facsimile, hard copy, and information systems sending, receiving and storing CJI. Only two of those six are the kind of connection an agency normally inventories, which is how fax and paper routes end up without an agreement. Option d is tempting because §5 does say CJI requires protection regardless of its form, use or method of dissemination, but radio is not one of the forms §5.1.1 enumerates, and this question asks what the list names.",
+      "citation": "p. 36"
+    },
+    {
+      "id": "q3-agreement-contents",
+      "prompt": "Which of these does §5.1.1 require of information exchange agreements? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Use the Appendix D sample wording unaltered, so that agreements remain consistent across agencies." },
+        { "id": "b", "text": "Outline the roles, responsibilities and data ownership between agencies and any external parties." },
+        { "id": "c", "text": "Be supported by documentation committing both parties to the terms of information exchange." },
+        { "id": "d", "text": "Specify the security controls and conditions described in this document, where CJI is sent to and/or received from the FBI CJIS." }
+      ],
+      "correct": ["b", "c", "d"],
+      "explanation": "Options b, c and d are each stated in §5.1.1, and they are separate obligations rather than one restated three ways. Option a inverts what the text says about Appendix D: it is pointed to for examples of information exchange agreements, not prescribed as mandatory wording, and the substantive duty remains specifying the security controls and conditions described in the policy itself.",
+      "citation": "p. 36"
+    },
+    {
+      "id": "q4-non-fbi-exchange",
+      "prompt": "Two agencies exchange CJI with each other. The data is never sent to or received from an FBI CJIS system. What does §5.1.1 require?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "A formal agreement specifying security controls is still required before the exchange." },
+        { "id": "b", "text": "Nothing. The agreement obligation attaches only to exchanges with FBI CJIS." },
+        { "id": "c", "text": "An agreement is required only if one party is an NCJA." },
+        { "id": "d", "text": "An agreement is required only once the volume of exchange is material." }
+      ],
+      "correct": ["a"],
+      "explanation": "Two different sentences are at work and they are easy to merge. The opening sentence requires formal agreements specifying security controls before exchanging CJI, with no FBI CJIS qualifier. A later sentence adds that agreements for agencies sharing CJI sent to and/or received from the FBI CJIS shall specify the security controls and conditions described in this document. Option b takes the second sentence to be the whole rule, which is the most common way local and regional exchanges end up unpapered. Option c misreads the CJA/NCJA distinction, which governs which agreements and policies apply, not whether one is needed.",
+      "citation": "p. 36"
+    },
+    {
+      "id": "q5-control-and-visibility",
+      "prompt": "Services are outsourced to a private contractor. Under §5.1.2, who shall maintain sufficient overall control and visibility into all security aspects?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The service provider, since it operates the service day to day." },
+        { "id": "b", "text": "Whichever party the contract designates, provided the designation is documented." },
+        { "id": "c", "text": "The CJA, authorized agency, or FBI." },
+        { "id": "d", "text": "The state CSA, in every case." }
+      ],
+      "correct": ["c"],
+      "explanation": "§5.1.2 names the holders explicitly: the CJA, authorized agency, or FBI, and the named aspects include identification of vulnerabilities and information security incident reporting and response. Option a is tempting because the provider has the operational detail, and option b because contracts usually can allocate duties, but the section allocates this one itself and gives no wording that lets the agency hand it over with the work.",
+      "citation": "p. 36"
+    },
+    {
+      "id": "q6-provider-incident-process",
+      "prompt": "Your service provider has a mature, well documented incident reporting and response process of its own. What does §5.1.2 require?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The provider's own process is acceptable as long as it is referenced in the contract." },
+        { "id": "b", "text": "The provider's process shall conform to the incident reporting and response specifications provided in this Policy." },
+        { "id": "c", "text": "The provider's process is acceptable if it meets a recognised industry standard." },
+        { "id": "d", "text": "The agency must run its own parallel process and ignore the provider's." }
+      ],
+      "correct": ["b"],
+      "explanation": "The section sets a conformance target, not a maturity test: the incident reporting/response process used by the service provider shall conform to the incident reporting/response specifications provided in this Policy. Options a and c are the two usual substitutes for that, a contractual reference and an external standard, and neither is what the text measures against. Option d overshoots: nothing here says the provider's process is set aside, only that it must conform.",
+      "citation": "p. 36"
+    },
+    {
+      "id": "q7-changes-scope",
+      "prompt": "§5.1.2.1 is titled Managing Changes to Service Providers. Which situations does its text actually reach? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "A new service taken from the provider you already use." },
+        { "id": "b", "text": "A change to an existing service." },
+        { "id": "c", "text": "The initial provision of services." },
+        { "id": "d", "text": "Replacing one provider with another, and only that." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "The body is wider than the title: any changes to services provided by a service provider shall be managed by the CJA, authorized agency, or FBI, and this includes provision of services, changes to existing services, and new services. Option d is what the heading suggests on its own, and reading by the heading is how a new service from an incumbent provider gets treated as business as usual. The risk evaluation also takes three inputs, the criticality of the data, the system, and the impact of the change, so a low impact assessment answers only part of it.",
+      "citation": "p. 36"
+    },
+    {
+      "id": "q8-enforcement-status",
+      "prompt": "No priority marking appears anywhere in §5.1. What follows for enforcement?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Unmarked material defaults to the zero-cycle and is not sanctionable until after 2027-09-30." },
+        { "id": "b", "text": "It is strategic reasoning rather than requirement, so it is not audited." },
+        { "id": "c", "text": "It is sanctionable only for agencies that connect directly to FBI CJIS systems." },
+        { "id": "d", "text": "It is a non-modernized section, treated as an existing requirement, and remains auditable and sanctionable now." }
+      ],
+      "correct": ["d"],
+      "explanation": "Absence of a marking is the strongest status in this document, not the weakest: §1.4 explains that non-modernized sections carry no markings because they are existing requirements that continue to be auditable and sanctionable. Option a inverts that rule and is the single most damaging misreading of the priority system. Option b borrows §5's phrase about strategic reasoning while dropping the rest of the same sentence, which says each policy area also provides tactical implementation requirements and standards. Option c confuses the FBI CJIS clause in §5.1.1, which governs what an agreement must specify, with whether the policy area applies at all.",
+      "citation": "pp. 35-36"
+    }
+  ]
+}

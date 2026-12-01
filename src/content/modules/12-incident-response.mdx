@@ -1,0 +1,225 @@
+---
+title: 'Incident Response'
+shortTitle: 'Incident Response'
+order: 12
+part: 'family'
+family: 'IR'
+outlineRef: 'IR'
+summary: >-
+  A one-hour reporting clock that starts on suspicion, a named external escalation chain, and
+  a plan with ten mandatory elements. Seven of the family's ten control rows are sanctionable
+  today; the three still in the zero-cycle are all about breaches and testing.
+pdfPages: { start: 188, end: 195 }
+covers: ['IR-1', 'IR-2', 'IR-3', 'IR-4', 'IR-5', 'IR-6', 'IR-7', 'IR-8']
+enforcement: 'mixed'
+readingMinutes: 11
+objectives:
+  - State the deadline in IR-6a, what event starts it, and who has to be told.
+  - Name which IR rows bind today and which three sit in the zero-cycle.
+  - Explain the event that forces an off-cycle review of IR policy, procedures and training.
+  - List the five phases an incident handling capability has to cover under IR-4.
+  - Say what engaging an outside incident response firm triggers under IR-7(1).
+  - 'Recall the parts of IR-8 agencies most often miss: executive approval, named designation, and protecting the plan itself.'
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+The expensive mistake in this family is a timing mistake. <ControlId id="IR-6" /> gives
+personnel **one (1) hour after discovery** to report a **suspected** incident.
+<Cite page={192} section="IR-6" /> Two words carry the weight. *Suspected*, so confirmation
+is not a precondition. *Discovery*, so the clock starts when someone notices, not when
+triage finishes or when a manager is reached.
+
+<Callout type="source" title="IR-6, control text">
+a. Require personnel to report suspected incidents to the organizational incident response
+capability immediately but not to exceed one (1) hour after discovery; and
+
+b. Report incident information to organizational personnel with incident handling
+responsibilities, and the CSO, SIB Chief, or Interface Agency Official, and FBI CJIS ISO.
+<Cite page={192} section="IR-6" />
+</Callout>
+
+<Callout type="trap" title="The hour is internal, and the chain is external">
+The one-hour limit attaches to part (a) only: the person who notices tells the agency's own
+incident response capability. Part (b), the onward report to the CSO, SIB Chief, or
+Interface Agency Official and the FBI CJIS ISO, carries no separate interval in the control
+text. <Cite page={192} section="IR-6" />
+
+Both halves get misread. Teams either believe they have an hour to notify the FBI, which the
+text does not say, or treat the hour as discharged by an internal ticket and never perform
+(b). Those external recipients are named individually, not as "your state contact".
+</Callout>
+
+## What binds today, and what does not
+
+<Callout type="enforcement" title="Seven of ten rows are sanctionable now">
+The List of Priorities carries ten rows for IR. <Cite page={17} to={21} /> Seven are flagged
+as carried over from v5.9, so they are in force and sanctionable today: <ControlId id="IR-1" />,
+<ControlId id="IR-2" />, <ControlId id="IR-4" /> with its enhancement,
+<ControlId id="IR-5" />, <ControlId id="IR-6" /> with its enhancements,
+<ControlId id="IR-7" /> with its enhancement, and <ControlId id="IR-8" />.
+
+Three rows are not carryovers and sit in the zero-cycle running to **2027-09-30**: breach
+training (IR-2(3)), <ControlId id="IR-3" /> testing with its coordination enhancement, and
+the breach content of the plan (IR-8(1)).
+
+There is **no Priority 1 control anywhere in IR**. Every in-force row here is in force
+because it is marked existing, not because it was prioritised: the duties your agency
+already had are fully sanctionable, and the deferred additions are the ones about breaches
+and about proving the capability works.
+</Callout>
+
+<Callout type="trap" title="The marking in the section text is not always the marking in the table">
+Read <ControlId id="IR-6" /> in place and it carries `[Priority 2]` with no `[Existing]`
+tag, while its automated-reporting enhancement IR-6(1) carries `[Existing] [Priority 2]`.
+<Cite page={192} section="IR-6" /> The List of Priorities row bundling IR-6 with (1) and (3)
+is flagged existing, which is what gives the one-hour duty its in-force status here.
+<ControlId id="IR-2" /> diverges too: the section text marks it `[Existing] [Priority 2]`
+<Cite page={189} section="IR-2" /> and the table records P3.
+
+Where the two disagree, do not read the lower status as a reprieve. Both sources agree these
+rows are carryovers, and carryover status is what decides sanctionability; the priority
+number only sequences work inside the zero-cycle, which in-force rows never entered.
+</Callout>
+
+## An incident resets your annual clocks
+
+<ControlId id="IR-1" /> wants the incident response policy and the procedures that implement
+it reviewed and updated **annually and following any security incidents involving
+unauthorized access to CJI or systems used to process, store, or transmit CJI**.
+<Cite page={188} section="IR-1" /> <ControlId id="IR-2" /> repeats the identical trigger for
+training content. <Cite page={189} section="IR-2" />
+
+<Callout type="trap" title="Annually is the floor, not the schedule">
+Agencies set a calendar reminder for the policy review and consider the obligation met. The
+clause is two conditions joined by "and": one incident involving unauthorized access makes
+the policy, procedures and training-content reviews due again, whatever the date.
+<Cite page={188} section="IR-1" />
+
+Note also that the trigger reads unauthorized access to CJI **or to systems used to process,
+store, or transmit it**. An intrusion into a system holding CJI counts even if you later
+establish that no record was read.
+</Callout>
+
+IR-1 also fixes who has to receive the policy: all personnel whose unescorted logical or
+physical access to any information system results in the ability, right, or privilege to
+view, modify, or make use of **unencrypted** CJI. <Cite page={188} section="IR-1" /> Wider
+than the incident response team, narrower than everyone with a badge.
+
+<ControlId id="IR-2" /> sets three training moments: prior to assuming an incident response
+role or responsibility or acquiring system access, when required by system changes, and
+annually thereafter. Content differs by role, from "know who to call" for users up to
+forensics and system restoration for responders, and user training may be delivered under
+AT-2 or AT-3 rather than as a separate course. <Cite page={189} section="IR-2" />
+
+## Handling, and the part you are allowed to inherit
+
+<ControlId id="IR-4" /> names the five phases an incident handling capability has to include:
+**preparation, detection and analysis, containment, eradication, and recovery**. It adds
+three obligations that are easy to skip: coordinate handling with contingency planning, feed
+lessons learned back into procedures, training and testing and actually implement the
+resulting changes, and ensure the rigor, intensity, scope and results of handling are
+comparable and predictable across the organization. <Cite page={190} section="IR-4" />
+
+The enhancement IR-4(1) requires automated support for the process: online incident
+management systems and tools for live response data collection, full network packet capture
+and forensic analysis. Its discussion holds the most useful sentence in the family for a
+small agency, which is that incident handling **could be inherited from an upstream agency
+or could be part of a state-level process**. <Cite page={191} section="IR-4" />
+
+<ControlId id="IR-5" /> is one line of control text, and it is in force: track and document
+incidents. The discussion sets the bar for "document": records of each incident, its status,
+and what forensics and the evaluation of trends and handling require.
+<Cite page={191} to={192} section="IR-5" />
+
+<ControlId id="IR-3" />, the requirement to test the capability annually using tabletop or
+walk-through exercises, simulations, or other agency-appropriate tests, is the family's
+notable zero-cycle item. Its enhancement asks for that testing to be coordinated with the
+owners of related plans, including business continuity, disaster recovery, continuity of
+operations and crisis communications. <Cite page={190} section="IR-3" />
+
+## The firm you call is a vendor with CJI access
+
+<ControlId id="IR-7" /> asks for a support resource, integral to the incident response
+capability, offering advice and assistance to users on handling and reporting. Help desks,
+ticketing systems and access to forensics or consumer redress services all qualify.
+<Cite page={193} section="IR-7" />
+
+<Callout type="trap" title="Retaining an IR firm triggers the Security Addendum">
+IR-7(1) states it plainly: if the automated mechanisms include external assistance that will
+give unescorted physical or logical access to CJI, the appropriate controls and procedures
+(CJIS Security Addendum / Outsourcing Standard) must be in place. The policy's own examples
+are Cyber Incident Response Vendors, that is IT security firms and law firms.
+<Cite page={193} section="IR-7" />
+
+This is the clause that catches agencies mid-incident. The retainer is signed under time
+pressure, the responders are given access so they can work, and the Security Addendum that
+should have preceded that access never existed. Sign it before the incident.
+</Callout>
+
+## The plan, and the two approvals attached to it
+
+<ControlId id="IR-8" /> enumerates ten elements for the incident response plan. Alongside the
+expected ones (a roadmap, the structure of the capability, how it fits the organization) sit
+four that are easy to omit: the plan **defines reportable incidents**, provides **metrics**
+for measuring the capability, defines the **resources and management support** needed to
+maintain and mature it, and addresses the **sharing of incident information**. <Cite page={194} section="IR-8" />
+
+Two more are signature lines rather than content. The plan is **reviewed and approved by the
+organization's or agency's executive leadership annually**, and it **explicitly designates
+responsibility for incident response to organizational personnel with incident reporting
+responsibilities and CSO or CJIS WAN Official**. Parts (b) through (e) then require
+distribution to personnel with incident handling responsibilities, updates for system and
+organizational changes or problems found during implementation, execution or testing,
+communication of those changes, and protection of the plan itself **from unauthorized
+disclosure and modification**. <Cite page={194} section="IR-8" />
+
+Defining reportable incidents is the element that makes IR-6 operable. The one-hour clock
+runs from discovery of a *suspected incident*, and the plan is where your agency says what
+that means.
+
+## Breach is a word about PII
+
+The policy is specific: for agencies, an incident that involves personally identifiable
+information **is considered a breach**. A breach is the loss of control, compromise,
+unauthorized disclosure or unauthorized acquisition where a person other than an authorized
+user accesses or potentially accesses PII, **or an authorized user accesses or potentially
+accesses such information for other than authorized purposes**.
+<Cite page={191} section="IR-4" />
+
+<Callout type="trap" title="Insider misuse is a breach, and so is 'potentially accesses'">
+The definition requires neither an outsider nor proven access. An authorized user looking up
+records for an unauthorized purpose is a breach by this definition, and so is PII that was
+only potentially accessed. <Cite page={191} section="IR-4" /> Agencies that reserve the word
+for confirmed external exfiltration will under-report against the policy's own vocabulary.
+</Callout>
+
+The breach-specific requirements are the family's deferred work. IR-2(3) adds training on
+identifying and responding to a breach and on the agency's reporting process, emphasising the
+duty to report both confirmed and suspected breaches in any medium including paper and oral,
+and it expects tabletop exercises that simulate a breach.
+<Cite page={189} to={190} section="IR-2" /> IR-8(1) adds three items to the plan: a process
+to determine whether notice to individuals or other organizations including oversight bodies
+is needed, an assessment process for the extent of harm, embarrassment, inconvenience or
+unfairness to affected individuals plus mitigation mechanisms, and identification of
+applicable privacy requirements. <Cite page={195} section="IR-8" />
+
+Both sit in the zero-cycle, but the direction of travel is not in doubt: the discussion under
+the in-force IR-8 already points at a process for determining whether notice to oversight
+organizations or affected individuals is appropriate. <Cite page={194} section="IR-8" />
+
+## The escalation chain, as the policy draws it
+
+Figure 11 shows the route rather than describing it. A local police department detects
+suspicious network activity from a known botnet and notifies the state ISO, who collects the
+particulars, contacts both the FBI CJIS ISO and the state CSO with preliminary details, and
+later submits a completed incident response form. The FBI CJIS ISO passes it to the FBI
+CSIRC, which notifies the Department of Justice Computer Incident Response Team (DOJCIRT).
+<Cite page={195} section="Figure 11" />
+
+Two details repay attention. The preliminary notification goes out before the facts are
+established, which is what a clock on *suspected* incidents produces. And the whole
+chain ran even though the finding was that the botnet stayed in the department's
+administrative infrastructure, with no CJI compromised.

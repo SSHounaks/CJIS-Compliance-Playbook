@@ -1,0 +1,255 @@
+---
+title: 'Identification and Authentication'
+shortTitle: 'Identification and authentication'
+order: 11
+part: 'family'
+outlineRef: 'IA'
+family: 'IA'
+summary: >-
+  The longest family in the policy at 75 pages, and more than half of it is one Priority 1
+  control. Four of the ten IA controls are sanctionable today, including two whose priority
+  numbers make them look deferred.
+pdfPages: { start: 113, end: 187 }
+covers: ['IA-1', 'IA-2', 'IA-3', 'IA-4', 'IA-5', 'IA-6', 'IA-7', 'IA-8', 'IA-11', 'IA-12']
+enforcement: 'mixed'
+readingMinutes: 15
+objectives:
+  - Name the four IA controls in force today and the six that sit in the zero-cycle.
+  - Explain why a Priority 3 marking can still be sanctionable.
+  - State what IA-2's four Priority 1 enhancements require, and for which accounts.
+  - Navigate IA-5 by its lettered blocks and find the AAL2 figures an assessor will ask for.
+  - Say which failed-attempt limit applies to a password, and why the policy states two.
+  - Describe what identity proofing may not be used for, and which evidence counts as strong.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+This is the longest family in the policy, pages 113 to 187, and its shape misleads in both
+directions. More than half of it is a single control, <ControlId id="IA-5" />, which is
+Priority 1 and sanctionable today. The family's own policy-and-procedures control is
+Priority 2 and is not. Page order tells you almost nothing about what binds you, so read
+the markings first and the text second.
+
+## Four of the ten controls bind today
+
+| Control | Marking in the text | In force |
+| --- | --- | --- |
+| <ControlId id="IA-2" /> Identification and authentication (organizational users) | Priority 1 <Cite page={114} /> | Yes |
+| <ControlId id="IA-5" /> Authenticator management | Priority 1 <Cite page={118} /> | Yes |
+| <ControlId id="IA-4" /> Identifier management | Existing, Priority 2 <Cite page={117} /> | Yes |
+| <ControlId id="IA-6" /> Authentication feedback | Existing, Priority 3 <Cite page={159} /> | Yes |
+| <ControlId id="IA-1" /> Policy and procedures | Priority 2 <Cite page={113} /> | Zero-cycle |
+| <ControlId id="IA-3" /> Device identification and authentication | Priority 2 <Cite page={116} /> | Zero-cycle |
+| <ControlId id="IA-7" /> Cryptographic module authentication | Priority 2 <Cite page={160} /> | Zero-cycle |
+| <ControlId id="IA-8" /> Identification and authentication (non-organizational users) | Priority 2 <Cite page={160} /> | Zero-cycle |
+| <ControlId id="IA-11" /> Re-authentication | Priority 2 <Cite page={162} /> | Zero-cycle |
+| <ControlId id="IA-12" /> Identity proofing | Priority 2 <Cite page={162} /> | Zero-cycle |
+
+<Callout type="enforcement" title="Four in force, six in the zero-cycle">
+Ten numbered controls across the family <Cite page={113} to={187} />. **Four are
+sanctionable today**: <ControlId id="IA-2" /> and <ControlId id="IA-5" /> on Priority 1,
+<ControlId id="IA-4" /> and <ControlId id="IA-6" /> because they are carried over from
+v5.9. **Six sit in the zero-cycle** that ends 2027-09-30.
+
+The two Priority 1 rows are also the two with the most engineering behind them, while
+identity proofing and device authentication, the pair most often deferred in practice, are
+genuinely not yet sanctionable.
+</Callout>
+
+<Callout type="trap" title="A Priority 3 control that is sanctionable now">
+<ControlId id="IA-6" /> Authentication Feedback is marked `[Existing] [Priority 3]`
+<Cite page={159} />. The instinct is to read Priority 3 as "third wave, years away". The
+`[Existing]` marking overrides that: the requirement came across from v5.9, and existing
+requirements remain auditable and sanctionable. The priority number orders the modernised
+rollout, it does not postpone a requirement that already applied.
+<ControlId id="IA-4" /> works the same way, at Priority 2 <Cite page={117} />.
+
+Read the two markings as a pair. The number alone will mislead you twice in this family.
+</Callout>
+
+The numbering is not contiguous: the family runs IA-1 through IA-8, then jumps to IA-11
+and IA-12 <Cite page={162} />. The NIST numbers in between are not adopted here, so a
+vendor matrix citing one of them cites something this policy does not contain.
+
+## The ORI rule that comes before IA-1
+
+Ahead of the first numbered control, the family opens with a requirement marked
+`[Existing]` and carrying no priority number at all: an FBI authorized originating agency
+identifier (ORI) shall be used in each transaction on CJIS systems, to identify the sending
+agency and to ensure the proper level of access for each transaction <Cite page={113} />.
+
+A servicing agency may run inquiries on behalf of another agency under the requesting
+agency's ORI, or under its own if the means and procedures provide an audit trail for the
+current specified retention period. An agency holding a limited access ORI shall not use
+another agency's full access ORI <Cite page={113} />.
+
+<Callout type="trap" title="'Will be modernized' is not a deferral">
+That requirement carries a note saying it will be included in AC-3 Access Enforcement when
+modernized <Cite page={113} />. A planned relocation is not a suspension. It is marked
+`[Existing]`, so it is sanctionable today, under its current wording, in its current place.
+</Callout>
+
+## IA-2 and its four Priority 1 enhancements
+
+<ControlId id="IA-2" /> is one sentence: uniquely identify and authenticate organizational
+users, and associate that unique identification with processes acting on behalf of those
+users <Cite page={114} />. "Organizational users" covers employees and individuals the
+organization considers to have equivalent status, with contractors and guest researchers
+named explicitly <Cite page={114} />.
+
+Four enhancements hang off it, every one of them Priority 1:
+
+- **(1) and (2)**: multi-factor authentication for access to privileged accounts, and for
+  access to non-privileged accounts <Cite page={115} />.
+- **(8)**: replay-resistant authentication mechanisms for access to privileged and
+  non-privileged accounts <Cite page={116} />.
+- **(12)**: accept and electronically verify PIV-compliant credentials, which includes
+  derived PIV credentials. The DoD Common Access Card is given as an example
+  <Cite page={116} />.
+
+<Callout type="trap" title="MFA here is not a remote-access control">
+The discussion says that regardless of the type of access, local, network or remote,
+privileged accounts are authenticated using multi-factor options appropriate for the level
+of risk, and says the same for non-privileged accounts <Cite page={115} />. An agency that
+has put MFA on the VPN and left console sign-in on a password alone has not met IA-2 (1)
+or (2), and both are Priority 1.
+
+The factors are defined narrowly: something you know, something you have, something you
+are <Cite page={115} />.
+</Callout>
+
+<Callout type="source" title="IA-5 j (8)">
+"If a device such as a smartphone is used in the authentication process, then the unlocking
+of that device (typically done using a PIN or biometric) SHALL NOT be considered one of the
+authentication factors." <Cite page={120} />
+</Callout>
+
+## IA-5 is most of the family
+
+<ControlId id="IA-5" /> runs from page 118 to page 159. Its opening block, items a through
+i, is ordinary authenticator management: verify the identity of whoever receives an
+authenticator, change default authenticators prior to first use, refresh memorized secrets
+annually or when there is evidence of compromise, and change authenticators for group or
+role accounts when membership changes <Cite page={118} />.
+
+Everything after that is NIST digital identity conformance criteria written into the
+policy as lettered blocks. Knowing which letter holds what is the difference between using
+this control and reading forty pages:
+
+| Block | Subject |
+| --- | --- |
+| j | AAL2 criteria for credential service providers <Cite page={119} /> |
+| k | Privacy requirements for CSPs, verifiers and relying parties <Cite page={122} /> |
+| l | General requirements for the AAL2 authentication process <Cite page={123} /> |
+| m | Biometric requirements <Cite page={126} /> |
+| n | Authenticator binding <Cite page={129} /> |
+| o | Session management <Cite page={133} /> |
+
+### Figures an assessor will ask for
+
+- Reauthenticate at least once per 12 hours during an extended usage session, and again
+  after any period of inactivity lasting 30 minutes or longer <Cite page={121} />.
+- Biometrics may be used only as part of multi-factor authentication with a physical
+  authenticator, at a false match rate of 1 in 1000 or better, allowing no more than 5
+  consecutive failed attempts, or 10 where presentation attack detection demonstrating at
+  least 90% resistance is implemented <Cite page={126} to={127} />.
+- Memorized secrets: at least 8 characters when chosen by the subscriber, at least 6 when
+  generated by the CSP with an approved random number generator, and no truncation
+  <Cite page={139} />. No hint accessible to an unauthenticated claimant, and no prompting
+  for security questions <Cite page={140} />. Salted and hashed, salt at least 32 bits
+  <Cite page={142} />.
+- Session secrets: generated by the session host, at least 64 bits of entropy, erased or
+  invalidated at logout, never placed in a URL, with no fallback from https to http after
+  authentication <Cite page={135} to={136} />.
+- Out-of-band: VoIP and email shall not be used, because they do not prove possession of a
+  specific device <Cite page={146} />. Phone and SMS one-time passwords are RESTRICTED
+  authenticators, which obliges the CSP to offer a non-restricted alternative, give
+  meaningful notice of the risk, address it in the risk assessment, and hold a migration
+  plan <Cite page={150} to={151} />.
+
+<Callout type="trap" title="Two failed-attempt limits, and the smaller one governs passwords">
+IA-5 l (4) says that where a given authenticator's description does not specify otherwise,
+the verifier shall limit consecutive failed authentication attempts on a single account to
+no more than 100 <Cite page={123} />. IA-5 (1) (a) 14 says verifiers shall rate-limit
+failed authentication attempts on the subscriber's account to no more than five
+<Cite page={141} />.
+
+These do not conflict. The 100 is the default for authenticator types that say nothing;
+memorized secrets say something, so five is the number for passwords. Presenting the 100
+as your password lockout threshold is the predictable way to fail this control.
+</Callout>
+
+### Two enhancements that are also carried over
+
+IA-5 (2), public key based authentication, is marked `[Existing] [Priority 1]`
+<Cite page={158} />. Beyond enforcing authorized access to the private key and mapping the
+authenticated identity to an account, it requires certificate validation by path
+construction to an accepted trust anchor **and a local cache of revocation data**
+<Cite page={159} />. The stated reason is availability: without the cache, a system that
+cannot reach the network or an OCSP responder may admit users whose certificates have been
+revoked.
+
+IA-5 (6) requires authenticators to be protected commensurate with the security category
+of the information they unlock, and where categories are mixed without reliable physical or
+logical separation, at the highest category present <Cite page={159} />.
+
+## The six in the zero-cycle
+
+Not yet sanctionable is not the same as not yet a requirement. Each of these is approved
+and dated:
+
+- <ControlId id="IA-1" />: identification and authentication policy and procedures,
+  reviewed and updated annually and following any security incident involving unauthorized
+  access to CJI or the systems that handle it <Cite page={113} to={114} />.
+- <ControlId id="IA-3" />: uniquely identify and authenticate agency-managed devices before
+  establishing network connections, and for a local connection, the device must be approved
+  by the agency and identified and authenticated prior to connection <Cite page={117} />.
+- <ControlId id="IA-7" />: authentication to a cryptographic module <Cite page={160} />.
+- <ControlId id="IA-8" />: non-organizational users, with enhancements requiring acceptance
+  of PIV credentials from other federal and SLTT agencies, acceptance of only
+  NIST-compliant external authenticators plus a documented list of them, and conformance to
+  SAML or OpenID Connect profiles <Cite page={161} />.
+- <ControlId id="IA-11" />: re-authenticate when roles, authenticators or credentials
+  change, when security categories of systems change, when privileged functions execute, or
+  every 12 hours <Cite page={162} />.
+- <ControlId id="IA-12" />: identity proofing, with enhancements for identity evidence,
+  evidence validation and verification, and address confirmation
+  <Cite page={162} to={185} />.
+
+<Callout type="source" title="IA-12 (3) b">
+"Identity proofing SHALL NOT be performed to determine suitability or entitlement to gain
+access to services or benefits." <Cite page={163} />
+</Callout>
+
+<Callout type="trap" title="Which documents actually count">
+IA-12 (3) y accepts one piece of SUPERIOR or STRONG evidence where the issuing source
+confirmed the identity with two or more such pieces and the CSP validates directly with
+that source, or two pieces of STRONG, or one STRONG plus two FAIR <Cite page={173} />. The
+notional strength table ranks a US Social Security card and a birth certificate as WEAK, a
+non-REAL-ID driver's licence as STRONG, and a passport, PIV card or CAC as SUPERIOR
+<Cite page={174} to={176} />. A stack of documents that feel official can still total
+nothing.
+
+Two more that catch people: knowledge-based verification shall not be used for in-person,
+physical or supervised remote identity verification <Cite page={181} />, and self-asserted
+address data that has not been confirmed in records shall not be used to confirm an address
+of record <Cite page={186} />.
+</Callout>
+
+Enrollment codes carry fixed maximum validity by channel: 10 days to a postal address
+within the contiguous United States, 30 days to one outside it, 10 minutes to a telephone
+of record by SMS or voice, and 24 hours to an email address of record <Cite page={187} />.
+
+## Where this leaves you
+
+Three questions to carry into any IA assessment:
+
+1. **Is the control also marked `[Existing]`?** If it is, the priority number buys you
+   nothing. That is how IA-4 and IA-6 end up sanctionable alongside the two Priority 1 rows.
+2. **Which block of IA-5 am I in?** The lettered blocks carry different subjects and
+   sometimes different figures for the same idea, as the two failed-attempt limits show.
+3. **Who is the credential service provider?** Blocks j through o are written as
+   requirements on CSPs, verifiers and relying parties <Cite page={119} to={122} />. Buying identity
+   as a service moves the implementation, not the obligation to evidence it.

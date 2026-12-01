@@ -1,0 +1,134 @@
+{
+  "module": "02-roles-and-responsibilities",
+  "title": "Quiz: Roles and responsibilities",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-personnel-restrictions",
+      "prompt": "Which of these restrictions on who may hold a role are stated in §3? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "The role of CSO shall not be outsourced." },
+        { "id": "b", "text": "The IA Official shall not be a contract employee." },
+        { "id": "c", "text": "The AC is a staff member of the Contracting Agency." },
+        { "id": "d", "text": "The TAC shall be a sworn officer of the local agency." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "§3.2.2 says the CSO role shall not be outsourced, citing the Bylaws for the CJIS Advisory Policy Board and Working Groups. §3.2.12 says the IA Official shall not be a contract employee. §3.2.7 defines the AC as a staff member of the CA, which is a restriction phrased as a definition and is the one most often missed. Option d is invented: §3.2.3 describes what the TAC does (point of contact, administers programs, oversees compliance) and says nothing about sworn status, which is why it reads as plausible.",
+      "citation": "pp. 26-30"
+    },
+    {
+      "id": "q2-external-system-services",
+      "prompt": "An information system that processes and stores CJI is operated under contract by an external provider. Under §3.2.2, where does responsibility for the management and control of security requirements sit?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "It shall remain with the CJA." },
+        { "id": "b", "text": "It transfers to the contractor once the CJIS Security Addendum is executed." },
+        { "id": "c", "text": "It transfers to the CSA, which guarantees priority of service." },
+        { "id": "d", "text": "It is divided between the CJA and the contractor as the agreement specifies." }
+      ],
+      "correct": ["a"],
+      "explanation": "The External System Services clause states that responsibility for management and control shall remain with the CJA, and names three retained powers: setting and enforcing standards for selection, supervision and termination of access; setting and enforcing policy governing computers, circuits and terminals; and guaranteeing the priority service as determined by the CSA. Option b is tempting because the Addendum really does bind the contractor, but it adds obligations rather than moving the agency's. Option c mistakes the CSA's role in determining priority service for ownership of the whole clause.",
+      "citation": "p. 27"
+    },
+    {
+      "id": "q3-cja-definition",
+      "prompt": "A state agency carries out some criminal justice functions under statute, but they account for a small share of its annual budget. Is it a CJA under §3.2.4?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. The definition also requires that it allocate a substantial part of its annual budget to the administration of criminal justice."
+        },
+        { "id": "b", "text": "Yes. Performing the administration of criminal justice pursuant to a statute is the whole test." },
+        { "id": "c", "text": "Yes, because any subunit of a governmental agency qualifies." },
+        { "id": "d", "text": "No, because only courts and Inspectors General Offices are CJAs." }
+      ],
+      "correct": ["a"],
+      "explanation": "§3.2.4 joins two conditions with 'and': performing the administration of criminal justice pursuant to a statute or executive order, and allocating a substantial part of the annual budget to it. Options b and c each pick up one clause of the definition and drop the budget half, which is the usual failure. Option d inverts an inclusion: Inspectors General Offices are named as included, not as the only members.",
+      "citation": "p. 27"
+    },
+    {
+      "id": "q4-csa-stringent",
+      "prompt": "A CSA decides to impose protection measures stricter than those in the policy. What does §3.2.1 require?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing further. The CSA may impose more stringent measures at its discretion."
+        },
+        { "id": "b", "text": "Such decisions shall be documented and kept current." },
+        { "id": "c", "text": "The CSO shall obtain APB approval before the measures take effect." },
+        { "id": "d", "text": "The measures must be submitted to the FBI CJIS ISO for inclusion in the policy." }
+      ],
+      "correct": ["b"],
+      "explanation": "The permission and the recordkeeping obligation are consecutive sentences in §3.2.1: the CSA may impose more stringent or additional protection measures, and such decisions shall be documented and kept current. Option a is the half that people remember. Options c and d borrow real activities from elsewhere in §3 (the CSO ensures compliance with APB-approved policies; the FBI CJIS ISO maintains the policy) and attach them to a step §3.2.1 does not require.",
+      "citation": "p. 26"
+    },
+    {
+      "id": "q5-ac-fingerprints",
+      "prompt": "Under the AC's duties in §3.2.7, when must completed applicant fingerprint cards for a Contractor employee be provided for criminal background investigation?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Prior to such employee accessing the system." },
+        { "id": "b", "text": "Within the first training and certification cycle after onboarding." },
+        { "id": "c", "text": "Whenever the CSA requests them during an audit." },
+        { "id": "d", "text": "Only for Contractor employees who will access NCIC." }
+      ],
+      "correct": ["a"],
+      "explanation": "Duty 9 is a sequencing rule: the cards go to the CA, or where appropriate the CSA, prior to the employee accessing the system. Options b and c are tempting because the AC does hold other obligations on those timelines (duty 5 keeps the date fingerprint cards were submitted in an up-to-date record, and duty 6 schedules testing), but neither is the trigger. Option d narrows the duty: NCIC-specific scheduling sits in duty 6, while duty 9 applies to each Contractor employee who accesses the system.",
+      "citation": "p. 28"
+    },
+    {
+      "id": "q6-fbi-cjis-iso",
+      "prompt": "Which duties does §3.2.10 assign to the FBI CJIS Division ISO? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Maintain the CJIS Security Policy." },
+        {
+          "id": "b",
+          "text": "Serve as point of contact for computer incident notification and distribution of security alerts to the CSOs and ISOs."
+        },
+        { "id": "c", "text": "Maintain a security policy resource center (SPRC) on FBI.gov." },
+        {
+          "id": "d",
+          "text": "Document technical compliance with the policy throughout the CSA's user community, to include the local level."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "The first three are duties 1, 4 and 7 of the FBI CJIS ISO. Option d is a real duty but belongs to the CSA ISO under §3.2.8, and it is the clearest line between the two offices: the CSA ISO documents compliance inside its own user community, while the FBI CJIS ISO maintains and disseminates the policy itself and runs the community-wide notification and training functions.",
+      "citation": "p. 29"
+    },
+    {
+      "id": "q7-incident-routing",
+      "prompt": "A LASO discovers a security incident. Under §3.2.9, who must be promptly informed?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The CSA ISO." },
+        { "id": "b", "text": "The FBI CJIS Division ISO directly." },
+        { "id": "c", "text": "The TAC, who decides whether it is reportable." },
+        { "id": "d", "text": "The State Compact Officer." }
+      ],
+      "correct": ["a"],
+      "explanation": "Duty 5 of Organizational Personnel with Security Responsibilities, a group whose named examples are the LASO, ARSO and Security Point of Contact, is to support policy compliance and ensure the CSA ISO is promptly informed of security incidents. Option b is tempting because the FBI CJIS Division ISO really is a recipient, but it is reached through the CSA ISO's reporting procedure under §3.2.8, which also reports to the CSA and the affected criminal justice agency. Option c gives the TAC a triage role §3.2.3 does not grant, and the SCO in option d is concerned with Compact provisions, not incidents.",
+      "citation": "p. 29"
+    },
+    {
+      "id": "q8-enforcement-status",
+      "prompt": "No part of §3 carries a bracketed priority marking. What follows for its requirements, such as the duty to appoint a CSO and designate a TAC?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are treated as existing requirements and remain auditable and sanctionable now."
+        },
+        { "id": "b", "text": "They sit in the zero-cycle and become sanctionable on 2027-09-30." },
+        { "id": "c", "text": "They are advisory, because only marked requirements are enforceable." },
+        { "id": "d", "text": "They are Priority 1, which is why no further marking was needed." }
+      ],
+      "correct": ["a"],
+      "explanation": "An unmarked non-modernized section is considered an existing requirement and continues to be auditable and sanctionable, so §3 binds today. Options b and c both read the absence of a marking as a weaker status, which is the single most damaging misreading of the priority system: the zero-cycle applies to Priority 2, 3 and 4 markings that actually appear in the text, and it runs to 2027-09-30. Option d reaches the right enforcement outcome by the wrong route; Priority 1 is an explicit marking, and it is not present here.",
+      "citation": "pp. 25-30"
+    }
+  ]
+}

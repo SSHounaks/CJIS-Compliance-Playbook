@@ -1,0 +1,188 @@
+{
+  "module": "21-system-and-information-integrity",
+  "title": "Quiz: System and Information Integrity",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-si2-deadlines",
+      "prompt": "SI-2c lists installation deadlines for security-relevant software and firmware updates. What are they, and when does the clock start?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Critical 15 days, High 30, Medium 60, Low 90, counted from the release of the update."
+        },
+        {
+          "id": "b",
+          "text": "Critical 15 days, High 30, Medium 60, Low 90, counted from the vulnerability scan that found the missing update."
+        },
+        {
+          "id": "c",
+          "text": "Periods defined by the agency based on security category, criticality and risk tolerance."
+        },
+        { "id": "d", "text": "Critical 7 days, High 14, Medium 30, Low 60, counted from discovery." }
+      ],
+      "correct": ["a"],
+      "explanation": "SI-2c prints the four numbers and ties them to 'after the release of the updates'. Option b is the usual operational reading and it quietly buys weeks, because a monthly scan can start the clock long after release. Option c is tempting because SI-2's own discussion talks about organization-defined time periods varying with risk factors, but that is inherited commentary sitting under a control text that already filled the blank.",
+      "citation": "p. 272"
+    },
+    {
+      "id": "q2-si3-scanning",
+      "prompt": "An agency runs a full antivirus scan on every workstation and server each night, with no on-access scanning anywhere. Does this satisfy SI-3c(1)?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. Periodic scans at least daily are only half of it; real-time scans of files from external sources are also required at network entry and exit points and on all servers and endpoint devices."
+        },
+        {
+          "id": "b",
+          "text": "Yes. Daily periodic scanning is the stated frequency and it is met."
+        },
+        {
+          "id": "c",
+          "text": "Yes, provided the signature updates are applied automatically as new releases become available."
+        },
+        {
+          "id": "d",
+          "text": "No, because SI-3 requires nonsignature-based detection in addition to signature-based detection."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SI-3c(1) states two cadences in one sentence: periodic scans at least daily, and real-time scans as files are downloaded, opened or executed. Options b and c each pick up a real requirement (daily scans, automatic updates under SI-3b) and treat it as the whole control. Option d inverts the text: SI-3a requires signature-based mechanisms, and nonsignature-based technologies appear in the discussion as context, not as a second mandate.",
+      "citation": "p. 273"
+    },
+    {
+      "id": "q3-in-force",
+      "prompt": "Which SI controls are sanctionable at audit today? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "SI-2 Flaw Remediation" },
+        { "id": "b", "text": "SI-5 Security Alerts, Advisories, and Directives" },
+        { "id": "c", "text": "SI-16 Memory Protection" },
+        { "id": "d", "text": "SI-10 Information Input Validation" }
+      ],
+      "correct": ["a", "b", "d"],
+      "explanation": "SI-2 and SI-10 are [Priority 1]. SI-5 is only [Priority 2] but also carries [Existing], and the carryover flag alone puts a control in force. SI-16 is the trap: it carries the same [Priority 2] band as SI-5 with no [Existing] marking, so it sits in the zero-cycle until 2027-09-30. Priority number does not predict enforcement; read the carryover flag first.",
+      "citation": "pp. 277-282"
+    },
+    {
+      "id": "q4-si4-clauses",
+      "prompt": "Which of these does SI-4 require in its own control text? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Obtain legal opinion regarding system monitoring activities." },
+        {
+          "id": "b",
+          "text": "Provide intrusion detection, malicious code protection, scanning, audit record monitoring, network and firewall monitoring logs to personnel with information security responsibilities weekly."
+        },
+        {
+          "id": "c",
+          "text": "Adjust the level of system monitoring activity when there is a change in risk."
+        },
+        {
+          "id": "d",
+          "text": "Report suspected incidents to the incident response capability within one hour of discovery."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Clauses (f), (g) and (e) respectively. The legal opinion in (f) and the weekly log hand-off in (g) are the two most often left unperformed, because they read like advice rather than control text. Option d is a real CJIS requirement but it belongs to IR-6, not SI-4; pulling incident reporting into this family is a common cross-family mix-up.",
+      "citation": "p. 275"
+    },
+    {
+      "id": "q5-si2-enhancement",
+      "prompt": "SI-2(2) sets a frequency for checking whether components have applicable security-relevant updates installed. What is it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "At least monthly, or following any security incidents involving CJI or systems used to process, store, or transmit CJI."
+        },
+        { "id": "b", "text": "At least weekly, using automated tools." },
+        { "id": "c", "text": "Within 15 days of any Critical update being released." },
+        { "id": "d", "text": "Annually, and after any change to the configuration baseline." }
+      ],
+      "correct": ["a"],
+      "explanation": "SI-2(2) requires vulnerability scanning tools to determine update status at least monthly, with an event-driven trigger on security incidents. Option b borrows SI-7(1)'s weekly integrity check and option c borrows SI-2c's Critical deadline. The distinction matters: the monthly scan proves status, it does not set or reset the 15-day remediation window.",
+      "citation": "p. 273"
+    },
+    {
+      "id": "q6-si7-integrity",
+      "prompt": "What does SI-7(1) require, and what is its enforcement status?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "An integrity check of software, firmware and information systems containing or processing CJI at agency-defined transitional states or security relevant events, at least weekly or in an automated fashion. It is [Priority 1] and in force."
+        },
+        {
+          "id": "b",
+          "text": "An integrity check at system startup only. It is [Priority 1] and in force."
+        },
+        {
+          "id": "c",
+          "text": "An integrity check at least weekly. It is [Priority 3] and sits in the zero-cycle."
+        },
+        {
+          "id": "d",
+          "text": "Continuous file integrity monitoring with alerting to the FBI CJIS ISO. It is [Priority 1] and in force."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SI-7(1) is [Priority 1], so it binds now, and it offers weekly checks or an automated equivalent at agency-defined transitional states or security relevant events. Option b narrows it: startup is one of four transitional states the discussion names, alongside restart, shutdown and abort. Option d adds an external notification that the control does not contain; SI-7b sends notice to internal personnel responsible for integrity.",
+      "citation": "p. 278"
+    },
+    {
+      "id": "q7-si12-ambiguity",
+      "prompt": "SI-12 Information Management and Retention prints [Existing] [Priority 3] under its heading, while the policy's List of Priorities does not record the row as a v5.9 carryover. How should an agency plan?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Against the stricter reading: treat retention, PII minimisation and disposal as in force, since an [Existing] marking makes a control sanctionable regardless of its priority band."
+        },
+        {
+          "id": "b",
+          "text": "Against the priority table, since Priority 3 defers the control to the end of the zero-cycle."
+        },
+        {
+          "id": "c",
+          "text": "Either way is acceptable; conflicting markings suspend a control until the conflict is resolved."
+        },
+        {
+          "id": "d",
+          "text": "The control is unenforceable, because a requirement cannot be both existing and zero-cycle."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The two sources disagree, and nothing in the policy suspends a control while a marking conflict exists, which is what makes options c and d attractive and wrong. Option b is the comfortable reading and the expensive one: SI-12's own heading carries [Existing], and under the §1.4 rule the carryover flag alone puts a requirement in force. Enhancements (1) and (3) print [Existing] as well, so PII minimisation and MP-6 disposal are in the same position.",
+      "citation": "pp. 280-281"
+    },
+    {
+      "id": "q8-si10-si11",
+      "prompt": "A web application that processes CJI returns a full stack trace to the browser on an unhandled error, and performs no validation on a free-text search field. Which SI controls are implicated, and are they in force?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "SI-10 for the input validation, which is [Priority 1] and in force, and SI-11 for the error message, which is [Priority 3] and in the zero-cycle."
+        },
+        {
+          "id": "b",
+          "text": "SI-10 and SI-11, both [Priority 1] and both in force."
+        },
+        {
+          "id": "c",
+          "text": "SI-11 only. SI-10 applies to database servers rather than application input."
+        },
+        {
+          "id": "d",
+          "text": "Neither. Both are the software supplier's responsibility under the SA family."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SI-10 covers all inputs to web and application servers, database servers, and any system or application input that might receive or process CJI, so option c under-reads it. SI-11 names stack traces as exploitable information and limits error messages to personnel with information security responsibilities, but it is [Priority 3] and not yet sanctionable. Option d is the most common real-world answer and it is wrong: buying rather than building does not move the control out of your authorization boundary.",
+      "citation": "pp. 279-280"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "module": "13-maintenance",
+  "title": "Quiz: Maintenance (MA)",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-ma-enforcement",
+      "prompt": "How many of the six MA controls are sanctionable today?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "None. All six carry Priority 2, 3 or 4 markings and sit in the zero-cycle." },
+        { "id": "b", "text": "One. MA-1 is Priority 2, which makes it the in-force policy control." },
+        { "id": "c", "text": "Two. MA-1 and MA-2, because policy and record-keeping were carried over from v5.9." },
+        { "id": "d", "text": "All six. Maintenance predates modernisation, so the whole family is existing." }
+      ],
+      "correct": ["a"],
+      "explanation": "MA-1 is marked [Priority 2], MA-2, MA-4, MA-5 and MA-6 are [Priority 3], and MA-3 and its three enhancements are [Priority 4]. Nothing in the family is marked [Existing] or [Priority 1], so nothing is sanctionable until the zero-cycle ends on 2027-09-30. Option b is the most tempting: Priority 2 is the strongest marking in this family, but it is still a zero-cycle marking, and 'strongest here' does not mean 'in force'. Option d confuses the subject matter being old with the requirement being carried over from v5.9.",
+      "citation": "pp. 196-200"
+    },
+    {
+      "id": "q2-nonlocal-definition",
+      "prompt": "A vendor technician is sitting in your building, on your internal LAN, running a diagnostic session against a server in the next room. Under MA-4, what kind of maintenance is this?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Nonlocal, because the activity is conducted across a network connection, internal or external." },
+        { "id": "b", "text": "Local, because the technician is physically present at the facility." },
+        { "id": "c", "text": "Local, because no traffic leaves the agency's network boundary." },
+        { "id": "d", "text": "Neither. MA-4 applies only to maintenance performed by agency employees." }
+      ],
+      "correct": ["a"],
+      "explanation": "The policy defines nonlocal activities as those conducted by individuals who communicate through either an external or internal network, and defines local as physically present at the system location and not communicating across a network connection. Options b and c are the usual readings, and both substitute a geography or boundary test for the policy's actual test, which is whether a network connection is in use. Being on site does not make the session local if the diagnostic runs over the network.",
+      "citation": "p. 199"
+    },
+    {
+      "id": "q3-strong-authentication",
+      "prompt": "MA-4(c) requires strong authentication when establishing nonlocal maintenance and diagnostic sessions. What does the policy say strong authentication requires?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Authenticators that are resistant to replay attacks and employ multi-factor authentication." },
+        { "id": "b", "text": "A password meeting the agency's length and complexity standard, changed after each session." },
+        { "id": "c", "text": "PKI certificates, and only PKI certificates." },
+        { "id": "d", "text": "Any authentication method the agency documents in the system security plan." }
+      ],
+      "correct": ["a"],
+      "explanation": "The MA-4 discussion defines the term rather than leaving it to judgement: replay resistance plus multi-factor authentication. Option c is close enough to mislead, because PKI with certificates on a token protected by a password, passphrase or biometric is given as an example of a strong authenticator, but it is an example and not the only route. Option d confuses clause (b), which requires nonlocal tools to be documented in the security plan, with clause (c), which sets an authentication floor that documentation cannot lower.",
+      "citation": "p. 199"
+    },
+    {
+      "id": "q4-maintenance-records",
+      "prompt": "Which of the following must MA-2 maintenance records include? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Component serial number." },
+        { "id": "b", "text": "Date and time of the maintenance." },
+        { "id": "c", "text": "Name(s) of the entity performing the maintenance, including the escort if one was required." },
+        { "id": "d", "text": "The agency-defined recovery time objective for the component." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "MA-2(f) enumerates five fields: component name, component serial number, date/time of maintenance, maintenance performed, and name(s) of entity performing maintenance including escort if required. Option d is tempting because recovery time and recovery point objectives do appear in this family, but they belong to MA-6, which is about obtaining support and spare parts within those objectives, not about what goes in a maintenance record.",
+      "citation": "p. 197"
+    },
+    {
+      "id": "q5-maintenance-tools-scope",
+      "prompt": "Which of these does the MA-3 discussion say is NOT addressed by maintenance tools?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Built-in system utilities such as ping, ls and ipconfig, and the monitoring port of an Ethernet switch." },
+        { "id": "b", "text": "A packet sniffer brought in on a vendor's laptop." },
+        { "id": "c", "text": "Diagnostic software downloaded from a vendor's website." },
+        { "id": "d", "text": "Cloud-based diagnostic tooling used during a repair." }
+      ],
+      "correct": ["a"],
+      "explanation": "The discussion excludes the hardware and software that support maintenance and are part of the system itself, naming ping, ls, ipconfig and the Ethernet switch monitoring port. Options b, c and d are all inside scope: maintenance tools may be hardware, software or firmware, and may be pre-installed, brought in on media, cloud-based or downloaded from a website, with packet sniffers named explicitly. Teams that invert this and try to pre-approve every built-in command produce a list nobody maintains.",
+      "citation": "p. 198"
+    },
+    {
+      "id": "q6-ma3-3-disjunctive",
+      "prompt": "MA-3(3) prevents removal of maintenance equipment containing organizational information by four listed means. How should the list be read?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "As alternatives. Verifying no information is present, sanitizing or destroying, retaining in the facility, or obtaining an explicit exemption each satisfies it." },
+        { "id": "b", "text": "As cumulative steps that must all be performed before equipment leaves." },
+        { "id": "c", "text": "As a sequence where the exemption may be used only after the first three fail." },
+        { "id": "d", "text": "As guidance, since enhancements are discussion rather than control text." }
+      ],
+      "correct": ["a"],
+      "explanation": "The list is disjunctive: item (c) ends with 'or' before item (d). Option b is the common misreading and produces a procedure that is impossible to follow, since sanitizing or destroying the equipment and retaining it in the facility are not steps you perform together. Option d is wrong on a more basic point: MA-3(1), (2) and (3) are control text with their own [Priority 4] markings, not discussion.",
+      "citation": "p. 199"
+    },
+    {
+      "id": "q7-ma5-supervision",
+      "prompt": "Under MA-5, who may supervise maintenance performed by personnel who do not hold the required access authorizations?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Organizational personnel who hold the required access authorizations and have the technical competence for the work being performed." },
+        { "id": "b", "text": "Any cleared employee, since the point of the escort is authorisation rather than expertise." },
+        { "id": "c", "text": "Any technically competent engineer, since the supervisor is observing rather than accessing CJI." },
+        { "id": "d", "text": "The vendor's own site supervisor, provided the vendor is on the authorised maintenance list." }
+      ],
+      "correct": ["a"],
+      "explanation": "MA-5(c) requires both qualifications in the same person, and the discussion keeps them distinct: technical competence relates to the maintenance being performed, while required access authorizations relate to maintenance on and near the systems. Options b and c are each half the answer, and each is the half that a staffing shortage pushes an agency toward. Option d misses that supervision is an organisational designation, not something the supervised party can provide for itself.",
+      "citation": "p. 200"
+    },
+    {
+      "id": "q8-ma1-review-triggers",
+      "prompt": "MA-1 requires the maintenance policy and procedures to be reviewed and updated on what trigger?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Annually, and following any security incident involving unauthorized access to CJI or to systems used to process, store or transmit CJI." },
+        { "id": "b", "text": "Annually only." },
+        { "id": "c", "text": "Following any security incident involving unauthorized access to CJI, with no fixed interval." },
+        { "id": "d", "text": "Every three years, aligned to the zero-cycle." }
+      ],
+      "correct": ["a"],
+      "explanation": "MA-1(c) states both triggers, and states them separately for the policy and for the procedures. Options b and c are each one half, and b is what a calendar-driven compliance programme actually implements, which is why it is the most common failure. Note that the incident trigger reaches unauthorized access to the systems used to process, store or transmit CJI, not only to CJI itself, so a compromise of a system with no confirmed record disclosure still fires it.",
+      "citation": "p. 196"
+    }
+  ]
+}

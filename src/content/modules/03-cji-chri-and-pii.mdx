@@ -1,0 +1,228 @@
+---
+title: 'CJI, CHRI and PII: what is protected, and on what terms'
+shortTitle: 'CJI, CHRI and PII'
+order: 3
+part: 'shell'
+outlineRef: '4'
+summary: >-
+  The definitions every later control depends on: the five categories of CJI, the two that
+  are conditional, the ten NCIC restricted files that must be protected as CHRI, and the one
+  place the policy deliberately declines to set requirements.
+pdfPages: { start: 31, end: 34 }
+covers: ['4.1', '4.1.1', '4.2.1', '4.2.2', '4.2.3', '4.2.4', '4.2.5', '4.3']
+enforcement: 'existing'
+readingMinutes: 9
+objectives:
+  - Classify a data item as CJI or not, including the two cases that depend on what accompanies it.
+  - Name the ten NCIC restricted files and state the standard to which they must be protected.
+  - Apply the dissemination limits to a single NCIC response that contains both restricted and non-restricted records.
+  - State the only two grounds on which CHRI may be disseminated to another agency.
+  - Say what the policy does and does not require for PII extracted from CJI, and who fills the gap.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Two errors in this section are expensive, and neither is a definitional quibble. The first
+is deciding whether something is CJI by looking at the field name: two of the rules in §4.1
+turn on what the data arrives *with*, not on what it is. The second is handling one NCIC
+response as though it had one classification, when a single person inquiry can return
+restricted and non-restricted records together, and those two halves are not disseminable
+on the same terms.
+
+## The five categories, and the two conditional rules
+
+§4.1 defines Criminal Justice Information as all of the FBI CJIS provided data necessary
+for law enforcement and civil agencies to perform their missions, then enumerates the data
+sets housed by the FBI CJIS architecture. <Cite page={31} section="§4.1" />
+
+| Category | What the policy says it is |
+| --- | --- |
+| **Biometric data** | Data derived from intrinsic physical or behavioural traits, used to identify individuals: fingerprints, palm prints, iris scans, facial recognition data. |
+| **Identity history data** | Textual data that corresponds with an individual's biometric data, providing a history of criminal and/or civil events for that individual. |
+| **Biographic data** | Information about individuals associated with a unique case, not necessarily connected to identity data. No history, only the unique case. |
+| **Property data** | Information about vehicles and property associated with crime, **when accompanied by any PII**. |
+| **Case/incident history** | Information about the history of criminal incidents. |
+
+The definition is written as "including, but not limited to", so the five categories
+describe the architecture rather than closing the set.
+
+<Callout type="trap" title="Classification depends on company, not on field name">
+Two rules in §4.1 are conditional and both get flattened in practice.
+
+**Property data** is CJI when accompanied by any personally identifiable information. A
+plate or a serial number sitting alone is a different object from the same number attached
+to a name.
+
+**Transaction control type numbers** (ORI, NIC, UCN and the like) are exempt from the
+protection levels required for CJI, but only "when not accompanied by information that
+reveals CJI or PII". The exemption is for the bare number. Paste that number into a ticket,
+a log line or a screenshot next to a subject's details and the exemption no longer applies.
+<Cite page={31} section="§4.1" />
+</Callout>
+
+Protection is not perpetual, and the exits are enumerated. The intent of the policy is to
+protect CJI until the information is released to the public via authorized dissemination
+(the policy's own examples are within a court system, presented in crime reports data, or
+released in the interest of public safety), or purged or destroyed in accordance with
+applicable record retention rules. CJI introduced into the court system pursuant to a
+judicial proceeding that can be released to the public via a public records request is not
+subject to the CJIS Security Policy. <Cite page={31} section="§4.1" />
+
+Note what those exits have in common: each is an authorized act by someone with the
+authority to perform it. An agency's own assessment that information is already widely
+known is not on the list.
+
+## CHRI is a subset with additional controls
+
+Criminal History Record Information, informally called "restricted data", is a subset of
+CJI. Because of its comparatively sensitive nature, additional controls are required for
+its access, use and dissemination. Title 28, Part 20 of the Code of Federal Regulations
+defines CHRI and provides the regulatory guidance for its dissemination, and the III and
+the NCIC are specifically identified in 28 CFR Part 20 and the NCIC Operating Manual as
+associated with CHRI. <Cite page={31} section="§4.1.1" />
+
+Information obtained from the III is considered CHRI. The III shall be accessed only for an
+authorized purpose, and CHRI shall only be used for an authorized purpose consistent with
+the purpose for which III was accessed. Dissemination to another agency is authorized in
+exactly two situations: the other agency is an Authorized Recipient of such information and
+is being serviced by the accessing agency, or the other agency is performing personnel and
+appointment functions for criminal justice employment applicants.
+<Cite page={32} section="§4.2.1" />
+
+<Callout type="trap" title="The authorized purpose does not travel with the record">
+A lawful access does not license every later use. §4.2.1 ties use back to the purpose for
+which the III was accessed, so a record pulled for one investigation cannot be re-used for
+an unrelated background check or an employment question without a fresh authorized purpose.
+
+The two dissemination grounds are the whole list, not examples. "The requesting agency is
+also law enforcement" is not one of them.
+</Callout>
+
+## The ten NCIC restricted files
+
+The NCIC hosts restricted and non-restricted files, distinguished by the policies governing
+their access and use. Access, use and dissemination of restricted file data shall be
+consistent with the III policies in 28 CFR Part 20 and the NCIC Operating Manual, and the
+restricted files "shall be protected as CHRI". <Cite page={32} section="§4.2.2" />
+
+1. Gang Files
+2. Threat Screening Center Files
+3. Supervised Release Files
+4. National Sex Offender Registry Files
+5. Historical Protection Order Files of the NCIC
+6. Identity Theft Files
+7. Protective Interest Files
+8. Person With Information (PWI) data in the Missing Person Files
+9. Violent Person File
+10. NICS Denied Transactions File
+
+The remaining NCIC files are considered non-restricted. Note that item 8 is narrower than a
+file: it is the PWI data *within* the Missing Person Files, not the whole file.
+
+<Callout type="trap" title="One response, two classifications">
+A response to an NCIC person inquiry may include restricted files information as well as
+non-restricted files information, and agencies shall not disseminate restricted files
+information for purposes other than law enforcement.
+<Cite page={33} section="§4.2.3.2" />
+
+The policy illustrates this with Figure 2: a citizen asks Springfield PD whether a
+suspicious new neighbour has an outstanding warrant, the persons inquiry returns both a
+Wanted Person File record (non-restricted) and a Threat Screening Center File record
+(restricted), and the department tells the citizen about the warrant while disclosing
+nothing about the Threat Screening Center File. <Cite page={34} section="Figure 2" />
+
+The classification attaches to each record in the response, not to the response.
+</Callout>
+
+## Non-restricted does not mean unrestricted
+
+NCIC non-restricted files may be accessed and used for any authorized purpose consistent
+with the inquiring agency's responsibility, and information obtained may be disseminated to
+other government agencies, or to private entities authorized by law to receive such
+information for any purpose consistent with their responsibilities.
+<Cite page={32} to={33} section="§4.2.3.1" />
+
+Beyond official purposes the limits tighten. Non-restricted files may be accessed for other
+purposes consistent with the resources of the inquiring agency, but requests for bulk data
+"are discouraged". Information derived from non-restricted files for other than law
+enforcement purposes can be used by authorized criminal justice personnel "only to confirm
+the status of a person or property (i.e., wanted or stolen)". A nominal administrative fee
+may be charged for that service, and non-restricted files information "shall not be
+disseminated commercially". <Cite page={33} section="§4.2.3.2" />
+
+Read the verbs precisely. Bulk requests are *discouraged*, which is not the same as
+prohibited; commercial dissemination is *shall not*, which is. Where no federal, state or
+local law or policy prohibition exists, the CSO may exercise discretion to approve or deny
+dissemination, and that discretion is granted over non-restricted file information only.
+<Cite page={33} section="§4.2.3.3" />
+
+## Storage, justification and penalties
+
+When CHRI is stored, agencies shall establish appropriate administrative, technical and
+physical safeguards to ensure the security and confidentiality of the information, and
+these records shall be stored for extended periods only when they are key elements for the
+integrity and/or utility of case files and/or criminal record files. §4.2.4 points at
+<ControlId id="PE" /> (Physical and Environmental Protection) for the physical security
+controls. <Cite page={33} section="§4.2.4" />
+
+Justification is a user-level obligation on top of the system-level one. In addition to the
+use of purpose codes and logging information, all users shall provide a reason for all III
+inquiries whenever requested by NCIC System Managers, CSAs, local agency administrators, or
+their representatives. A purpose code recorded by the terminal does not discharge this; a
+person has to be able to state the reason on demand. <Cite page={33} section="§4.2.5.1" />
+
+<Callout type="enforcement" title="Sanctions are stated in §4 itself">
+Improper access, use or dissemination of CHRI **and NCIC non-restricted files information**
+is serious and may result in "administrative sanctions including, but not limited to,
+termination of services and state and federal criminal penalties".
+<Cite page={33} section="§4.2.5.2" />
+
+Two things to take from the wording. The penalty clause names non-restricted files
+alongside CHRI, so "it was only non-restricted data" does not move the conduct outside the
+clause. And §4 carries no priority marking, so none of it sits in the zero-cycle: these
+rules are auditable and sanctionable today.
+</Callout>
+
+## PII, and the gap the policy leaves on purpose
+
+PII is information which can be used to distinguish or trace an individual's identity, such
+as name, social security number, or biometric records, alone or when combined with other
+personal or identifying information which is linked or linkable to a specific individual,
+such as date and place of birth, or mother's maiden name. Any FBI CJIS provided data
+maintained by an agency may include PII, including education, financial transactions,
+medical history, and criminal or employment history. <Cite page={33} section="§4.3" />
+
+A criminal history record inherently contains PII, as would a Law Enforcement National Data
+Exchange (N-DEx) case file. <Cite page={34} section="§4.3" />
+
+<Callout type="source" title="§4.3, on extraction">
+"PII shall be extracted from CJI for the purpose of official business only. Agencies shall
+develop policies, based on state and local privacy rules, to ensure appropriate controls
+are applied when handling PII extracted from CJI. Due to the expansive nature of PII, this
+Policy does not specify auditing, logging, or personnel security requirements associated
+with the life cycle of PII." <Cite page={34} section="§4.3" />
+</Callout>
+
+<Callout type="trap" title="The disclaimer is an assignment, not a discount">
+The last sentence is read as though PII were out of scope. It is not. Three obligations
+survive it: extraction for official business only, an agency policy built on state and
+local privacy rules, and the full protection of the CJI the PII was extracted from, which
+keeps every auditing and logging requirement that applies to it.
+
+What is unspecified is the life cycle of the extracted PII, and the sentence that leaves it
+unspecified is the same sentence that requires the agency to write the policy covering it.
+A missing agency policy is the finding here, not a missing federal control.
+</Callout>
+
+## Where this leaves you
+
+Three questions to carry into the control families:
+
+1. **Does this item travel with anything?** Property data and transaction control numbers
+   change status depending on what accompanies them.
+2. **Is any part of this record restricted?** If it came from the III, or from one of the
+   ten files in §4.2.2, treat it as CHRI and check the dissemination ground before it moves.
+3. **Who wrote the PII policy?** The federal text stops at "official business only" and
+   hands the life cycle to the agency.

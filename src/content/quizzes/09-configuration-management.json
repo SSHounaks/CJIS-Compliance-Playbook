@@ -1,0 +1,119 @@
+{
+  "module": "09-configuration-management",
+  "title": "Quiz: Configuration Management",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-in-force-set",
+      "prompt": "Which set of CM controls is sanctionable today?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "CM-2, CM-5, CM-6, CM-7 and CM-8." },
+        { "id": "b", "text": "Only the three printed with an [Existing] tag: CM-2, CM-5 and CM-7." },
+        { "id": "c", "text": "CM-1 through CM-4, because the lower numbers carry the governance obligations." },
+        { "id": "d", "text": "All twelve, because Configuration Management was carried over whole from v5.9." }
+      ],
+      "correct": ["a"],
+      "explanation": "Five CM controls are marked [Priority 1] and are therefore in force: CM-2, CM-5, CM-6, CM-7 and CM-8. Option b is the trap worth understanding, because CM-2, CM-5 and CM-7 really do carry [Existing] in the body text, but a control is in force if it is a v5.9 carryover OR Priority 1, and CM-6 and CM-8 qualify on the second test alone. Option c inverts the family: CM-1, CM-3 and CM-4 are the zero-cycle governance controls.",
+      "citation": "pp. 88-96"
+    },
+    {
+      "id": "q2-weekly-cadences",
+      "prompt": "Two CM controls require something to happen at least weekly. Which of those weekly obligations is sanctionable today?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "CM-8(3), automated detection of unauthorized hardware, software and firmware." },
+        { "id": "b", "text": "CM-11c, automated monitoring of compliance with the user-installed software policy." },
+        { "id": "c", "text": "Both of them." },
+        { "id": "d", "text": "Neither; both sit in the zero-cycle." }
+      ],
+      "correct": ["a"],
+      "explanation": "CM-8(3) is [Priority 1] and in force. CM-11 is [Priority 2] and sits in the zero-cycle, so its identical weekly cadence is a real requirement that is not yet sanctionable. The pair is tempting precisely because the wording is so close; enforcement status in this policy attaches to the control, never to the cadence.",
+      "citation": "pp. 97-99"
+    },
+    {
+      "id": "q3-cm2-artefacts",
+      "prompt": "Which of these does CM-2, including its enhancements, actually require? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "A current baseline configuration of the system, maintained under configuration control." },
+        { "id": "b", "text": "A current and complete topological drawing of the agency network's interconnectivity to criminal justice information systems and services." },
+        { "id": "c", "text": "Retention of at least one previous version of baseline configurations to support rollback." },
+        { "id": "d", "text": "A retained version history of every baseline since the system was first accredited." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "CM-2a and CM-2b name the baseline and the topological drawing as two separate deliverables of the same Priority 1 control, which is why the diagram is not optional documentation. CM-2(3) asks for at least one previous version, enough to roll back. Option d overshoots: agencies often assume a full archive is required, and an archive nobody can restore from satisfies the control no better than keeping nothing.",
+      "citation": "pp. 88-89"
+    },
+    {
+      "id": "q4-cm2-review-triggers",
+      "prompt": "How often must the baseline configuration and the topological drawing be reviewed and updated?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "At least annually, when security-relevant changes or security incidents occur, and when system components are installed or upgraded." },
+        { "id": "b", "text": "Annually, on a fixed calendar date set by the agency." },
+        { "id": "c", "text": "Only when system components are installed or upgraded." },
+        { "id": "d", "text": "Every two years, matching the CM-3 record retention period." }
+      ],
+      "correct": ["a"],
+      "explanation": "CM-2c lists three triggers and makes the annual one a floor by saying 'at least annually'. Option b is how most agencies implement it, and it is the reason a switch installed in March can leave the baseline non-compliant until the November review. Option d borrows the two-year figure from CM-3e, which governs retention of change records, not review frequency.",
+      "citation": "p. 88"
+    },
+    {
+      "id": "q5-change-control-split",
+      "prompt": "Your agency has a Change Advisory Board with security representation, a change ticketing trail, and local administrators who can push configuration changes outside the approved window. What is the enforcement position?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "A Priority 1 gap: CM-5 requires access restrictions for change to be enforced, not merely documented." },
+        { "id": "b", "text": "Compliant, because CM-3 oversight through a Change Advisory Board is satisfied." },
+        { "id": "c", "text": "A zero-cycle gap only, since all change-related controls commence 2027-10-01." },
+        { "id": "d", "text": "Not addressed by the CM family; unauthorised changes fall to Incident Response." }
+      ],
+      "correct": ["a"],
+      "explanation": "CM-5 is one sentence and uses the word 'enforce', and it is in force today. The board, the impact analyses and the two-year change record are CM-3 and CM-4, both zero-cycle, which is why option b feels like the compliant answer and is the exact inversion this family invites. Option c is wrong because CM-5 is Priority 1 and never entered the zero-cycle.",
+      "citation": "pp. 90-92"
+    },
+    {
+      "id": "q6-cm6-deviations",
+      "prompt": "CM-6 requires configuration settings in the most restrictive mode consistent with operational requirements. What does it say about deviations?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Deviations for components that store, process or transmit CJI must be identified, documented and approved, based on operational requirements." },
+        { "id": "b", "text": "Deviations from a published benchmark such as a STIG or CIS Benchmark are prohibited outright." },
+        { "id": "c", "text": "Deviations are permitted silently where the agency has performed a risk assessment." },
+        { "id": "d", "text": "Deviations require written approval from the CSA before the setting is changed." }
+      ],
+      "correct": ["a"],
+      "explanation": "CM-6c permits deviations and prices them in paperwork: identify, document, approve. Option b misreads the naming of DISA STIGs, CIS Benchmarks and FIPS in CM-6a, which are cited as established best practices to build settings from, not as an unalterable ceiling. Option d adds an external approver the text does not name; the approval is an agency act. Option c drops the documentation, which is the only part of CM-6c that an assessor can inspect.",
+      "citation": "p. 93"
+    },
+    {
+      "id": "q7-allowlisting-status",
+      "prompt": "CM-7(5) requires identifying authorised software and employing a deny-all, permit-by-exception execution policy. What is its enforcement status, and what else does it require?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Priority 1, in force today, with an annual review and update of the authorised software list." },
+        { "id": "b", "text": "Priority 2, zero-cycle until 2027-09-30, with an annual review of the list." },
+        { "id": "c", "text": "Non-normative guidance on hardening, with no review obligation." },
+        { "id": "d", "text": "Priority 1, but limited to mobile devices issued for travel." }
+      ],
+      "correct": ["a"],
+      "explanation": "Every enhancement under CM-7 is marked [Priority 1], including the allowlist, and CM-7(5)c adds an annual review of the authorised list. Option b is the common assumption that anything expensive must be zero-cycle; cost has no bearing on priority marking. Option d confuses CM-7(5) with CM-2(7), which is the separate travel-device control covering configurations issued for high-risk locations and tamper checks on return.",
+      "citation": "p. 95"
+    },
+    {
+      "id": "q8-inventory-fields",
+      "prompt": "Which of these are named in CM-8's minimum information for system component accountability? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Date of installation." },
+        { "id": "b", "text": "Serial number and manufacturer." },
+        { "id": "c", "text": "Software license information." },
+        { "id": "d", "text": "The user account that most recently authenticated to the component." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "CM-8a.5 enumerates the minimum set: date of installation, model, serial number, manufacturer, supplier information, component type, software owner, software version number, software license information, and hardware and physical location. Option d is plausible because CM-12 does require documenting the users who have access to components where CJI is processed, stored or transmitted, but that is a separate Priority 2 control and it is not an inventory field here.",
+      "citation": "p. 96"
+    }
+  ]
+}

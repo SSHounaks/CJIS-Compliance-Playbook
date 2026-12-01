@@ -1,0 +1,264 @@
+---
+title: 'Supply Chain Risk Management'
+shortTitle: 'Supply Chain Risk'
+order: 22
+part: 'family'
+family: 'SR'
+outlineRef: 'SR'
+summary: >-
+  Nine control rows covering suppliers, acquisition, tamper inspection and disposal, and not
+  one of them is sanctionable today. The useful reading right now is as a map of in-force
+  obligations in other families that your procurement decisions already touch.
+pdfPages: { start: 283, end: 288 }
+covers: ['SR-1', 'SR-2', 'SR-5', 'SR-8', 'SR-10', 'SR-12']
+enforcement: 'p2'
+readingMinutes: 10
+objectives:
+  - State how many SR control rows bind at audit today and how many sit in the zero-cycle.
+  - Name the in-force controls SR cross-references, and explain why disposal and tamper detection are already reachable.
+  - Separate SR-5's single binding requirement from the acquisition techniques that appear only in its discussion.
+  - List the functions SR-2(1) requires on the supply chain risk management team, and say where its discussion adds one the control does not.
+  - Give the two events that trigger an SR-10 inspection, and the scope the policy itself assigns to SR-2, SR-8 and SR-10.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Supply chain work has the longest lead time of anything in the policy and the weakest
+enforcement date attached to it. Nothing in this family is sanctionable today, and the
+contracts, suppliers and hardware chosen during the zero-cycle are the ones that will be in
+place when it closes on 2027-09-30. Treating SR as deferred paperwork is the mistake it
+invites, and it is wrong for two separate reasons: the conduct SR describes is already
+reachable through in-force controls in other families, and a procurement decision does not
+re-open because an enforcement date arrived.
+
+## What binds today
+
+Every control in this family carries a priority marking, and none carries `[Existing]` or
+`[Priority 1]`. <Cite page={283} to={287} /> The arithmetic is therefore very short.
+
+<Callout type="enforcement" title="Zero in force, nine in the zero-cycle">
+**0 of 9 SR control rows are sanctionable today. All 9 sit in the zero-cycle, which ends
+2027-09-30.**
+
+The six controls that carry text in this section, with the marking printed under each
+control id:
+
+- <ControlId id="SR-1" /> Policy and Procedures, `[Priority 2]`, Control Enhancements:
+  None <Cite page={283} to={284} />
+- <ControlId id="SR-2" /> Supply Chain Risk Management Plan, `[Priority 3]`, and its one
+  enhancement SR-2(1) Establish SCRM Team is `[Priority 3]` as well <Cite page={284} to={285} />
+- <ControlId id="SR-5" /> Acquisition Strategies, Tools, and Methods, `[Priority 2]` <Cite page={285} />
+- <ControlId id="SR-8" /> Notification Agreements, `[Priority 3]` <Cite page={286} />
+- <ControlId id="SR-10" /> Inspection of Systems or Components, `[Priority 3]` <Cite page={286} />
+- <ControlId id="SR-12" /> Component Disposal, `[Priority 3]` <Cite page={287} />
+
+Of the 182 control rows in the policy's List of Priorities, 75 are in force. None of them
+is an SR row. Supply Chain Risk Management is one of only four families (with CP, MA and
+PL) where that is true.
+</Callout>
+
+<Callout type="trap" title="The section is six controls; the family is nine rows">
+The List of Priorities carries nine SR rows. Three of them, <ControlId id="SR-3" /> Supply
+Chain Controls and Processes, <ControlId id="SR-6" /> Supplier Assessments and Reviews, and
+<ControlId id="SR-11" /> Component Authenticity, have no control text between the start of
+the family on page 283 and the start of Policy Area 20 on page 288. <Cite page={283} to={288} />
+
+They are still named in the text around them. SR-5 lists SR-6, SR-10 and SR-11 among its
+Related Controls <Cite page={286} />, and SR-10 lists SR-3, SR-5 and SR-11 among
+its own. <Cite page={287} /> Build a control matrix by transcribing the headings you can see
+in this section and you will produce a six-row family and under-count it by three. Build it
+from the List of Priorities instead, and treat a row with no text here as a row you still
+have to account for.
+</Callout>
+
+<Callout type="trap" title="The zero-cycle does not make your supply chain unauditable">
+SR is not where supply chain practice gets assessed in 2026. The related controls are, and
+five of the six controls here route to an obligation that binds now.
+
+- <ControlId id="SR-12" /> points at MP-6, Media Sanitization. <Cite page={287} /> MP-6 is a
+  v5.9 carryover, and every row in the Media Protection family is already in force.
+- <ControlId id="SR-10" /> points at SI-4, System Monitoring, and SI-7, Software, Firmware,
+  and Information Integrity. <Cite page={287} /> Both are Priority 1.
+- <ControlId id="SR-8" /> points at IR-4, Incident Handling, and IR-6, Incident
+  Reporting. <Cite page={286} /> Both are carryovers in force today.
+- <ControlId id="SR-2" /> points at IR-4 and SI-4 among eleven related controls. <Cite page={285} />
+- <ControlId id="SR-5" /> points at SA-9, External System Services <Cite page={286} />,
+  which is the only in-force row in the whole Systems and Services Acquisition family.
+
+The family's own sanction date is 2027-10-01. The obligations it routes you to started
+earlier.
+</Callout>
+
+## SR-1: annual is half of the requirement
+
+<ControlId id="SR-1" /> is the family's policy-and-procedures control, and it has three
+clauses rather than the one most agencies implement. The agency develops, documents and
+disseminates an agency-level supply chain risk management policy, plus procedures to
+facilitate its implementation, to organizational personnel with supply chain risk management
+responsibilities. The policy has to address purpose, scope, roles, responsibilities,
+management commitment, coordination among organizational entities, and compliance, and be
+consistent with applicable laws, executive orders, directives, regulations, policies,
+standards and guidelines. <Cite page={283} />
+
+Clause (b) is the one that disappears from most implementations: designate organizational
+personnel with security responsibilities to manage the development, documentation and
+dissemination of the policy and procedures. <Cite page={283} /> A document with no named
+owner does not satisfy SR-1 even if its contents are perfect.
+
+Clause (c) splits the review into two, and both halves have the same two triggers. Policy
+and procedures are each reviewed and updated **annually and following any security incidents
+involving unauthorized access to CJI or systems used to process, store, or transmit
+CJI.** <Cite page={283} /> An annual calendar reminder covers half of it. The incident
+trigger is event-driven, it fires on unauthorised access to the systems as well as to CJI
+itself, and it applies separately to the procedures, which are the artefact agencies forget
+to touch.
+
+<Callout type="source" title="SR-1, discussion">
+"Simply restating controls does not constitute an organizational policy or
+procedure." <Cite page={283} />
+</Callout>
+
+SR-1's Related Controls are PS-8 and SI-12 only, and it has no
+enhancements. <Cite page={284} />
+
+## SR-2: a plan with a scope you do not get to set
+
+<ControlId id="SR-2" /> requires a plan for managing supply chain risks associated with
+**research and development, design, manufacturing, acquisition, delivery, integration,
+operations and maintenance, and disposal**. <Cite page={284} /> That list is the control's,
+not the discussion's, so a plan that only covers purchasing has addressed one of eight named
+phases.
+
+The scope of the plan is filled in by the policy itself: systems used to process, store, or
+transmit CJI. <Cite page={284} /> The same assignment is pre-filled in SR-8 <Cite page={286} />
+and in SR-10. <Cite page={286} /> Where another standard would let the organisation define
+which systems are in play, CJIS has already defined them, and an agency narrowing that scope
+is not tailoring, it is deviating.
+
+Clause (b) sets the review as annually **or as required, to address threat, organizational or
+environmental changes**, and clause (c) requires the plan to be protected from unauthorized
+disclosure and modification. <Cite page={284} />
+
+<Callout type="trap" title="The SCRM plan is a protected artefact, not an awareness document">
+Clause (c) is routinely lost. A supply chain risk management plan names your suppliers, your
+risk tolerance, the mitigations you chose and, by implication, the ones you declined. That is
+a map of where to push. It is not intranet-wide reading material, and an agency that
+circulates it for awareness has broken the control while satisfying the first two
+clauses. <Cite page={284} />
+</Callout>
+
+The enhancement, SR-2(1), requires a supply chain risk management team of individuals with
+security responsibilities and supply chain risk management responsibilities, to lead and
+support SCRM activities across these functions: information technology, contracting,
+information security, privacy, mission or business, legal, supply chain and logistics,
+acquisition, business continuity, and other relevant functions. <Cite page={285} />
+
+<Callout type="trap" title="The discussion's team list is longer than the control's">
+SR-2(1)'s discussion repeats the list of functions and puts **risk executive** at the front
+of it. <Cite page={285} /> The control text does not name a risk executive; the discussion
+does.
+
+This cuts both ways and it is worth getting right in both directions. An assessor measuring
+you against the control cannot require a risk executive on the strength of the discussion
+alone. An agency building the team should still read the discussion as the intended shape of
+it. The distinction to carry is structural: in every control in this policy, the obligation
+is in the Control paragraph and the Discussion explains it. When the two lists differ, note
+the difference rather than merging them.
+</Callout>
+
+## SR-5: one sentence of requirement under a page of technique
+
+<ControlId id="SR-5" /> is the shortest meaningful control in the family and the most often
+over-read. In full, the requirement is to employ acquisition strategies, contract tools and
+procurement methods to protect against, identify and mitigate supply chain risks, and the
+method the policy names is: **use preferred suppliers who can provide attestation or
+demonstration of compliance with state or federal standards.** <Cite page={285} />
+
+<Callout type="trap" title="Blind buys and tamper-evident packaging are not required here">
+The discussion runs for most of a page and names obscuring the end use of a system or
+component, blind or filtered buys, tamper-evident packaging, trusted or controlled
+distribution, supplier incentives, contract language prohibiting tainted or counterfeit
+components, and training programmes on supply chain risk. <Cite page={286} />
+
+None of that is in the control. It is a menu of available techniques, introduced as things
+that are "available", and an agency does not fail SR-5 for skipping any of it. What SR-5
+actually asks for is preferred suppliers who can attest to or demonstrate compliance with
+state or federal standards. Note that the attestation and the demonstration are
+alternatives, so a supplier's signed attestation satisfies the clause on its own terms,
+which is a lower bar than most procurement teams assume when they read the discussion first.
+</Callout>
+
+## SR-8: an agreement with someone else, not a procedure for yourself
+
+<ControlId id="SR-8" /> requires the agency to establish **agreements and procedures** with
+entities involved in the supply chain for the system, system component or system service, for
+the notification of supply chain compromises to systems used to process, store, or transmit
+CJI. <Cite page={286} />
+
+The work here is contractual and it sits upstream. The deliverable is not an internal runbook
+for handling a vendor breach, which is IR-4 and IR-6 territory and already in force. It is an
+agreement that obliges the other party to tell you, early, that something in their chain was
+compromised. The discussion makes the purpose plain: early notification of compromises and
+potential compromises is what lets an organisation respond at all. <Cite page={286} /> An
+agency that has written the internal playbook but never put a notification clause in a
+contract has done the half of SR-8 that was already required elsewhere and none of the half
+that is new.
+
+## SR-10: inspection has two triggers and one of them is travel
+
+<ControlId id="SR-10" /> is one line: inspect systems used to process, store, or transmit CJI
+**upon initial procurement and periodically as needed to detect tampering**. <Cite page={286} />
+
+Both triggers matter. The receiving-dock inspection is the obvious one. The periodic one is
+open-ended by design, and the discussion supplies the indicators that should fire it: changes
+in packaging, specifications, factory location, or the entity from which the part is
+purchased, and **when individuals return from travel to high-risk locations**. <Cite page={287} />
+
+<Callout type="trap" title="Nothing was procured and the control still applies">
+A laptop coming back from a conference abroad has triggered an SR-10 indicator even though no
+acquisition took place. The discussion states that the inspection addresses physical and
+logical tampering and is applied to systems and system components removed from
+organization-controlled areas. <Cite page={287} /> That reaches travel kit, equipment
+returned from a vendor's repair depot, and anything that spent time outside your control,
+which is a far wider population than a procurement-only reading produces.
+</Callout>
+
+## SR-12: the family's one borrowed obligation
+
+<ControlId id="SR-12" /> delegates rather than specifies: dispose of CJI using the techniques
+and methods as described in Media Protection (MP). <Cite page={287} /> Its single related
+control is MP-6. <Cite page={287} />
+
+Its scope is CJI itself rather than a class of systems, and the discussion stretches that
+much further than a decommissioning checklist would: disposal can occur at any point in the
+system development life cycle, not only at retirement, and it includes research and
+development, design, prototyping and operations. Named methods are disk cleaning, removal of
+cryptographic keys and partial reuse of components. Named artefacts include system
+documentation in paper or digital files, shipping and delivery documentation, memory sticks
+with software code, and complete routers or servers containing permanent
+media. <Cite page={287} /> Proper disposal is also what keeps components out of the gray
+market. <Cite page={287} />
+
+<Callout type="enforcement" title="SR-12 is in the zero-cycle; what it points at is not">
+SR-12 is `[Priority 3]` and is not sanctionable until 2027-10-01. <Cite page={287} /> The
+Media Protection requirements it directs you to are in force now, and MP is the one family
+where every control row already binds. "We will handle disposal when SR-12 commences" is
+therefore not a deferral, it is a current-cycle finding wearing an SR label.
+</Callout>
+
+## Where this leaves you
+
+Three things to carry out of this family. First, none of the nine SR rows is sanctionable
+before 2027-10-01, and saying so plainly beats pretending otherwise; the honest statement is
+that the family is scheduled, not optional. Second, the behaviour SR describes is largely
+covered today through MP-6, SI-4, SI-7, IR-4, IR-6 and SA-9, so the answer to "do we have to
+do this yet" is usually yes, by another route. Third, the two places this family is most often
+mis-stated are SR-5, where a page of discussion gets read as a requirement, and SR-2(1),
+where a discussion list gets read as the control's list. In both cases the fix is the same
+habit: the obligation is in the Control paragraph, and everything after the word Discussion
+explains it.
+
+The SR family ends on page 287. Policy Area 20, Mobile Devices, begins on the next
+page. <Cite page={288} section="§5.20" />

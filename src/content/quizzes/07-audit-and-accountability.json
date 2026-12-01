@@ -1,0 +1,134 @@
+{
+  "module": "07-audit-and-accountability",
+  "title": "Quiz: Audit and Accountability",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-in-force-vs-zero-cycle",
+      "prompt": "Which of these AU controls is sanctionable today rather than sitting in the zero-cycle?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "AU-11 Audit Record Retention, marked [Existing] [Priority 4]." },
+        { "id": "b", "text": "AU-12 Audit Record Generation, marked [Priority 2]." },
+        { "id": "c", "text": "AU-7 Audit Record Reduction and Report Generation, marked [Priority 3]." },
+        { "id": "d", "text": "AU-4 Audit Log Storage Capacity, marked [Priority 2]." }
+      ],
+      "correct": ["a"],
+      "explanation": "Enforcement follows the [Existing] carryover flag or a Priority 1 marking, not the priority number. AU-11 carries the lowest band in the family and is still in force because it is marked [Existing]. AU-12 and AU-4 look stronger because Priority 2 is two bands higher, and AU-7 is a capability people assume an auditor already expects, but all three are bare priority markings with no carryover flag, so they are in the zero-cycle until 2027-09-30. This family has no Priority 1 control at all: every in-force AU row is in force only as a v5.9 carryover.",
+      "citation": "pp. 70-75"
+    },
+    {
+      "id": "q2-logging-failure-one-hour",
+      "prompt": "An audit logging process fails. What does AU-5 require?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alert audit and accountability personnel and system/network administrators within one (1) hour, then restart all audit logging processes and verify the systems are logging properly."
+        },
+        { "id": "b", "text": "Alert the same personnel within one (1) hour. The restart is recommended but not required." },
+        { "id": "c", "text": "Record the failure and raise it at the weekly audit record review." },
+        { "id": "d", "text": "Alert within 24 hours, since the weekly review is the controlling cadence." }
+      ],
+      "correct": ["a"],
+      "explanation": "AU-5 has two parts, and the second one is a control requirement, not advice: restart all audit logging processes and verify that systems are logging properly. Option b is the most common misread, treating the restart as discussion text. Options c and d borrow AU-6's weekly review cadence, which governs reading the records, not responding to the pipeline breaking. Note that reaching or exceeding audit log storage capacity counts as a logging process failure.",
+      "citation": "p. 70"
+    },
+    {
+      "id": "q3-au2c-event-types",
+      "prompt": "Which event types does AU-2c specify for logging within the system? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "System log-on attempts, both successful and unsuccessful." },
+        { "id": "b", "text": "Attempts by users to access, modify, or destroy the audit log file." },
+        { "id": "c", "text": "Actions by privileged accounts such as root, Oracle, DBA and admin." },
+        { "id": "d", "text": "Temperature and humidity readings in the room holding the system." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "The AU-2c list is prefaced by 'All successful and unsuccessful', so the successful half counts as much as the failures, which is where most configurations fall short. Reading the audit log is itself a specified event, alongside modifying and destroying it. Option d is tempting because temperature and humidity really do appear in this family, but in AU-6's discussion of the kinds of monitoring that audit record review covers, not in the AU-2c list of event types a system must log.",
+      "citation": "p. 67"
+    },
+    {
+      "id": "q4-iii-portion",
+      "prompt": "AU-3(1) says the III portion of the log shall clearly identify certain parties. Which of these are named? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "The operator." },
+        { "id": "b", "text": "The authorized receiving agency." },
+        { "id": "c", "text": "The requestor." },
+        { "id": "d", "text": "The number of bytes received and sent." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "AU-3(1) names four parties for the III portion: the operator, the authorized receiving agency, the requestor, and the secondary recipient, which is the one this question leaves out and the one agencies most often cannot produce. Byte counts are in AU-3(1) too, but as general additional record content for client-server transactions, not as part of the III identification. Logging only the terminal operator satisfies one requirement out of four.",
+      "citation": "p. 69"
+    },
+    {
+      "id": "q5-time-stamps",
+      "prompt": "What granularity and time base does AU-8 require for audit record time stamps?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hundredths of a second, using UTC, a fixed local offset from UTC, or a stamp that includes the local offset."
+        },
+        { "id": "b", "text": "Whole seconds, provided every system synchronises to an authoritative time source." },
+        { "id": "c", "text": "Milliseconds, expressed in UTC only." },
+        { "id": "d", "text": "Local agency time, with the time zone recorded in the system security plan." }
+      ],
+      "correct": ["a"],
+      "explanation": "AU-8b is explicit about both the interval (hh:mm:ss:00, hundredths of a second) and the three acceptable time bases. Option c is tempting because finer granularity sounds safer, but it also wrongly rules out the fixed-offset and offset-included forms the control permits. Option b confuses granularity with synchronisation, and option d fails because an offset recorded elsewhere is not an offset in the stamp.",
+      "citation": "p. 73"
+    },
+    {
+      "id": "q6-retention-floor",
+      "prompt": "Your audit records are 13 months old and no investigation is open. What does AU-11 permit?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing automatically. One (1) year is a minimum, and records are kept until it is determined they are no longer needed for administrative, legal, audit, or other operational purposes."
+        },
+        { "id": "b", "text": "Immediate deletion, because the one-year retention period has elapsed." },
+        { "id": "c", "text": "Deletion once storage capacity is under pressure, since AU-4 governs capacity." },
+        { "id": "d", "text": "Deletion only after three years, which is the stated maximum." }
+      ],
+      "correct": ["a"],
+      "explanation": "The 'or until it is determined they are no longer needed' clause is a continuing-need test layered on a floor, not an expiry date, and the discussion names FOIA requests, subpoenas and law enforcement actions as the things that keep records alive past twelve months. Option b inverts that and is the usual misreading. Option c gets the relationship backwards: AU-4 requires capacity to be allocated to meet AU-11, and AU-4 is itself still in the zero-cycle while AU-11 is in force. No maximum of three years appears anywhere in the control.",
+      "citation": "p. 74"
+    },
+    {
+      "id": "q7-audit-privilege-subset",
+      "prompt": "Under AU-9(4), who may be authorized to manage audit logging functionality?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only personnel with audit and accountability responsibilities, personnel with information security and privacy responsibilities, and system/network administrators."
+        },
+        { "id": "b", "text": "Any account holding administrative privileges on the system." },
+        { "id": "c", "text": "Any user authorized to read audit records." },
+        { "id": "d", "text": "The vendor operating the logging platform, as set out in its contract." }
+      ],
+      "correct": ["a"],
+      "explanation": "The enhancement exists precisely to split audit-related privilege away from general privilege, because a privileged user who is also the subject of an audit can inhibit audit activity or modify records. Option b is the configuration most agencies actually have, which is what makes it tempting, and it is the thing the control prohibits. Option c confuses reading records with managing the logging function. Option d describes a contracting arrangement, which does not change who the control authorizes. Separately, AU-9 requires audit information and audit logging tools to be protected from unauthorized access, modification and deletion, and requires an alert on detection of any of the three.",
+      "citation": "p. 74"
+    },
+    {
+      "id": "q8-review-cadence",
+      "prompt": "How often must system audit records be reviewed and analysed under AU-6, and what triggers a change in the level of review?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Weekly, with the level adjusted when there is a change in risk based on law enforcement information, intelligence information, or other credible sources."
+        },
+        { "id": "b", "text": "Weekly, with the level adjusted only at the annual policy review." },
+        { "id": "c", "text": "Monthly, with the level adjusted after any audit finding." },
+        { "id": "d", "text": "Continuously through automated mechanisms, which satisfy the review requirement on their own." }
+      ],
+      "correct": ["a"],
+      "explanation": "AU-6a sets a weekly cadence and AU-6c makes the trigger for adjustment external: new law enforcement or intelligence information, not an internal calendar. Option b borrows AU-1's annual review of policy and procedures, which is a different obligation. Option d describes AU-6(1), automated process integration, which asks you to integrate review, analysis and reporting with automated mechanisms rather than replace them, and which carries a bare [Priority 2] marking, so it is in the zero-cycle rather than in force.",
+      "citation": "pp. 71-72"
+    }
+  ]
+}

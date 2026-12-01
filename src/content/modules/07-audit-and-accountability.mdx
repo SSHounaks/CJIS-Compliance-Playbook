@@ -1,0 +1,245 @@
+---
+title: 'Audit and Accountability'
+shortTitle: 'Audit and accountability'
+order: 7
+part: 'family'
+family: 'AU'
+outlineRef: 'AU'
+summary: >-
+  The family that fixes four measurable numbers: alert within one hour of a logging failure,
+  review weekly, stamp to hundredths of a second, retain for a year. Seven of its twelve rows
+  are sanctionable today, and not one of them is Priority 1.
+pdfPages: { start: 66, end: 75 }
+covers: ['AU-1', 'AU-2', 'AU-3', 'AU-4', 'AU-5', 'AU-6', 'AU-7', 'AU-8', 'AU-9', 'AU-11', 'AU-12']
+enforcement: 'mixed'
+readingMinutes: 11
+objectives:
+  - Name which AU rows are sanctionable today and which sit in the zero-cycle, and explain why the priority number does not tell you.
+  - 'Recite the four measurable numbers AU sets: one hour, weekly, hundredths of a second, one year.'
+  - List the event types AU-2c requires to be logged, successful and unsuccessful alike.
+  - State the six elements every audit record must establish, and the four parties the III portion of the log must identify.
+  - Say who may manage audit logging functionality, and what must happen when audit information is tampered with.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+The fastest way to fail on this family is to point at a log aggregator and call it done.
+AU does not ask whether you collect logs. It fixes what has to be inside a record, who is
+allowed near it, how fast you react when logging itself breaks, how often a person reads the
+output, and how long it is kept. Four of those are numbers an assessor can measure you
+against: **one hour, weekly, hundredths of a second, one year.**
+
+The second thing to get right is which of them bind now. This family contains no Priority 1
+control at all. Every AU requirement that is sanctionable today is sanctionable because it
+was carried over from v5.9, not because it was prioritised.
+
+## What binds today
+
+The marking printed at the head of each control is the first thing to read. Under the §1.4
+rule covered in [How to read the policy](/modules/01-how-to-read-the-policy), `[Existing]`
+means the requirement predates modernisation and is sanctionable now; a bare `[Priority 2]`
+to `[Priority 4]` puts it in the zero-cycle until 2027-09-30.
+
+| Control | Marking in the text | Page | Status |
+| --- | --- | --- | --- |
+| <ControlId id="AU-1" /> Policy and procedures | `[Priority 2]` | <Cite page={66} /> | Zero-cycle |
+| <ControlId id="AU-2" /> Event logging | `[Priority 2]` | <Cite page={67} /> | In force (see below) |
+| <ControlId id="AU-3" /> Content of audit records, with (1) | `[Existing] [Priority 2]` | <Cite page={68} /> | In force |
+| <ControlId id="AU-3" />(3) Limit PII elements | `[Priority 2]` | <Cite page={70} /> | Zero-cycle |
+| <ControlId id="AU-4" /> Audit log storage capacity | `[Priority 2]` | <Cite page={70} /> | Zero-cycle |
+| <ControlId id="AU-5" /> Response to logging process failures | `[Existing] [Priority 2]` | <Cite page={70} /> | In force |
+| <ControlId id="AU-6" /> Review, analysis, and reporting, with (1) and (3) | `[Existing] [Priority 2]` | <Cite page={71} /> | In force |
+| <ControlId id="AU-7" /> Reduction and report generation, with (1) | `[Priority 3]` | <Cite page={72} /> | Zero-cycle |
+| <ControlId id="AU-8" /> Time stamps | `[Existing] [Priority 2]` | <Cite page={73} /> | In force |
+| <ControlId id="AU-9" /> Protection of audit information, with (4) | `[Existing] [Priority 2]` | <Cite page={73} /> | In force |
+| <ControlId id="AU-11" /> Audit record retention | `[Existing] [Priority 4]` | <Cite page={74} /> | In force |
+| <ControlId id="AU-12" /> Audit record generation | `[Priority 2]` | <Cite page={75} /> | Zero-cycle |
+
+That is **7 rows sanctionable today and 5 in the zero-cycle**, out of the twelve rows this
+family occupies in the policy's List of Priorities. The full filterable table is on the
+[Reference](/reference) page. The numbering gaps are the policy's own and not a defect in
+your copy: nothing is printed between <ControlId id="AU-9" /> and <ControlId id="AU-11" />
+<Cite page={73} to={74} />, and the enhancement numbers are not contiguous either, with
+<ControlId id="AU-9" /> carrying only a (4).
+
+<Callout type="enforcement" title="Priority number does not predict enforcement">
+<ControlId id="AU-11" />, audit record retention, carries the family's lowest band,
+`[Existing] [Priority 4]`, and is sanctionable today on the strength of the `[Existing]`
+half. <Cite page={74} section="AU-11" /> <ControlId id="AU-12" /> is `[Priority 2]`, two
+bands higher, and is not sanctionable until the zero-cycle ends.
+<Cite page={75} section="AU-12" /> Read the carryover flag first and the priority number
+second.
+
+One row is ambiguous. The section heading for <ControlId id="AU-2" /> prints only
+`[Priority 2]` <Cite page={67} section="AU-2" />, while the List of Priorities records it as
+an existing carryover, which is how this site flags it. Plan against the stricter reading:
+event logging is in force.
+</Callout>
+
+<Callout type="trap" title="An enhancement does not inherit its parent's status">
+<ControlId id="AU-6" /> is marked `[Existing] [Priority 2]`, but its enhancements are
+marked separately and neither carries `[Existing]`: automated process integration at (1)
+<Cite page={71} /> and correlation across repositories at (3) <Cite page={72} /> are plain
+`[Priority 2]`, as is <ControlId id="AU-9" />(4). <Cite page={74} /> The one enhancement
+here printed as a carryover is <ControlId id="AU-3" />(1). <Cite page={69} />
+
+So "we are already doing AU-6" does not mean the correlation and automation enhancements
+bind you today, and it does not mean you can ignore them in 2027.
+</Callout>
+
+## The event types you have to log
+
+<ControlId id="AU-2" /> separates three jobs that agencies routinely collapse into one.
+
+**AU-2a is about capability.** Identify the types of events the system *is capable of*
+logging in support of the audit function: authentication, file use, user/group management,
+events sufficient to establish what occurred, the sources of events, outcomes of events,
+and operational transactions, with NCIC and III given as the examples. AU-2b then requires
+that logging function to be coordinated with the other organizational entities that need
+audit-related information. <Cite page={67} section="AU-2" />
+
+**AU-2c is the specified list**, and it is the part an assessor will read to you.
+
+<Callout type="source" title="AU-2c, with its sub-items condensed">
+The heading is exact: "Specify the following event types for logging within the system:
+**All successful and unsuccessful:**" Then five numbered items. 1. System log-on attempts.
+2. Attempts to use Access, Create, Write, Delete or Change permission on a user account,
+file, directory, or other system resource (printed as sub-items 2a to 2e, one per
+permission). 3. Attempts to change account passwords. 4. Actions by privileged accounts
+(i.e., root, Oracle, DBA, admin, etc.). 5. Attempts for users to access, modify, or destroy
+the audit log file. <Cite page={67} section="AU-2c" />
+</Callout>
+
+**AU-2d and AU-2e are paperwork with dates.** Record a rationale for why the selected event
+types are adequate to support after-the-fact investigations of incidents, and review and
+update the selection **annually**. <Cite page={67} section="AU-2" />
+
+<Callout type="trap" title="Two words in AU-2c do most of the work">
+**"All successful and unsuccessful."** The failures are the obvious half and the successes
+are the half that gets dropped for volume. A successful privileged log-on with no matching
+record is a finding, not a tuning decision.
+
+**"Attempts for users to access the audit log file."** Reading the log is itself a logged
+event, alongside modifying and destroying it. Agencies that exempt the security team from
+logging, or let a SIEM read source logs under an unlogged service account, have inverted
+the requirement.
+
+The discussion does let a system hold a capability it does not activate at all times, full
+file-access logging held back for performance being its own example. <Cite page={68} />
+That licence covers the AU-2a capability set; the AU-2c list is what logs must actually be
+generated for. <Cite page={75} />
+</Callout>
+
+## What a record has to contain
+
+<ControlId id="AU-3" /> is short and absolute. Every audit record must establish **what type
+of event occurred, when it occurred, where it occurred, the source of the event, the outcome
+of the event, and the identity of any individuals, subjects, or objects/entities associated
+with it.** <Cite page={68} section="AU-3" />
+
+<ControlId id="AU-3" />(1) adds session, connection, transaction and activity duration;
+source and destination addresses; the object or filename involved; and bytes sent and
+received for client-server transactions. It then adds a CJIS-specific clause: the III
+portion of the log **shall clearly identify the operator, the authorized receiving agency,
+the requestor, and the secondary recipient.**
+<Cite page={69} section="AU-3(1)" />
+
+<Callout type="trap" title="The III clause names four parties, not one user id">
+A record showing which terminal operator ran a query satisfies one of four. The authorized
+receiving agency, the requestor, and any secondary recipient the result was passed to are
+separate fields, and the last two are the ones no off-the-shelf logging configuration will
+populate for you.
+
+Pulling the other way, <ControlId id="AU-3" />(3) limits personally identifiable information
+in audit records to the minimum necessary for the purpose it was collected for, identified
+through the privacy risk assessment, and points at Section 4.3.
+<Cite page={70} section="AU-3(3)" /> Log the four III roles; do not treat the audit trail as
+a place where extra PII is free.
+</Callout>
+
+## The four numbers
+
+**One hour.** On an audit logging process failure, alert audit and accountability personnel
+and system/network administrators **within one (1) hour**, then restart all audit logging
+processes and verify the systems are logging properly. <Cite page={70} section="AU-5" />
+That restart is a required action, not a suggestion, and exceeding audit log storage
+capacity counts as a failure.
+
+**Weekly.** Review and analyse system audit records **weekly** for indications of
+inappropriate or unusual activity and its potential impact, report findings to the audit
+and the security and privacy personnel, and adjust the level of review when risk changes
+based on law enforcement information, intelligence information, or other credible sources.
+<Cite page={71} section="AU-6" />
+
+**Hundredths of a second.** Use internal system clocks, and record time stamps that meet a
+hundredths-of-a-second interval (`hh:mm:ss:00`) using Coordinated Universal Time, a fixed
+local offset from it, or a time stamp that includes the local offset.
+<Cite page={73} section="AU-8" />
+
+**One year.** Retain audit records for a **minimum of one (1) year** or until it is
+determined they are no longer needed for administrative, legal, audit, or other operational
+purposes. <Cite page={74} section="AU-11" />
+
+<Callout type="trap" title="One year is a floor, not a deletion schedule">
+The "or until it is determined they are no longer needed" clause is read backwards
+surprisingly often, as permission to purge at twelve months and one day. The discussion
+names what keeps records alive past the floor: Freedom of Information Act requests,
+subpoenas, and law enforcement actions. <Cite page={74} /> Organizations are expected to
+define standard categories of audit records for those actions and a standard response for
+each.
+
+The paired control is <ControlId id="AU-4" />, which requires storage capacity allocated to
+meet the retention requirement and names <ControlId id="AU-11" /> explicitly.
+<Cite page={70} section="AU-4" /> The retention obligation is in force today and the
+capacity obligation is not, so running out of disk is no defence against a retention
+finding.
+</Callout>
+
+## Who may touch the log
+
+<ControlId id="AU-9" /> requires audit information and audit logging tools to be protected
+from unauthorized access, modification, and deletion, and requires an alert to audit,
+security and privacy, and system/network personnel **on detection** of any of the three.
+<Cite page={73} section="AU-9" />
+
+<ControlId id="AU-9" />(4) narrows who may manage the logging function at all: access to
+management of audit logging functionality is authorized only to personnel with audit and
+accountability responsibilities, personnel with information security and privacy
+responsibilities, and system/network administrators. <Cite page={74} section="AU-9(4)" />
+The reason is stated plainly: privileged users who are *also the subject of an audit* can
+affect the reliability of audit information by inhibiting audit activities or modifying
+records. Administrative privilege and audit privilege are meant to be two different things.
+
+## Generation, reduction, and the policy itself
+
+<ControlId id="AU-12" /> closes the loop. It requires generation capability for the AU-2a
+event types on all systems generating required audit logs, lets the named personnel select
+which event types specific components log, and requires the records generated for the AU-2c
+event types to carry the AU-3 content. <Cite page={75} section="AU-12" />
+
+<ControlId id="AU-7" /> is the family's only Priority 3 row. The reduction and report
+generation capability must support on-demand review and after-the-fact investigation, and
+**must not alter the original content or time ordering of audit records.**
+<Cite page={72} section="AU-7" /> Its enhancement at (1) adds processing, sorting and
+searching for events of interest using the content defined in <ControlId id="AU-3" />.
+<Cite page={73} section="AU-7(1)" />
+
+<ControlId id="AU-1" /> is the documentation row. The policy and the procedures are each
+reviewed and updated **annually and following any security incident involving unauthorized
+access to CJI** or to the systems that process, store, or transmit it.
+<Cite page={66} section="AU-1" /> Its discussion ends with a sentence worth quoting at
+anyone who pastes control text into a Word document: "Simply restating controls does not
+constitute an organizational policy or procedure." <Cite page={66} />
+
+## What to check first
+
+1. Is a successful privileged log-on recorded, and is reading the audit log itself logged?
+   Those are the two AU-2c items most often missing.
+2. Can you produce the four III identifiers from one record, not from three systems joined
+   by hand?
+3. Is there a one-hour alerting path for the logging pipeline, and does it restart and
+   verify rather than just notify?
+4. Who can turn logging off? If that list is your administrator list, you are on the wrong
+   side of <ControlId id="AU-9" />(4) in 2027.

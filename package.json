@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "verify": "node scripts/verify-content.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

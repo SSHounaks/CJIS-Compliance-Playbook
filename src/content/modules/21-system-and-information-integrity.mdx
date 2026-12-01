@@ -1,0 +1,277 @@
+---
+title: 'System and Information Integrity'
+shortTitle: 'System Integrity'
+order: 21
+part: 'family'
+family: 'SI'
+outlineRef: 'SI'
+summary: >-
+  Fixed patch deadlines of 15, 30, 60 and 90 days, scanning that is daily and real-time at
+  once, and continuous inbound and outbound traffic monitoring. Seven of the family's eleven
+  rows are sanctionable today, and SI holds five of the policy's twenty-two Priority 1 rows.
+pdfPages: { start: 271, end: 282 }
+covers: ['SI-1', 'SI-2', 'SI-3', 'SI-4', 'SI-5', 'SI-7', 'SI-8', 'SI-10', 'SI-11', 'SI-12', 'SI-16']
+enforcement: 'mixed'
+readingMinutes: 12
+objectives:
+  - Recite the four flaw remediation deadlines in SI-2c and name the event that starts the clock.
+  - Say which SI rows bind at audit today and which four sit in the zero-cycle.
+  - State both scanning cadences SI-3c requires, and why a daily scan on its own does not satisfy it.
+  - Point to the two SI-4 clauses agencies most often leave unperformed.
+  - Explain why SI-5 is in force at Priority 2 while SI-16, at the same priority, is not.
+  - Say what SI-7(1) requires weekly and what SI-10 applies input validation to.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+The expensive mistake in this family is treating its numbers as yours to set.
+<ControlId id="SI-2" /> prints four deadlines in the control text (Critical 15 days, High
+30, Medium 60, Low 90), <ControlId id="SI-3" /> prints a scan frequency,
+<ControlId id="SI-4" /> prints a reporting cadence, and <ControlId id="SI-7" />(1) prints
+another. All four are `[Priority 1]`, so all four are sanctionable now.
+<Cite page={272} to={278} /> This is the family where the policy stopped saying
+"organization-defined" and started saying how many days.
+
+## What binds today
+
+Eleven control rows. The marking column below is the one printed under the base control id;
+enhancements carry their own markings and are called out where they differ.
+
+| Control | Printed marking | Page | Status |
+| --- | --- | --- | --- |
+| <ControlId id="SI-1" /> Policy and procedures | `[Priority 2]` | <Cite page={271} /> | Zero-cycle |
+| <ControlId id="SI-2" /> Flaw remediation, with (2) | `[Existing] [Priority 1]` | <Cite page={272} /> | In force |
+| <ControlId id="SI-3" /> Malicious code protection | `[Existing] [Priority 1]` | <Cite page={273} /> | In force |
+| <ControlId id="SI-4" /> System monitoring, with (2) (4) (5) | `[Priority 1]` | <Cite page={274} /> | In force |
+| <ControlId id="SI-5" /> Security alerts, advisories, directives | `[Existing] [Priority 2]` | <Cite page={277} /> | In force |
+| <ControlId id="SI-7" /> Software, firmware, information integrity, with (1) (7) | `[Priority 1]` | <Cite page={277} /> | In force |
+| <ControlId id="SI-8" /> Spam protection, with (2) | `[Existing] [Priority 3]` | <Cite page={279} /> | In force |
+| <ControlId id="SI-10" /> Information input validation | `[Priority 1]` | <Cite page={279} /> | In force |
+| <ControlId id="SI-11" /> Error handling | `[Priority 3]` | <Cite page={280} /> | Zero-cycle |
+| <ControlId id="SI-12" /> Information management and retention, with (1) (2) (3) | `[Existing] [Priority 3]` | <Cite page={280} /> | Zero-cycle |
+| <ControlId id="SI-16" /> Memory protection | `[Priority 2]` | <Cite page={282} /> | Zero-cycle |
+
+<Callout type="enforcement" title="Seven of eleven rows are sanctionable now">
+**7 SI rows are in force today. 4 sit in the zero-cycle, which ends 2027-09-30.**
+
+Five of them are in force because they are `[Priority 1]`: <ControlId id="SI-2" />,
+<ControlId id="SI-3" />, <ControlId id="SI-4" />, <ControlId id="SI-7" /> and
+<ControlId id="SI-10" />. The policy's List of Priorities contains only 22 Priority 1 rows
+in total across all 18 families, so SI holds nearly a quarter of them. Only Access Control,
+with seven, holds more; Configuration Management also holds five.
+
+The remaining two in-force rows, <ControlId id="SI-5" /> and <ControlId id="SI-8" />, get
+there on the carryover flag rather than the priority number. The full filterable table is on
+the [Reference](/reference) page.
+</Callout>
+
+The numbering gaps are the policy's own. SI-6, SI-9, SI-13, SI-14 and SI-15 are not printed
+in this family at all, and the enhancements are sparse: (2) for <ControlId id="SI-2" />, (2)
+(4) (5) for <ControlId id="SI-4" />, (1) and (7) for <ControlId id="SI-7" />, (2) for
+<ControlId id="SI-8" />, and (1) (2) (3) for <ControlId id="SI-12" />.
+<Cite page={271} to={282} />
+
+<Callout type="trap" title="Priority number does not predict enforcement, and one row disagrees with itself">
+<ControlId id="SI-5" /> and <ControlId id="SI-16" /> are both `[Priority 2]`.
+<Cite page={277} section="SI-5" /> <Cite page={282} section="SI-16" /> Only
+<ControlId id="SI-5" /> is sanctionable today, because it also carries `[Existing]`. Read
+the carryover flag first and the priority number second.
+
+<ControlId id="SI-12" /> is the ambiguous row. Its heading prints
+`[Existing] [Priority 3]`, and so do enhancements (1) and (3). <Cite page={280} /> <Cite
+page={281} /> Under §1.4 an `[Existing]` marking means in force. The List of Priorities does
+not record this row as a carryover, which is why this site flags it zero-cycle. The two do
+not agree, so plan against the stricter reading: treat retention, PII minimisation and
+disposal as live obligations, not 2027 work.
+</Callout>
+
+## SI-2: four deadlines and a clock you did not start
+
+<ControlId id="SI-2" /> has four clauses: identify, report and correct system flaws; test
+software and firmware updates related to flaw remediation for effectiveness and potential
+side effects before installation; install security-relevant updates within the days listed;
+and incorporate flaw remediation into the configuration management process.
+<Cite page={272} section="SI-2" />
+
+<Callout type="source" title="SI-2c, control text">
+"Install security-relevant software and firmware updates within the number of days listed
+after the release of the updates;"
+
+- Critical, 15 days
+- High, 30 days
+- Medium, 60 days
+- Low, 90 days
+<Cite page={272} section="SI-2" />
+</Callout>
+
+<Callout type="trap" title="The discussion sounds like it gives the numbers back. It does not.">
+SI-2's discussion says that "Organization-defined time periods for updating
+security-relevant software and firmware may vary based on a variety of risk factors,"
+listing security category, criticality, risk tolerance, mission and threat environment.
+<Cite page={272} section="SI-2" /> That is inherited NIST commentary sitting underneath a
+control text that already filled the blank with 15, 30, 60 and 90. The control governs, and
+it is Priority 1.
+
+The second half of the trap is the start event. The clock runs from **the release of the
+updates**, not from your scan, your ticket, your change window or your discovery of the
+flaw. A monthly patch window cannot reliably land a Critical update inside 15 days, and
+clause (b), testing before installation, is an additional obligation rather than an
+extension of the deadline.
+</Callout>
+
+Enhancement (2) is the measurement half, and it is also `[Priority 1]`: determine whether
+system components have applicable security-relevant updates installed using vulnerability
+scanning tools **at least monthly or following any security incidents involving CJI or
+systems used to process, store, or transmit CJI**. <Cite page={273} section="SI-2(2)" /> A
+monthly scan and a 15-day Critical deadline are deliberately different intervals. The scan
+proves status, it does not set the remediation window.
+
+## SI-3: daily is the floor, not the requirement
+
+<ControlId id="SI-3" /> requires signature-based malicious code protection at system entry
+and exit points, automatic updates of those mechanisms as new releases become available,
+configuration to scan and to act, and handling of false positives.
+<Cite page={273} section="SI-3" />
+
+<Callout type="source" title="SI-3c(1), control text">
+"Perform periodic scans of the system at least daily and real-time scans of files from
+external sources at network entry and exit points and on all servers and endpoint devices as
+the files are downloaded, opened, or executed in accordance with organizational policy"
+<Cite page={273} section="SI-3" />
+</Callout>
+
+<Callout type="trap" title="Two cadences, two scopes, and a clause about false positives">
+A nightly full scan satisfies the first half of SI-3c(1) and none of the second. Real-time
+scanning is required at network entry and exit points **and on all servers and endpoint
+devices**, triggered on download, open or execute. An agency running scheduled scans on
+workstations with no on-access engine on its servers fails a Priority 1 control.
+
+Clause (d) is the one left out of every antivirus standard: the agency must address the
+receipt of false positives during detection and eradication **and the resulting potential
+impact on the availability of the system**. <Cite page={273} section="SI-3" /> That is a
+written procedure for what happens when the scanner quarantines something operational, not
+a tuning preference.
+</Callout>
+
+Clause (c)(2) also binds the response path: block or quarantine, take mitigating actions,
+implement incident response procedures when necessary, and send an alert to system or
+network administrators and personnel with information security responsibilities.
+<Cite page={273} section="SI-3" />
+
+## SI-4: seven clauses, and the two nobody runs
+
+<ControlId id="SI-4" /> names its own monitoring objectives rather than leaving them open:
+intrusion detection and prevention, malicious code protection, vulnerability scanning, audit
+record monitoring, network monitoring and firewall monitoring. It also requires detection of
+unauthorized local, network and remote connections, identification of unauthorized use
+through event logging, analysis of detected events and anomalies, and adjustment of the
+monitoring level when risk changes. <Cite page={274} section="SI-4" /> <Cite page={275} section="SI-4" />
+
+<Callout type="trap" title="SI-4f and SI-4g are requirements, not suggestions">
+Clause (f) is five words long and is skipped almost universally: **obtain legal opinion
+regarding system monitoring activities.** <Cite page={275} section="SI-4" /> The discussion
+explains why it is there: the legality of monitoring rests on applicable laws, executive
+orders, directives, regulations, policies, standards and guidelines. An agency that monitors
+staff traffic without a documented legal opinion is non-compliant with a Priority 1 control
+even if its tooling is perfect.
+
+Clause (g) sets a cadence and a recipient: provide intrusion detection and prevention,
+malicious code protection, scanning tool, audit record monitoring, network monitoring and
+firewall monitoring logs to organizational personnel with information security
+responsibilities **weekly**. <Cite page={275} section="SI-4" /> Having the logs in a console
+those personnel could in principle open is not the same as providing them weekly.
+</Callout>
+
+The three enhancements carry `[Existing] [Priority 1]`, so they are in force on both tests
+at once. <Cite page={276} /> Enhancement (2) requires automated tools and mechanisms
+supporting **near real-time analysis of events**, the clause a SIEM answers. Enhancement (4)
+requires criteria for unusual or unauthorized inbound and outbound traffic and **continuous**
+monitoring against them. Enhancement (5) requires alerting personnel with system monitoring
+responsibilities on system-generated indications of compromise or potential compromise.
+<Cite page={276} /> Continuous egress monitoring is a present obligation, not a roadmap item.
+
+## SI-5: alerts in, directives out
+
+<ControlId id="SI-5" /> is in force on its `[Existing]` marking. Receive security alerts,
+advisories and directives from external sources on an ongoing basis, with CISA, MS-ISAC,
+US-CERT, hardware and software providers and federal or state advisories named as examples;
+generate internal ones as necessary; disseminate them to personnel implementing, operating,
+maintaining and using the system; and implement security directives **in accordance with
+established time frames, or notify the issuing organization of the degree of
+noncompliance**. <Cite page={277} section="SI-5" />
+
+That last clause is the whole control in miniature. Missing a directive's deadline is a
+failure; missing it silently is a second, separate failure.
+
+## SI-7: integrity checks, weekly or automated
+
+<ControlId id="SI-7" /> requires integrity verification tools to detect unauthorized changes
+to software, firmware and information systems that contain or process CJI, and a defined
+response when changes are detected: notify the personnel responsible for software, firmware
+or information integrity and implement incident response procedures as appropriate.
+<Cite page={277} section="SI-7" /> <Cite page={278} section="SI-7" />
+
+Enhancement (1) supplies the frequency: perform an integrity check at agency-defined
+transitional states or security relevant events **at least weekly or in an automated
+fashion**. <Cite page={278} section="SI-7(1)" /> Transitional states are defined in the
+discussion as system startup, restart, shutdown and abort. Enhancement (7) closes the loop by
+requiring detection of unauthorized configuration changes and unauthorized elevation of
+system privileges to be incorporated into the incident response capability.
+<Cite page={278} section="SI-7(7)" /> Both are `[Priority 1]`.
+
+## SI-10 and SI-11: the two the developers own
+
+<ControlId id="SI-10" /> is one sentence and it is `[Priority 1]`: check the validity of
+"all inputs to web/application servers, database servers, and any system or application
+input that might receive or process CJI." <Cite page={279} section="SI-10" /> The discussion
+is explicit that input validation is what prevents cross-site scripting and injection
+attacks. <Cite page={280} section="SI-10" /> Agencies buying rather than building still own
+this control; it is a property of the system in the authorization boundary, not of the
+supplier.
+
+<ControlId id="SI-11" /> is `[Priority 3]` and therefore zero-cycle. Generate error messages
+that give what is needed for corrective action without revealing exploitable information,
+and **reveal error messages only to organizational personnel with information security
+responsibilities**. <Cite page={280} section="SI-11" /> The discussion's examples of
+exploitable information are worth keeping: stack traces, implementation details, and
+erroneous logon attempts with passwords mistakenly entered as the username.
+<Cite page={280} section="SI-11" />
+
+## Spam, retention and memory
+
+<ControlId id="SI-8" /> is in force on its carryover flag: spam protection mechanisms at
+system entry and exit points, updated when new releases are available. Enhancement (2),
+printed `[Priority 3]` without an `[Existing]` marking, requires those mechanisms to update
+automatically **at least daily**. <Cite page={279} section="SI-8" />
+
+<ControlId id="SI-12" /> requires information in and output from the system to be managed and
+retained in line with applicable laws, directives, regulations, policies, standards,
+guidelines and operational requirements. <Cite page={280} section="SI-12" /> Its three
+enhancements are the operational ones: (1) limit PII processed in the information life cycle
+to the minimum necessary for the purpose it was collected for (pointing at Section 4.3); (2)
+minimise PII in research, testing and training using data obfuscation, randomization,
+anonymization or synthetic data; (3) dispose of, destroy or erase information after the
+retention period using the techniques defined in MP-6. <Cite page={281} /> <Cite page={282} />
+
+<ControlId id="SI-16" /> is `[Priority 2]`, zero-cycle, and unusually specific about
+mechanism: implement **data execution prevention and address space layout randomization** to
+protect system memory from unauthorized code execution. <Cite page={282} section="SI-16" />
+The discussion notes that DEP can be hardware-enforced or software-enforced, with hardware
+enforcement providing the greater strength of mechanism.
+
+## Where this leaves you
+
+Three things to carry out of SI. First, the deadlines are printed, not delegated: 15, 30, 60
+and 90 days from release, a daily plus real-time scanning pair, weekly log provision, weekly
+integrity checks, monthly patch-status scanning. Memorise the numbers, because this is the
+family an assessor can measure with a date arithmetic check.
+
+Second, the two clauses most likely to be missing from an otherwise competent programme are
+SI-4f, the legal opinion on monitoring, and SI-3d, the false positive and availability
+procedure. Both are inside Priority 1 controls.
+
+Third, <ControlId id="SI-12" /> is the row where the control text and the priority table
+disagree. Retention, PII minimisation and disposal are cheap to do and expensive to argue
+about at audit, so do not bank on the zero-cycle reading.

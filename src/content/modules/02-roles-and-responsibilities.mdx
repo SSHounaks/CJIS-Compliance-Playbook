@@ -1,0 +1,247 @@
+---
+title: 'Roles and responsibilities'
+shortTitle: 'Roles'
+order: 2
+part: 'shell'
+outlineRef: '3'
+summary: >-
+  The thirteen named roles, the three that cannot be filled by a contractor, and the clause
+  that keeps management and control with the agency no matter who operates the system.
+pdfPages: { start: 25, end: 30 }
+covers:
+  - '3.1'
+  - '3.2'
+  - '3.2.1'
+  - '3.2.2'
+  - '3.2.3'
+  - '3.2.4'
+  - '3.2.5'
+  - '3.2.6'
+  - '3.2.7'
+  - '3.2.8'
+  - '3.2.9'
+  - '3.2.10'
+  - '3.2.11'
+  - '3.2.12'
+  - '3.2.13'
+enforcement: 'existing'
+readingMinutes: 9
+objectives:
+  - Name the three roles §3 restricts by who may hold them, and quote the wording each uses.
+  - State where management and control of security requirements remains when a system is operated externally.
+  - Apply both halves of the CJA test, and say why public or private does not decide CJA versus NCJA.
+  - Route a security incident correctly from a LASO to the FBI CJIS Division ISO.
+  - Say which §3 appointments are in force today rather than sitting in the zero-cycle.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Two mistakes make §3 useless to you. The first is reading it as an organisation chart, a
+list of titles to be matched against whoever already holds something similar. The second
+is assuming that an outsourcing agreement moves responsibility along with the work. §3
+describes thirteen entities and roles <Cite page={26} section="§3.2" /> and opens by
+stating that it is the responsibility of **all agencies covered under this Policy** to
+ensure the protection of CJI between the FBI CJIS Division and its user community.
+<Cite page={25} section="§3.2" /> This is the section an auditor reads before asking for
+names.
+
+## Management and control stay with the agency
+
+The clearest statement is buried inside the CSO section, under the sub-heading External
+System Services of Criminal Justice Functions: responsibility for the management and
+control of security requirements for information systems which process, store, or transmit
+CJI **shall remain with the CJA**. <Cite page={27} section="§3.2.2" />
+
+That retained management and control is spelled out as three powers:
+
+- set and enforce standards for the selection, supervision, and termination of access to CJI;
+- set and enforce policy governing the operation of computers, circuits, and telecommunications terminals;
+- guarantee the priority service as determined by the CSA.
+
+A vendor can run the hardware. The authority to decide who gets access, and to take it
+away, does not travel with the contract. One level up, the CSO is told to **assume
+ultimate responsibility for managing the security of CJIS systems within their state
+and/or agency**. <Cite page={27} section="§3.2.2" />
+
+<Callout type="trap" title="Three personnel restrictions, worded three different ways">
+These collapse into one rule in most people's memory, and they are not one rule:
+
+- **The CSO role "shall not be outsourced."** The authority cited is the Bylaws for the
+  CJIS Advisory Policy Board and Working Groups, not the policy's own text.
+  <Cite page={26} section="§3.2.2" />
+- **The IA Official "shall not be a contract employee."**
+  <Cite page={30} section="§3.2.12" />
+- **The AC "is a staff member of the CA."** Stated as part of the definition rather than
+  as a prohibition, which is exactly why it gets missed.
+  <Cite page={28} section="§3.2.7" />
+
+§3 states no equivalent restriction for the TAC or for Organizational Personnel with
+Security Responsibilities. Read that as silence, not as permission.
+</Callout>
+
+## CSA and CSO
+
+The CSA establishes and administers an information technology security program throughout
+its user community, **to include the local levels**, and the head of each CSA shall appoint
+a CSO. <Cite page={26} section="§3.2.1" /> The same paragraph carries an obligation most
+readers take only half of: the CSA **may impose more stringent or additional protection
+measures** than this document outlines, and **such decisions shall be documented and kept
+current**. The permission and the paperwork arrive in consecutive sentences.
+
+The CSO is an individual located within the CSA, responsible for administration of the
+CJIS network for the CSA, and **may delegate responsibilities to subordinate agencies**.
+<Cite page={26} section="§3.2.2" /> Delegation is explicitly permitted; outsourcing the
+role is explicitly not.
+
+The CSO's enumerated duties are the staffing list for the rest of the section. The CSO
+shall ensure the appointment of the CSA ISO and determine the extent of that ISO's
+authority; the designation of a TAC within **each** agency with devices accessing CJIS
+systems; that each agency having access to CJI has someone designated as Organizational
+Personnel with Security Responsibilities; that each such person receives **enhanced
+security awareness training**, for which the policy points at Awareness and Training
+(<ControlId id="AT" />); and approval of access to FBI CJIS systems.
+<Cite page={27} section="§3.2.2" />
+
+<Callout type="trap" title="A TAC is designated per agency with devices, not per state">
+The duty is to ensure a TAC within each agency that has devices accessing CJIS systems.
+<Cite page={27} section="§3.2.2" /> The TAC is the point of contact at the **local** agency
+for matters relating to CJIS information access, administers CJIS systems programs within
+that agency, and oversees that agency's compliance with CJIS systems policies.
+<Cite page={27} section="§3.2.3" /> A single coordinator at state level does not satisfy
+this, and neither does a shared contact covering several departments that each hold
+devices.
+</Callout>
+
+## CJA and NCJA: two tests, not one
+
+The CJA definition is a conjunction and both halves have to hold. A CJA is a court, a
+governmental agency, or any subunit of a governmental agency **which performs the
+administration of criminal justice pursuant to a statute or executive order** *and*
+**which allocates a substantial part of its annual budget to the administration of criminal
+justice**. State and federal Inspectors General Offices are named as included.
+<Cite page={27} section="§3.2.4" />
+
+An NCJA is defined, **for the purposes of access to CJI**, as an entity or any subunit
+thereof that **provides services primarily for purposes other than the administration of
+criminal justice**. <Cite page={27} section="§3.2.5" />
+
+<Callout type="trap" title="Public or private is a separate axis from CJA or NCJA">
+The NCJA test turns on what the entity primarily does, not on who owns it. §3.2.6 then
+splits NCJAs again, into **NCJA (public)** and **NCJA (private)**, when listing who can be
+a Contracting Agency. <Cite page={28} section="§3.2.6" /> So "we are a government body"
+settles nothing on its own, and the budget half of the CJA test is the one that most often
+decides the answer.
+</Callout>
+
+## The contractor chain: CA, then AC
+
+A Contracting Agency is an agency, whether a CJA, an NCJA (public), or an NCJA (private),
+that enters into an agreement with a private contractor subject to one of three
+instruments: the CJIS Security Addendum, the Security and Management Control Outsourcing
+Standard for Non-Channeling, or the Security and Management Control Outsourcing Standard
+for Channeling. The CA entering that agreement **shall appoint an Agency Coordinator**.
+<Cite page={28} section="§3.2.6" />
+
+The AC manages the agreement between the Contractor and the agency, and is responsible for
+the supervision and integrity of the system, training and continuing education of employees
+and operators, scheduling of initial training and testing, and certification testing and
+all required reports by NCIC. <Cite page={28} section="§3.2.7" /> Ten duties follow;
+three of them have teeth.
+
+<Callout type="source" title="§3.2.7, duties 5, 7 and 9">
+Maintain up-to-date records of the Contractor's employees who access the system,
+**including name, date of birth, social security number, date fingerprint card(s)
+submitted, date security clearance issued, and date initially trained, tested, certified or
+recertified (if applicable)**.
+
+"The AC will not permit an untrained/untested or non-certified Contractor employee to
+access CJI or systems supporting CJI **where access to CJI can be gained**."
+
+Provide completed applicant fingerprint cards on each Contractor employee who accesses the
+system to the CA (or, where appropriate, CSA) for criminal background investigation
+**prior to such employee accessing the system**. <Cite page={28} section="§3.2.7" />
+</Callout>
+
+Duty 7's trailing clause is what catches infrastructure staff: a system that merely
+*supports* CJI, where access could be gained, is inside the bar. Duty 9 is a sequencing
+requirement as much as a records requirement. Fingerprint cards go in before access
+begins, not during onboarding.
+
+## Two ISOs, and the one you call first
+
+| | CSA ISO (§3.2.8) | FBI CJIS ISO (§3.2.10) |
+| --- | --- | --- |
+| Appointed | Ensured by the CSO, who also determines the extent of its authority | Not addressed in §3 |
+| Standing | Security point of contact **to** the FBI CJIS Division ISO | Liaison with the CSAs' ISOs and others across the CJIS community |
+| Documents | Technical compliance with the policy throughout the CSA's user community, to include the local level | **Maintains** the policy, and disseminates the FBI Director approved version |
+| Incidents | Establishes the incident response and reporting procedure | Point of contact for computer incident notification and distribution of security alerts to the CSOs and ISOs |
+
+<Cite page={28} to={29} section="§3.2.8" /> and <Cite page={29} section="§3.2.10" />.
+The FBI CJIS ISO also assists with developing audit compliance guidelines, runs information
+security training programmes for CSOs and ISOs, and maintains a security policy resource
+center (SPRC) on FBI.gov. <Cite page={29} section="§3.2.10" />
+
+The incident path is stated once. The CSA ISO establishes a procedure to discover, investigate, document and report **major incidents that
+significantly endanger the security or integrity of CJI** to three recipients: the CSA, the
+affected criminal justice agency, and the FBI CJIS Division ISO.
+<Cite page={29} section="§3.2.8" />
+
+Organizational Personnel with Security Responsibilities sit below that, and the named
+examples are **LASO, ARSO, Security Point of Contact**. Their five duties: identify who is
+using the CSA approved hardware, software and firmware and ensure no unauthorized
+individuals or processes have access to the same; identify and document how the equipment
+is connected to the state system; ensure personnel security screening procedures are being
+followed as stated in the Policy; ensure the approved and appropriate security measures are
+in place and working as expected; and support policy compliance while ensuring the
+**CSA ISO** is promptly informed of security incidents. <Cite page={29} section="§3.2.9" />
+
+<Callout type="trap" title="The LASO does not call the FBI">
+Duty 5 routes incidents to the CSA ISO, not to the FBI CJIS Division ISO.
+<Cite page={29} section="§3.2.9" /> It is the CSA ISO's established procedure that carries
+a major incident onward, and that same procedure is what produces the documentation an
+audit will ask for. Skipping the middle step loses the record at the level where it is
+checked.
+</Callout>
+
+## The roles that may merge, and the Compact
+
+The SIB Chief, meaning the Repository Manager or Chief Administrator, is the designated
+manager of the agency having oversight responsibility for a state's fingerprint
+identification services. <Cite page={29} to={30} section="§3.2.11" /> One sentence permits
+a merger and it is conditional: **if** both state fingerprint identification services
+**and** CJIS systems control are managed within the same state agency, the SIB Chief and
+the CSO **may** be the same person. <Cite page={30} section="§3.2.11" />
+
+The State Compact Officer is appointed by each party state pursuant to the National Crime
+Prevention and Privacy Compact, and ensures that Compact provisions and the rules,
+procedures and standards established by the Compact Council are complied with in that
+state. <Cite page={30} section="§3.2.13" />
+
+That second rulebook is why §3.1 is not preamble. The CJIS APB was established by the
+Director of the FBI in March 1994, although an advisory policy board for NCIC had existed
+since 1969, and the APB, including a representative of the Compact Council, represents
+criminal and noncriminal justice agencies throughout the United States, its territories,
+and Canada. <Cite page={25} section="§3.1" /> The Compact Council is mandated by federal
+law to promulgate rules and procedures for use of the Interstate Identification Index (III)
+for noncriminal justice purposes, and it **depends on the CJISSECPOL as the definitive
+source** for standards defining the security and privacy of records exchanged with
+noncriminal justice practitioners. <Cite page={25} section="§3.1" />
+
+<Callout type="enforcement" title="§3 carries no priority markings at all">
+Nothing across these six pages carries a bracketed `[Priority n]` or `[Existing]` marking.
+<Cite page={25} to={30} /> Under the rule covered in
+[module 1](/modules/01-how-to-read-the-policy), a non-modernized section without markings
+is treated as an existing requirement and continues to be auditable and sanctionable.
+There is no zero-cycle grace on this section: the appointments in §3.2 are expected to be
+in place now, not by 2027-09-30.
+</Callout>
+
+## What to be able to answer
+
+For any system you operate or buy, §3 should let you name the CSO, the TAC covering those
+devices, the Organizational Personnel with Security Responsibilities, and whether a
+Contracting Agency relationship exists that obliges an Agency Coordinator. If a contractor
+holds a role §3 reserves, that is a finding on its own, independent of how well the system
+is run.

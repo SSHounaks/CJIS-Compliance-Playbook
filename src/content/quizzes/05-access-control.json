@@ -1,0 +1,167 @@
+{
+  "module": "05-access-control",
+  "title": "Quiz: Access Control (AC)",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-ac11-priority-4",
+      "prompt": "AC-11 Device Lock is marked [Existing] [Priority 4]. Is it sanctionable today?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes. The [Existing] flag means it is a carryover requirement, and carryovers are in force regardless of priority number."
+        },
+        {
+          "id": "b",
+          "text": "No. Priority 4 is the lowest priority, so it is the last thing to come into force."
+        },
+        {
+          "id": "c",
+          "text": "No. Anything marked with a priority number sits in the zero-cycle until 2027-09-30."
+        },
+        {
+          "id": "d",
+          "text": "Only for mobile devices, because device lock is a mobile control."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The sanctionable set is v5.9 carryovers plus [Priority 1], so [Existing] settles the question on its own and the number is irrelevant here. Options b and c both treat the priority number as a schedule, which is the single most common error in this family: six AC controls carry Priority 2 to 4 and bind today anyway (AC-7, AC-8, AC-11, AC-18, AC-19, AC-21). Option d confuses AC-11 with AC-19; device lock applies to systems generally.",
+      "citation": "p. 48"
+    },
+    {
+      "id": "q2-ac2-3-disable-window",
+      "prompt": "An account has been inactive for 90 calendar days. What does AC-2(3) require?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Disable it within one (1) week." },
+        { "id": "b", "text": "Disable it within 72 hours." },
+        { "id": "c", "text": "Disable it within 30 minutes." },
+        { "id": "d", "text": "Notify the account manager within one day; disabling is discretionary." }
+      ],
+      "correct": ["a"],
+      "explanation": "AC-2(3) attaches a single deadline, one week, to four triggers: expiry, no longer associated with a user or individual, violation of organizational policy, and inactivity for 90 calendar days. The other options are real AC-2 numbers attached to the wrong trigger, which is why they are tempting: 72 hours is the automatic removal of temporary and emergency accounts under AC-2(2), 30 minutes is the disabling of a high-risk individual's accounts under AC-2(13), and the one-day clock in AC-2(h) is a notification duty that does not replace disabling.",
+      "citation": "p. 41"
+    },
+    {
+      "id": "q3-ac2-clocks",
+      "prompt": "Which of these does AC-2 require as written? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "Notify account managers and system/network administrators within one day when a user is terminated or transferred."
+        },
+        {
+          "id": "b",
+          "text": "Automatically remove temporary and emergency accounts within 72 hours."
+        },
+        {
+          "id": "c",
+          "text": "Disable an individual's accounts within 30 minutes of discovering a direct threat to the confidentiality, integrity or availability of CJI."
+        },
+        {
+          "id": "d",
+          "text": "Review accounts for compliance with account management requirements at least quarterly."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "AC-2(h) sets the one-day notification clock for three separate triggers, AC-2(2) sets automatic removal of temporary and emergency accounts at 72 hours, and AC-2(13) sets 30 minutes for high-risk individuals. Option d is wrong on the interval only: AC-2(j) says at least annually. Quarterly is a real figure elsewhere in the family, in AC-22's review of publicly accessible content, which is what makes it plausible here.",
+      "citation": "pp. 39-42"
+    },
+    {
+      "id": "q4-ac7-lockout",
+      "prompt": "Your identity provider locks an account after five failed attempts in 15 minutes and unlocks it automatically 30 minutes later. Does that meet AC-7?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. AC-7(b) requires the lock to hold until released by an administrator, and the Discussion says automatic unlocking after a set period is generally not permitted, though exceptions may be required based on operational mission or need."
+        },
+        {
+          "id": "b",
+          "text": "Yes. The Discussion says system-initiated lockouts are usually temporary and release automatically, so a timed release is the expected design."
+        },
+        {
+          "id": "c",
+          "text": "Yes, provided the unlock delay is at least 15 minutes, matching the attempt window."
+        },
+        {
+          "id": "d",
+          "text": "No. AC-7 requires a limit of three attempts in a 30-minute window."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The attempt threshold is right but the release is wrong. Option b quotes a real sentence from the Discussion about denial-of-service risk, which is exactly why this trips people up, but the Control paragraph is the requirement and it says the lock holds until an administrator releases it. The policy then states directly that automatic unlocking after a specified period is generally not permitted. Option c invents a link between the attempt window and the unlock delay, and option d misremembers the threshold, which is five attempts in 15 minutes.",
+      "citation": "p. 47"
+    },
+    {
+      "id": "q5-thirty-minutes",
+      "prompt": "Which control carries the 30-minute inactivity figure?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "AC-11 Device Lock." },
+        { "id": "b", "text": "AC-12 Session Termination." },
+        { "id": "c", "text": "AC-7 Unsuccessful Logon Attempts." },
+        { "id": "d", "text": "AC-2(5) Inactivity Logout." }
+      ],
+      "correct": ["a"],
+      "explanation": "AC-11(a) requires a device lock after a maximum of 30 minutes of inactivity, plus a user-initiated lock before leaving a system unattended. AC-12 sounds like the natural home for a timeout but its control text is narrower: automatically terminate a user session after the user has been logged out. AC-7's numbers are five attempts and 15 minutes. AC-2(5) is the behavioural rule that users log out when a work period ends, and it explicitly routes automatic inactivity enforcement to AC-11.",
+      "citation": "p. 49"
+    },
+    {
+      "id": "q6-ac19-vs-ac20",
+      "prompt": "An officer wants to use a personally-owned phone to view CJI. Which control is on point?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "AC-20 Use of External Systems, whose option (b) is to prohibit personally-owned systems including BYOD and publicly accessible systems for accessing, processing, storing or transmitting CJI."
+        },
+        {
+          "id": "b",
+          "text": "AC-19 Access Control for Mobile Devices, because the device is a mobile device."
+        },
+        {
+          "id": "c",
+          "text": "AC-11 Device Lock, because the control is about protecting an unattended screen."
+        },
+        {
+          "id": "d",
+          "text": "AC-17 Remote Access, because the phone connects over an external network."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "AC-19 covers organization-controlled mobile devices, and its Discussion hands non-organization-controlled devices to AC-20 explicitly, so option b fails on ownership rather than on form factor. AC-11 and AC-17 do apply to the connection and the screen, but neither answers the ownership question. Note that AC-20 is written as (a) establish agency-level policies consistent with established trust relationships, or (b) prohibit, so the prohibition is one of two routes and (b) also carries a footnote reference in the policy text.",
+      "citation": "p. 54"
+    },
+    {
+      "id": "q7-zero-cycle-members",
+      "prompt": "Which AC controls sit in the zero-cycle and are therefore not yet sanctionable? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "AC-1 Policy and Procedures, marked [Priority 2]." },
+        { "id": "b", "text": "AC-14 Permitted Actions Without Identification or Authentication, marked [Priority 4]." },
+        { "id": "c", "text": "AC-18 Wireless Access, marked [Existing] [Priority 2]." },
+        { "id": "d", "text": "AC-22 Publicly Accessible Content, marked [Priority 4]." }
+      ],
+      "correct": ["a", "b", "d"],
+      "explanation": "Exactly four of the family's seventeen controls lack the [Existing] flag and are not Priority 1: AC-1, AC-12, AC-14 and AC-22. AC-18 carries the same Priority 2 marking as AC-1, which is what makes it tempting, but it is also marked [Existing], so it binds today. Comparing a and c side by side is the whole lesson: the priority number is identical and the enforcement status is opposite.",
+      "citation": "pp. 37-57"
+    },
+    {
+      "id": "q8-ac6-privilege-review",
+      "prompt": "How often does AC-6 require a review of the privileges assigned to privileged and non-privileged users?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Annually, with reassignment or removal where the need no longer holds." },
+        { "id": "b", "text": "Quarterly." },
+        { "id": "c", "text": "Every 90 days." },
+        { "id": "d", "text": "Only when a user changes role, since the trigger is a change of duties." }
+      ],
+      "correct": ["a"],
+      "explanation": "AC-6(7) sets an annual review and requires corrective action, not just a look. The distractors are all intervals the family uses elsewhere: quarterly is AC-22's content review, and 90 days is the inactivity trigger in AC-2(3). Option d describes a sensible event-driven practice that the control does not accept as a substitute for the periodic review. All six AC-6 enhancements are [Existing] [Priority 1], so this one is in force now.",
+      "citation": "p. 46"
+    }
+  ]
+}

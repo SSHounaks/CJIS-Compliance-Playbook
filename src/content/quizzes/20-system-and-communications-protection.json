@@ -1,0 +1,197 @@
+{
+  "module": "20-system-and-communications-protection",
+  "title": "Quiz: System and Communications Protection",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-in-force-set",
+      "prompt": "Which of these SC controls are sanctionable today? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "SC-7 Boundary Protection." },
+        { "id": "b", "text": "SC-13 Cryptographic Protection." },
+        { "id": "c", "text": "SC-28 Protection of Information at Rest." },
+        {
+          "id": "d",
+          "text": "SC-20 Secure Name/Address Resolution Service (Authoritative Source)."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "SC-7 is the family's only Priority 1 row (p. 258). SC-13 (p. 264) and SC-28 (p. 267) are printed [Existing] [Priority 2], and the [Existing] tag is what puts them in force, not the number. SC-20 is [Priority 2] with no [Existing] tag (p. 266), so it sits in the zero-cycle. The tempting error is to sort by the priority number: that marks SC-13 and SC-28 as deferred, which would write off the family's entire cryptographic spine.",
+      "citation": "pp. 258-267"
+    },
+    {
+      "id": "q2-sc7-enhancements",
+      "prompt": "What is the priority marking on SC-7's six control enhancements?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "All six are Priority 1, so each is sanctionable in its own right."
+        },
+        {
+          "id": "b",
+          "text": "Only SC-7(8) is in force; the other five are Priority 2 and sit in the zero-cycle."
+        },
+        {
+          "id": "c",
+          "text": "Enhancements inherit the base control's status and are not separately marked."
+        },
+        { "id": "d", "text": "They are Priority 2, one step below the base control." }
+      ],
+      "correct": ["a"],
+      "explanation": "SC-7(3), (4), (5), (7), (8) and (24) each carry [Priority 1] printed above their own control text (pp. 259-261). SC-7(8) additionally carries [Existing], which is why it is the one people single out, but that tag adds nothing to its enforcement status here because Priority 1 already binds. Option c describes a convention the policy does not use: every enhancement in this family is marked individually.",
+      "citation": "pp. 259-261"
+    },
+    {
+      "id": "q3-sc7-4-requirements",
+      "prompt": "SC-7(4) governs external telecommunications services. Which of these does it actually require? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "A managed interface for each external telecommunication service." },
+        { "id": "b", "text": "A traffic flow policy for each managed interface." },
+        {
+          "id": "c",
+          "text": "Each exception to the traffic flow policy documented with a supporting mission or business need and the duration of that need."
+        },
+        {
+          "id": "d",
+          "text": "Written CSA approval before any external telecommunication service is connected."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Clauses a, b and d of SC-7(4) require the managed interface, the per-interface traffic flow policy and the documented exception with its mission need and duration (p. 259). Option d sounds like the kind of obligation this policy imposes elsewhere, but SC-7(4) contains no CSA approval step; what it adds instead is an annual review of exceptions, also triggered after any incident and after any major change to the information system, with unsupported exceptions removed.",
+      "citation": "pp. 259-260"
+    },
+    {
+      "id": "q4-key-strength",
+      "prompt": "A vendor proposes FIPS 140-2 certified 128-bit symmetric encryption for CJI sent over the Internet, citing the use case in Figure 14. What does SC-13 require?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "FIPS 140-3 certified modules, or a FIPS 197 validated algorithm, with a symmetric cipher key of at least 256-bit strength."
+        },
+        {
+          "id": "b",
+          "text": "FIPS 140-2 certified 128-bit symmetric encryption, exactly as the use case states."
+        },
+        {
+          "id": "c",
+          "text": "Any FIPS validated algorithm, with key strength left to the agency's risk assessment."
+        },
+        {
+          "id": "d",
+          "text": "NSA-approved cryptography, because CJI is treated as classified information."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SC-13b names FIPS 140-3 certified modules or a FIPS validated symmetric algorithm (FIPS 197, AES) with a symmetric cipher key of at least 256-bit strength for CJI in transit, and its note ends acceptance of FIPS 140-2 certificates after September 21, 2026 (p. 264). Option b is tempting because the policy really does print it: Use Case 3 in Figure 14 says FIPS 140-2 certified 128 bit (p. 270). The use case was not updated to match the control, and it is the control that carries the requirement. Option d confuses SC-13's discussion, which mentions NSA-approved cryptography only as an example for classified information.",
+      "citation": "p. 264"
+    },
+    {
+      "id": "q5-residency",
+      "prompt": "Your cloud provider offers to hold an encrypted replica of your CJI database in a datacenter outside any APB-member country. Is that permitted under SC-28?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. Storage is restricted regardless of encryption status, and the environment must both sit within an APB-member country and be under the legal authority of an APB-member agency."
+        },
+        {
+          "id": "b",
+          "text": "Yes, provided the data is encrypted to the SC-28 standard and the agency holds the keys."
+        },
+        {
+          "id": "c",
+          "text": "Yes, because the international exchange agreement exception covers cross-border storage."
+        },
+        {
+          "id": "d",
+          "text": "Only with a documented risk acceptance signed by the agency head."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SC-28 says storage of CJI, 'regardless of encryption status', is permitted only in cloud environments residing within the physical boundaries of an APB-member country and under the legal authority of an APB-member agency (p. 268). Option b is the argument the clause was written to close. Option c misreads the stated exception: it applies to exchanges of CJI with foreign government agencies under international exchange agreements, which is a transfer, not a storage location.",
+      "citation": "p. 268"
+    },
+    {
+      "id": "q6-metadata",
+      "prompt": "A cloud service provider wants to use metadata derived from your unencrypted CJI. What does the policy allow?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Limited use only where the agency specifically approves it and the intended use is detailed within the service agreement; advertising and other commercial purposes are prohibited outright."
+        },
+        {
+          "id": "b",
+          "text": "Any use, because metadata is not CJI and is therefore outside the policy."
+        },
+        {
+          "id": "c",
+          "text": "Commercial use is allowed once the metadata has been aggregated or de-identified."
+        },
+        {
+          "id": "d",
+          "text": "Nothing at all; no use of such metadata is permitted under any circumstances."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The clause appears under both SC-8 (p. 262) and SC-28 (p. 268): metadata derived from unencrypted CJI is protected in the same manner as CJI and shall not be used for advertising or other commercial purposes by any cloud service provider or other associated entity. The agency may permit limited use when it specifically approves it and the intended use is detailed in the service agreement, with examples such as spam and spyware filtering, data loss prevention, spillage reporting, transaction logs, usage and indexing metrics, and diagnostic or syslog data. Option d overcorrects by ignoring that permitted-use route; option c invents a de-identification carve-out the text does not contain.",
+      "citation": "p. 268"
+    },
+    {
+      "id": "q7-sc10-status",
+      "prompt": "SC-10 requires terminating a network connection at the end of a session or after one (1) hour of inactivity. Which statement is correct?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is marked [Priority 3], so it sits in the zero-cycle rather than the sanctionable set, and it exempts three categories of device in any case."
+        },
+        {
+          "id": "b",
+          "text": "It is in force today, because every timer requirement in the policy is a carried-over v5.9 requirement."
+        },
+        {
+          "id": "c",
+          "text": "It is in force today and admits no exemptions."
+        },
+        {
+          "id": "d",
+          "text": "It applies only to external networks, so internal sessions are out of scope."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SC-10 is printed [Priority 3] with no [Existing] tag (p. 263), which under the §1.4 rule leaves it in the zero-cycle. Its note exempts devices that are part of a criminal justice conveyance, devices used for dispatch functions inside a physically secure location, and receive only terminals for alert notifications in physically secure facilities that remain staffed when in operation. Options b and c are tempting because the one-hour timer is the most quoted line in the family and is widely implemented already; implementing a control early does not change its marking. Option d is contradicted by the discussion, which states that network disconnect applies to internal and external networks.",
+      "citation": "p. 263"
+    },
+    {
+      "id": "q8-split-tunneling",
+      "prompt": "Remote staff connect through a VPN client that lets them tick a box to reach local printers while connected. How does SC-7(7) read on this?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It fails. The control requires preventing split tunneling, and a VPN only provisions one acceptably when connectivity is locked to exclusive, managed and named environments or pre-approved addresses, without user control."
+        },
+        {
+          "id": "b",
+          "text": "It passes, because a VPN is in use and the policy accepts VPNs as the mitigation for split tunneling."
+        },
+        {
+          "id": "c",
+          "text": "It passes, provided the local printer traffic never carries CJI."
+        },
+        {
+          "id": "d",
+          "text": "It is out of scope, because SC-7(7) applies only to agency-owned remote devices."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SC-7(7) is a Priority 1 enhancement and says to prevent split tunneling for remote devices connecting to organizational systems (p. 260). The discussion is where option b comes from, and it is a half-reading: it does say a VPN can be used to securely provision a split tunnel, but qualifies that with locking connectivity to exclusive, managed, and named environments or a specific set of pre-approved addresses, without user control. It also expects the setting to be non-configurable by users. Reaching local printers is named in the discussion as the reason users want split tunneling, not as an exemption, which is what makes option c attractive; and the control text draws no agency-owned versus personal distinction.",
+      "citation": "p. 260"
+    }
+  ]
+}

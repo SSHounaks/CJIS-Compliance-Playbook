@@ -1,0 +1,267 @@
+---
+title: 'Personnel Security'
+shortTitle: 'Personnel Security'
+order: 17
+part: 'family'
+family: 'PS'
+outlineRef: 'PS'
+summary: >-
+  Nine controls that all hang off one test: unescorted access to unencrypted CJI. Three of
+  them bind at audit today, including fingerprint-based screening, and the cloud use cases
+  show that encryption key custody decides whose staff you have to screen.
+pdfPages: { start: 225, end: 233 }
+covers: ['PS-1', 'PS-2', 'PS-3', 'PS-4', 'PS-5', 'PS-6', 'PS-7', 'PS-8', 'PS-9']
+enforcement: 'mixed'
+readingMinutes: 11
+objectives:
+  - Apply the section's scope test to decide which people, employees or not, are inside Personnel Security.
+  - Name the PS controls that are sanctionable today and the ones that are not, with the counts.
+  - Walk a PS-3 screening decision, including what a felony conviction and a contractor's criminal history record each require.
+  - List the four twenty-four hour clocks in this family and the one notification that has to happen before the event rather than after.
+  - Say whose employees need screening in the SaaS use case, and what fact decides it.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+The family turns on a single test, and the policy states it before the first control rather
+than inside one. Personnel Security reaches **all personnel who have unescorted access to
+unencrypted CJI**. <Cite page={225} /> That phrase pulls in people who are not your
+employees and people who never log into anything, and it lets out people who sit on the
+hardware all day but cannot read a record.
+
+<Callout type="source" title="Section opener, Personnel Security">
+"Regardless of the implementation model (physical data center, virtual cloud solution, or a
+hybrid model) unescorted access to unencrypted CJI must be determined by the criminal and
+noncriminal justice agency taking into consideration if those individuals have unescorted
+logical or physical access to any information system resulting in the ability, right, or
+privilege to view, modify, or make use of unencrypted CJI." <Cite page={225} />
+</Callout>
+
+Read the mechanics of that sentence rather than its gist. The determination belongs to the
+**agency**, not to the vendor being assessed. Logical and physical access sit on equal
+footing. And the qualifier at the end, the ability, right, or privilege to view, modify, or
+make use of **unencrypted** CJI, is the hinge the whole section swings on.
+
+## What binds today
+
+<Callout type="enforcement" title="Three in force, six in the zero-cycle">
+**3 of the 9 PS controls are sanctionable today. The other 6 sit in the zero-cycle, which
+ends 2027-09-30.**
+
+In force:
+
+- <ControlId id="PS-3" /> Personnel Screening, marked `[Existing] [Priority 2]` <Cite page={226} />
+- <ControlId id="PS-7" /> External Personnel Security, marked `[Existing] [Priority 2]` <Cite page={230} />
+- <ControlId id="PS-5" /> Personnel Transfer, carried over from v5.9 in the List of Priorities (see the trap below)
+
+Zero-cycle:
+
+- <ControlId id="PS-1" /> Policy and Procedures, `[Priority 2]` <Cite page={225} />
+- <ControlId id="PS-2" /> Position Risk Designation, `[Priority 2]` <Cite page={226} />
+- <ControlId id="PS-4" /> Personnel Termination, `[Priority 2]` <Cite page={228} />
+- <ControlId id="PS-6" /> Access Agreements, `[Priority 4]` <Cite page={230} />
+- <ControlId id="PS-8" /> Personnel Sanctions, `[Priority 4]` <Cite page={231} />
+- <ControlId id="PS-9" /> Position Descriptions, `[Priority 4]` <Cite page={231} />
+
+Status per control is on the [Reference](/reference) table.
+</Callout>
+
+<Callout type="trap" title="PS-5 is the one to check twice">
+The marking printed under <ControlId id="PS-5" /> in the control text reads `[Priority 3]`
+and nothing else. <Cite page={229} /> The policy's List of Priorities, which this site
+reproduces on the [Reference](/reference) page, carries PS-5 as a v5.9 carryover, and a
+carryover is sanctionable now whatever its priority number says.
+
+The two places disagree, so the counts above follow the table and treat PS-5 as in force.
+Plan remediation that way, and record the discrepancy in your own crosswalk rather than
+silently picking a side.
+</Callout>
+
+## Who is actually in scope
+
+Figure 13 gives four use cases, three of them cloud. <Cite page={232} to={233} /> They are
+worth more than the control text for scoping, because they work the test rather than
+restate it.
+
+In the **IaaS** case the agency runs a secure virtual private cloud and **maintains sole
+access to the encryption keys**, so provider personnel have no access resulting in the
+ability to view, modify, or make use of unencrypted CJI, and **no fingerprint-based
+background checks are required** for them. <Cite page={232} /> In the **PaaS** case the
+work is code development with no CJI involved, so platform support staff stay out on the
+same reasoning. <Cite page={232} to={233} />
+
+The **SaaS** case splits a single supply chain in two. A SaaS provider hosts a records
+management system on someone else's cloud and supports it directly, with unescorted access
+to unencrypted CJI inside the RMS. The cloud provider underneath does not have that access,
+because the SaaS provider holds the keys. The agency **is required to comply with Personnel
+Security for employees of the SaaS provider** and **would not need to do so for employees
+of the cloud provider used by the SaaS provider**. <Cite page={233} />
+
+<Callout type="trap" title="Key custody decides scope, not the contract and not the cloud">
+Two opposite misreadings come out of these use cases, and both are common.
+
+**"It is in the cloud, so the provider is out of scope."** The IaaS and PaaS cases reach
+that result only on specific facts: the agency holds the keys, or no CJI is present. Change
+the key custody and the same architecture puts provider staff squarely inside PS.
+
+**"We only contract with the SaaS vendor, so only they matter."** The direction of your
+paperwork is not the test. Scope follows unescorted access to unencrypted CJI wherever it
+sits, which is why the agency runs the determination across the whole chain.
+<Cite page={225} />
+
+Note what Use Case 1 does, too: a local police department vets everyone with unescorted
+access to the areas where CJI is processed, naming both contractor IT administrators and
+**all janitorial staff**. <Cite page={232} /> Physical access is a route into scope on its
+own.
+</Callout>
+
+## PS-3: the control you are assessed against now
+
+<ControlId id="PS-3" /> requires screening **prior to authorizing access** to the
+information system. To screen properly, **state of residency and national fingerprint-based
+record checks shall be conducted**, the national check under an FBI-approved authority such
+as a federal statute or a state statute approved pursuant to Public Law 92-544. If the
+person resides in a different state from the assigned agency, the agency **also** conducts
+state record checks for the agency's own state. <Cite page={227} />
+
+Two carve-outs sit immediately under that, both narrow. Agencies authorized to bypass state
+repositories in compliance with federal law conduct **only** the national fingerprint-based
+check. Agencies **without approved statutory authority** authorizing or requiring civil
+fingerprint-based record checks on personnel with access to CHRI are exempt **until such
+time as appropriate statutory authority is obtained**. <Cite page={227} /> The second is an
+exemption with an expiry condition attached, not a standing exception.
+
+The decision tree after the check comes back is enumerated. <Cite page={227} />
+
+| What the record shows | What the policy requires |
+| --- | --- |
+| Any criminal history record | Access **shall not be granted** until the CSO/designee, Authorized Recipient Official/designee, or IA Official reviews the matter. |
+| A felony conviction of any kind | The agency **shall deny** access. The requesting agency may ask for review in extenuating circumstances where severity and time passed would support a possible variance. |
+| Misdemeanor offence(s) | May be granted if the official determines the nature or severity does not warrant disqualification. A denial may be sent back for review. |
+| A record found on a **contractor** | The CA shall be formally notified of continuing fitness determination, and **system access shall be delayed** pending review. The CA notifies the contractor's security officer. |
+| Fugitive, or arrest history without conviction | Reviewed by the same officials to determine whether access is appropriate. |
+| Already has access, then arrested or convicted | Continued access is determined by the same officials. For offences other than felonies they may delegate that determination. |
+| Access would not be in the public interest | Access **shall be denied** and the person's appointing authority notified **in writing**. |
+
+All CSO designees must come from an authorized criminal justice agency, and all Authorized
+Recipient designees must be employed by the Authorized Recipient Agency. <Cite page={227} />
+The post-hire arrest clause is explicit that it **does not implicitly grant hiring or firing
+authority**, only the authority to grant access to CJI. <Cite page={228} />
+
+PS-3 also carries an obligation that is not about any individual: the agency **shall
+maintain a list of personnel who have been authorized unescorted access to unencrypted CJI**
+and shall provide a current copy to the CSO/designee, Authorized Recipient Official/designee,
+or IA Official **upon request**. <Cite page={228} /> On request means no notice period, so
+the list is a live artefact.
+
+<Callout type="trap" title="There is no five-year rescreening requirement in PS-3">
+Clause (b) says: **"Recommend rescreening individuals in accordance with PS-3(a)(1) above.
+The authority authorized for the national fingerprint-based background check must also
+authorize the rescreening."** <Cite page={228} /> That is a recommendation with an authority
+constraint, and it names no interval at all. The discussion adds only that organizations
+may define different rescreening conditions and frequencies based on the types of
+information their systems handle. <Cite page={228} />
+
+The five-year figure that circulates comes from Use Case 1, where a police department
+re-evaluated each person's suitability every five years. <Cite page={232} /> That describes
+what one agency did; it is not a requirement. Quoting it as policy is how an agency ends up
+defending a number it was never held to.
+</Callout>
+
+## Four twenty-four hour clocks, and one that runs backwards
+
+The number 24 appears four times in this family, attached to four different events.
+
+| Control | Clock | Event |
+| --- | --- | --- |
+| <ControlId id="PS-4" /> (a) | Disable system access **within 24 hours** | Termination of employment <Cite page={228} /> |
+| <ControlId id="PS-5" /> (b) | Close and establish accounts, change authorizations **within 24 hours** | Reassignment or transfer <Cite page={229} /> |
+| <ControlId id="PS-7" /> (d) | External provider notifies the agency **within 24 hours** | Transfer or termination of external personnel holding credentials, badges, or system privileges <Cite page={230} /> |
+| <ControlId id="PS-8" /> (b) | Notify security and account management personnel **within 24 hours** | A formal employee sanctions process is initiated, naming the individual and the reason <Cite page={231} /> |
+
+The exception is <ControlId id="PS-5" /> (d): notification of security, personnel security,
+system and network administration, and account management personnel happens **prior to
+personnel transfer**, not within a window after it. <Cite page={229} /> A workflow that
+fires every notice on the effective date satisfies clause (b) and fails clause (d).
+
+The rest of <ControlId id="PS-4" /> is a checklist: revoke authenticators and credentials,
+conduct exit interviews that include a discussion of non-disclosure of CJI and PII, retrieve
+all security-related system property, and retain access to information and systems formerly
+controlled by the terminated individual. <Cite page={228} to={229} /> System property is
+defined broadly, covering hardware authentication tokens, system administration technical
+manuals, keys, identification cards, and building passes. <Cite page={229} />
+
+<Callout type="trap" title="PS-4(e) does not leave the leaver's account alive">
+"Retain access to organizational information and systems formerly controlled by terminated
+individual" <Cite page={229} /> gets read as retaining the **individual's** access, which
+would contradict clause (a) four lines above it. The subject performing every clause is the
+organization. The requirement is that the agency keeps its own access to the records and
+systems the departing person controlled, so a personal mailbox, an undocumented share, or a
+sole-owner account does not leave with them.
+
+<ControlId id="PS-5" /> makes the same point for transfers, listing "providing for access to
+official records to which individuals had access at previous work locations and in previous
+system accounts" among the actions a reassignment may require. <Cite page={229} />
+</Callout>
+
+The discussion is realistic about exit interviews, allowing that they may not always be
+possible given unavailability of supervisors, illness, or job abandonment, and it suggests
+disabling accounts **before** notifying someone who is being terminated. <Cite page={229} />
+
+## The paperwork controls
+
+<ControlId id="PS-1" /> requires an agency-level personnel security policy and the
+procedures that implement it, designated personnel with information security
+responsibilities to manage that work, and review and update of **both the policy and the
+procedures annually and following assessment or audit findings, security incidents or
+breaches, or changes in applicable laws**, executive orders, directives, regulations,
+policies, standards, and guidelines. <Cite page={225} /> The incident trigger is
+event-driven and applies separately to the two documents.
+
+<Callout type="source" title="PS-1, discussion">
+"Simply restating controls does not constitute an organizational policy or procedure."
+<Cite page={226} />
+</Callout>
+
+<ControlId id="PS-2" /> assigns a risk designation to **all** organizational positions,
+establishes screening criteria for them, and reviews the designations as required.
+<Cite page={226} /> The discussion ties this to OPM's Position Designation System and to
+5 CFR parts 1400 and 731, and notes that screening criteria include explicit information
+security role appointment requirements. <Cite page={226} />
+
+<ControlId id="PS-6" /> requires documented access agreements, review and update **at least
+annually**, signature before access is granted, and **re-signature when the agreement is
+updated or when signatories change**. <Cite page={230} /> They include non-disclosure
+agreements, acceptable use agreements, rules of behavior, and conflict-of-interest
+agreements, and electronic signatures are allowed unless organizational policy prohibits
+them. <Cite page={230} />
+
+<ControlId id="PS-7" /> is in force today, and it is the control that makes your vendors'
+hiring your problem: establish and document personnel security requirements for external
+providers, require them to comply with your policies and procedures, require the 24-hour
+notification above, and **monitor provider compliance**. <Cite page={230} /> External
+provider is defined widely: service bureaus, contractors, and organizations providing
+system development, information technology services, testing or assessment services,
+outsourced applications, and network or security management. <Cite page={231} /> Clause (e)
+is the one with teeth, because monitoring is ongoing and a signed agreement does not
+discharge it.
+
+<ControlId id="PS-8" /> requires a formal sanctions process for individuals failing to
+comply with information security and privacy policies and procedures, plus the 24-hour
+notification, and its discussion says organizations consult the Office of the General
+Counsel. <Cite page={231} /> <ControlId id="PS-9" /> is one sentence: incorporate security
+and privacy roles and responsibilities into organizational position descriptions.
+<Cite page={231} /> Paired with PS-2, it is how role-based training obligations find the
+people they apply to.
+
+## Where this leaves you
+
+The scope test is unescorted access to unencrypted CJI, decided by the agency, across
+logical and physical access, which makes key custody a personnel security question and not
+only an engineering one. PS-3 and PS-7 are sanctionable now, so fingerprint-based screening,
+the authorized-access list, and vendor personnel security requirements are audit material
+today rather than in 2027. And the clocks are not interchangeable: 24 hours after
+termination, after transfer, after an external provider's staff change, and after a
+sanctions process starts, but notice **before** an internal transfer.

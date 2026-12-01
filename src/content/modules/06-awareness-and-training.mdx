@@ -1,0 +1,220 @@
+---
+title: 'Awareness and Training'
+shortTitle: 'Awareness and Training'
+order: 6
+part: 'family'
+family: 'AT'
+outlineRef: 'AT'
+summary: >-
+  Four controls on literacy training, role-based training and training records. The trigger
+  is unescorted access rather than a CJI login, the role topic lists stack rather than
+  compete, and three of the family's five rows are sanctionable today.
+pdfPages: { start: 58, end: 65 }
+covers: ['AT-1', 'AT-2', 'AT-3', 'AT-4']
+enforcement: 'mixed'
+readingMinutes: 11
+objectives:
+  - Decide who inside an agency needs AT training using the unescorted-access test rather than a list of job titles.
+  - Name the training deadlines in AT-2 and AT-3, including the 30 day post-incident clock.
+  - Assemble the correct AT-3 topic set for a given role and explain why the four lists are cumulative.
+  - Say which AT rows are sanctionable today and which sit in the zero-cycle until 2027-09-30.
+  - State the AT-4 retention period and the audit cycle it is aligned to.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+The word that decides who needs training here is not "user". It is "unescorted".
+<ControlId id="AT-1" /> scopes itself to personnel whose "unescorted logical or physical
+access to any information system results in the ability, right, or privilege to view,
+modify, or make use of unencrypted CJI" <Cite page={58} section="AT-1" />, and
+<ControlId id="AT-3" /> opens its role list with "all individuals with unescorted access to
+a physically secure location" <Cite page={61} section="AT-3" />. Neither test mentions an
+account, a query or a login. The second one reaches people who will never read a record.
+
+## Who this family reaches
+
+The audience named in <ControlId id="AT-2" /> is system users "including managers, senior
+executives, and contractors" <Cite page={59} section="AT-2" />. Seniority is not an
+exemption, and neither is being on somebody else's payroll.
+
+The family's opening paragraph also singles out LASOs, who "require enhanced training on
+the specific duties and responsibilities of those positions and the impact those positions
+have on the overall security of information systems" <Cite page={58} />. Note that none of
+<ControlId id="AT-3" />'s four role categories uses the word LASO, so that mapping is not
+made for you on these pages.
+
+<Callout type="trap" title="Unescorted physical access is the entire test for AT-3 d 1">
+Figure 4's second use case is custodial staff hired by a police department to clean the
+facility after hours. They have unescorted access to a physically secure location, and
+therefore "must be given the awareness training on all the topics identified in CJISSECPOL
+AT-3 d 1", though they were hired to clean the building. <Cite page={64} />
+
+The third use case does the same with a school district's locked filing cabinet of
+background check results. Only the personnel able to open the cabinet are in scope, and
+they take AT-3 d 1 and d 2. <Cite page={64} />
+</Callout>
+
+## What binds today
+
+<Callout type="enforcement" title="Three of five rows are in force, and none of them by priority">
+The priority table carries five AT rows: <ControlId id="AT-1" />, <ControlId id="AT-2" />
+(with enhancements (2) and (3)), <ControlId id="AT-3" />, the <ControlId id="AT-3" />(5)
+enhancement, and <ControlId id="AT-4" />.
+
+- **Sanctionable now:** <ControlId id="AT-2" />, <ControlId id="AT-3" />,
+  <ControlId id="AT-4" />. Each carries the `[Existing]` marking, so each is a v5.9
+  carryover that was already enforceable.
+- **Zero-cycle until 2027-09-30:** <ControlId id="AT-1" /> and <ControlId id="AT-3" />(5).
+  Both are `[Priority 2]` with no `[Existing]` marking.
+
+There is **no Priority 1 control anywhere in this family**. Every bit of enforceability it
+has today comes from the carryover marking, not from prioritisation.
+</Callout>
+
+<Callout type="trap" title="Priority 4 does not mean 'last in the queue'">
+Training records, <ControlId id="AT-4" />, carry `[Existing] [Priority 4]`
+<Cite page={64} section="AT-4" />. That is the lowest priority number in the family and it
+is sanctionable today, while
+<ControlId id="AT-1" />, a Priority 2, is not <Cite page={58} section="AT-1" />. Read the
+two markings in the right order: `[Existing]` decides whether you can be sanctioned now,
+and the priority digit only sequences the zero-cycle work. Agencies that triage this family
+by priority number alone defer the one record-keeping control an auditor can actually act
+on.
+</Callout>
+
+## AT-1: the policy you have not been audited on yet
+
+What <ControlId id="AT-1" /> asks for is an organization-level awareness and training policy
+addressing purpose, scope, roles, responsibilities, management commitment, coordination
+among organizational entities and compliance; procedures that implement it; designated
+organizational personnel to manage its development, documentation and dissemination; and a
+review of both policy and procedures annually and following changes in the operating
+environment, security incidents, or changes to the CJIS Security Policy.
+<Cite page={58} section="AT-1" />
+
+<Callout type="source" title="AT-1 discussion">
+"Simply restating controls does not constitute an organizational policy or procedure."
+<Cite page={59} />
+</Callout>
+
+That sentence is the one to bring to a policy review. Pasting the AT control text into an
+agency-branded template produces a document that fails on its own terms. Zero-cycle status
+governs when non-compliance becomes sanctionable, not whether the requirement exists, so
+this is work with a commencement date rather than work you have been excused from. Module 1
+covers that mechanic in full.
+
+## AT-2: literacy training, and the 30 day clock
+
+Three timing rules, and the third is the one agencies miss:
+
+1. Initial training for new users **prior to accessing CJI**, and annually thereafter.
+2. **When required by system changes.**
+3. **Within 30 days of any security incident**, for the individuals involved in that
+   incident. <Cite page={59} section="AT-2" />
+
+Content is updated annually and after changes in the operating environment, security
+incidents, or changes to the policy, and lessons learned from internal or external
+incidents or breaches are folded back into the material <Cite page={59} />. Training after
+the initial round "may be satisfied by one or more short ad hoc sessions" covering recent
+attack schemes, policy changes, revised expectations, or a subset of the initial topics
+<Cite page={60} />, so the annual obligation does not imply one annual course.
+
+<Callout type="trap" title="'One or more' in AT-2 b, 'minimum' in AT-3 d">
+Clause b of <ControlId id="AT-2" /> asks you to employ **one or more** of five techniques:
+posters, supplies inscribed with reminders, logon screen messages, email advisories from
+organizational officials, and awareness events <Cite page={59} />. A poster programme on
+its own satisfies it.
+
+Clause d of <ControlId id="AT-3" /> is the opposite shape. It lists the **minimum** topics to
+incorporate into role-based training content <Cite page={61} to={63} />, so each role's
+list is a floor to be covered in full. Treating the AT-3 topic lists as a menu, the way
+AT-2's techniques genuinely are, is the most expensive misreading in this family.
+</Callout>
+
+Both of this control's enhancements are `[Existing] [Priority 2]`, which puts them in force
+alongside the base control. <ControlId id="AT-2" />(2) requires literacy training on recognising and
+reporting potential indicators of insider threat, with the discussion naming long-term job
+dissatisfaction, attempts to gain access to information not required for job performance,
+unexplained access to financial resources, bullying or harassment, and workplace violence
+<Cite page={60} />. <ControlId id="AT-2" />(3) covers social engineering and social mining,
+defined to include phishing, pretexting, impersonation, baiting, quid pro quo,
+thread-jacking, social media exploitation and tailgating; social mining is the attempt to
+gather information about the organization to support future attacks <Cite page={60} />.
+<ControlId id="AT-2" />(3) then reappears as a mandatory General User topic inside
+<ControlId id="AT-3" /> d 2 <Cite page={62} />, so it is owed twice over.
+
+## AT-3: role-based training, and why the lists stack
+
+Four role categories: all individuals with unescorted access to a physically secure
+location, General User, Privileged User, and Organizational Personnel with Security
+Responsibilities. Training lands **before authorizing access to the system or information
+or performing assigned duties, annually thereafter, and when required by system changes**
+<Cite page={61} section="AT-3" />.
+
+The topic lists in AT-3 d are cumulative. Each one says "in addition to" the lists above it
+<Cite page={62} to={63} />, and Figure 4 applies them the same way <Cite page={64} to={65} />.
+
+| Role | Topic set | Entries |
+| --- | --- | --- |
+| Unescorted access to a physically secure location | d 1 | 8 |
+| General User | d 1 + d 2 | 32 |
+| Privileged User | d 1 + d 2 + d 3 | 38 |
+| Organizational personnel with security responsibilities | d 1 + d 2 + d 3 + d 4 | 43 |
+
+d 1 is §4.2 penalties plus IR-2, IR-6, PE-2, PE-3, PE-6, PE-8 and PS-8
+<Cite page={61} to={62} />. d 2 adds twenty-four entries spanning §4.1, §4.2.3, §4.3, access
+control, media protection, cryptographic protection, malicious code and spam protection,
+cellular devices and mobile device management <Cite page={62} />. d 3 adds the AC and SC
+families at family level, CP-6, CP-9, SI-2, and "most recent changes to the CJIS Security
+Policy" <Cite page={62} />. d 4 adds §3.2.9, the Authorized Recipient
+Security Officer role, additional agency roles, a summary of audit findings from previous
+state audits of local agencies, and findings from the last FBI CJIS Division audit
+<Cite page={62} to={63} />.
+
+<Callout type="trap" title="Accepting another agency's training moves the risk onto you">
+The CSO or SIB Chief may accept documentation of completed role-based training from another
+agency. The policy attaches the consequence in the same breath: "Accepting such
+documentation from another agency means that the accepting agency assumes the risk that the
+training may not meet a particular requirement or process required by federal, state, or
+local laws." <Cite page={61} />
+
+Reciprocity here is a convenience, not a transfer of liability. If the other agency's course
+omitted a topic your state requires, the gap is yours.
+</Callout>
+
+The one enhancement, <ControlId id="AT-3" />(5), requires initial and annual training in the
+employment and operation of personally identifiable information processing and transparency
+controls, for the same unescorted-access population that AT-1 describes <Cite page={63} />.
+It carries `[Priority 2]` with no `[Existing]` marking, so it is the second of this family's
+two zero-cycle rows.
+
+## AT-4: document, monitor, keep for three years
+
+The records control, <ControlId id="AT-4" />, is two lines. Document and monitor training
+activity, both awareness and role-based, and retain individual training records for a
+minimum of three years <Cite page={64} section="AT-4" />. The discussion explains the
+number: "Retention of records for three (3) years accounts for a triennial audit cycle"
+<Cite page={64} />. Documentation of specialized training may sit with individual
+supervisors at the organization's discretion <Cite page={64} />.
+
+Figure 4's first use case shows the outsourced shape of this: a department of 20 sworn staff
+and 15 support personnel used a vendor to build role-specific awareness training, required
+it on assignment and every year after, and the vendor held the training records for the
+whole staff and reported back to the department <Cite page={64} />.
+
+## Where this leaves you
+
+For any individual, in order:
+
+1. **Do they have unescorted logical or physical access** that lets them view, modify or
+   make use of unencrypted CJI, or unescorted access to a physically secure location? If
+   yes, they are in scope, whatever their job title <Cite page={58} to={61} />.
+2. **Which role bucket, and therefore which stacked topic set?** d 1, then d 1 + 2, then
+   d 1 + 2 + 3, then all four <Cite page={62} to={63} />.
+3. **When were they last trained, is the next date inside twelve months, and is the record
+   being retained for three years?** <Cite page={64} />
+
+Two of those three questions are already sanctionable at audit. The written policy behind
+them, <ControlId id="AT-1" />, is not, until 2027-09-30.

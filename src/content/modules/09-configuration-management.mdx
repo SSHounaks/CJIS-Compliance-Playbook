@@ -1,0 +1,248 @@
+---
+title: 'Configuration Management'
+shortTitle: 'Configuration Management'
+order: 9
+part: 'family'
+family: 'CM'
+outlineRef: 'CM'
+summary: >-
+  Five of the twelve CM controls are sanctionable today, and all five are technical: the
+  baseline, access to change, settings, least functionality, and the inventory. The change
+  board, the CM policy and the CM plan are all zero-cycle, which is the reverse of how most
+  agencies have staffed this family.
+pdfPages: { start: 87, end: 100 }
+covers: ['CM-1', 'CM-2', 'CM-3', 'CM-4', 'CM-5', 'CM-6', 'CM-7', 'CM-8', 'CM-9', 'CM-10', 'CM-11', 'CM-12']
+enforcement: 'mixed'
+readingMinutes: 11
+objectives:
+  - Name the five CM controls that bind today and the seven that sit in the zero-cycle.
+  - List the two artefacts CM-2 requires and the four events that force a review of both.
+  - Tell the family's two weekly cadences apart and say which one is sanctionable now.
+  - State the minimum fields CM-8 requires in a component inventory and how often it is reviewed.
+  - Say what CM-6 permits by way of deviation from a configuration setting, and what a deviation costs you in paperwork.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+This family divides almost exactly in half, and the half that binds today is not the half
+most agencies have built. The five sanctionable controls are the technical ones: the
+baseline, who may change the system, the settings, least functionality, and the inventory.
+The governance apparatus, meaning the CM policy, the change board, the two-year change
+record and the configuration management plan, is entirely zero-cycle. An agency with a
+well-run change advisory board and no software allowlist has this family exactly backwards.
+
+## What binds today
+
+<Callout type="enforcement" title="5 of 12 in force, 7 in the zero-cycle">
+**In force and sanctionable now, all five on the strength of `[Priority 1]`:**
+<ControlId id="CM-2" /> baseline configuration, <ControlId id="CM-5" /> access restrictions
+for change, <ControlId id="CM-6" /> configuration settings, <ControlId id="CM-7" /> least
+functionality, <ControlId id="CM-8" /> system component inventory.
+
+**Zero-cycle, not yet sanctionable:** <ControlId id="CM-1" /> policy and procedures (P2),
+<ControlId id="CM-3" /> configuration change control (P2), <ControlId id="CM-4" /> impact
+analyses (P3), <ControlId id="CM-9" /> configuration management plan (P2),
+<ControlId id="CM-10" /> software usage restrictions (P3), <ControlId id="CM-11" />
+user-installed software (P2), <ControlId id="CM-12" /> information location (P2).
+
+The zero-cycle runs to 2027-09-30, as §1.4 sets out. These seven are approved requirements
+with a commencement date, not optional ones.
+</Callout>
+
+Three of the five, <ControlId id="CM-2" />, <ControlId id="CM-5" /> and
+<ControlId id="CM-7" />, also carry an `[Existing]` tag in the body text, meaning they were
+already requirements before modernisation. <Cite page={88} section="CM-2" />
+<Cite page={92} section="CM-5" /> <Cite page={93} section="CM-7" /> So do two enhancements,
+<ControlId id="CM-2" />(7) and <ControlId id="CM-7" />(1).
+<Cite page={89} section="CM-2(7)" /> <Cite page={94} section="CM-7(1)" /> Nothing turns on
+that here, since all five are Priority 1 regardless, but it tells you which obligations
+predate v6.0 and which arrived with it.
+
+Enhancements carry their own markings. Every enhancement under the five in-force controls is
+itself Priority 1, so the allowlist in <ControlId id="CM-7" />(5) and the weekly detection
+sweep in <ControlId id="CM-8" />(3) bind exactly as hard as their parents do.
+
+## CM-2: two artefacts, four triggers
+
+<ControlId id="CM-2" /> asks for a current baseline configuration maintained under
+configuration control, and then for a second thing that is easy to skim past.
+
+<Callout type="source">
+"Develop, document, and maintain a current and complete topological drawing depicting the
+interconnectivity of the agency network to criminal justice information systems and
+services." <Cite page={88} section="CM-2b" />
+</Callout>
+
+Both artefacts are reviewed and updated at least annually, when security-relevant changes
+or security incidents occur, and when system components are installed or upgraded.
+<Cite page={88} section="CM-2c" /> Appendix C carries sample topological and network
+diagrams. <Cite page={88} /> The enhancements add automated maintenance of the baseline
+using configuration management, inventory and network management tools
+<Cite page={88} to={89} section="CM-2(2)" />, retention of at least one previous version to
+support rollback, meaning a working rollback point rather than an archive
+<Cite page={89} section="CM-2(3)" />, and a travel regime: issue devices
+with CJISSECPOL compliant configurations to people travelling to locations the agency deems
+high risk, then on return examine the device for physical tampering, purge and reimage
+drives as required, and confirm the controls are still functional.
+<Cite page={89} section="CM-2(7)" />
+
+<Callout type="trap" title="Annual is a floor, not a schedule">
+"We review the baseline every year" satisfies one of four triggers.
+<ControlId id="CM-2" />c says **at least** annually, and then adds two event triggers that
+fire far more often in practice: security-relevant changes or incidents, and component
+installation or upgrade. If you install a switch in March and your next baseline review is
+in November, you were out of compliance from March.
+
+The same trap catches the topological drawing, which is part of the same Priority 1 control
+and inherits the same triggers. A network diagram last updated when the system was
+accredited is a finding, not documentation.
+</Callout>
+
+## Change: enforce access now, document the process later
+
+<ControlId id="CM-5" /> is a single sentence and it is in force.
+
+<Callout type="source">
+"Define, document, approve, and enforce physical and logical access restrictions associated
+with changes to the system." <Cite page={92} section="CM-5" />
+</Callout>
+
+The discussion names the mechanisms: physical and logical access controls, software
+libraries, workflow automation, media libraries, abstraction layers, and change windows,
+meaning changes occur only during specified times. <Cite page={92} section="CM-5" />
+
+Everything that surrounds that sentence sits in the zero-cycle. <ControlId id="CM-3" /> is
+the one that asks you to determine which changes are configuration-controlled, review and
+approve them with explicit consideration of security and privacy impact analyses, retain
+records of configuration-controlled changes for two (2) years, and run oversight through a
+Configuration Control Board or Change Advisory Board that convenes regularly or whenever
+hardware or software changes are required. <Cite page={90} section="CM-3" /> Its
+enhancements require testing, validating and documenting changes before the implementation
+is finalised <Cite page={90} to={91} section="CM-3(2)" />, and put security and privacy
+personnel on that board. <Cite page={91} section="CM-3(4)" /> <ControlId id="CM-4" />,
+Priority 3, adds impact analysis before implementation and verification that the impacted
+controls still operate as intended afterwards. <Cite page={91} to={92} section="CM-4" />
+
+<Callout type="trap" title="A change board is not what the auditor can sanction you on yet">
+This is the most common inversion in the family. Agencies invest in the board, the ticket
+workflow and the change calendar, which are <ControlId id="CM-3" /> and
+<ControlId id="CM-4" />, both zero-cycle, and leave <ControlId id="CM-5" /> at "we have a
+documented process". <ControlId id="CM-5" /> says *enforce*. If an administrator can push a
+change outside the restriction, having documented the restriction does not satisfy a
+Priority 1 control.
+
+State the inversion in the other direction too: the two-year retention of change records is
+approved and dated, it is simply not sanctionable before 2027-10-01. Build for it now, do
+not report it as a current finding.
+</Callout>
+
+## CM-6 and CM-7: hardened settings and nothing spare
+
+<ControlId id="CM-6" /> requires configuration settings that "reflect the most restrictive
+mode consistent with operational requirements", using established best practices such as
+DISA Secure Technical Implementation Guidelines (STIGs), CIS Benchmarks, or Federal
+Information Processing Standards. <Cite page={92} section="CM-6a" /> You then implement
+them, identify, document and approve any deviations for components that store, process or
+transmit CJI based on operational requirements, and monitor and control changes to the
+settings. <Cite page={93} section="CM-6" /> Deviations are permitted. Undocumented ones are
+not, and the approval is an agency act: CM-6c names no external approver.
+
+<ControlId id="CM-7" /> is the heaviest lift here, and all of it is Priority 1. Configure
+the system to provide only essential capabilities, and prohibit or restrict functions,
+ports, protocols, software and services that are not required.
+<Cite page={93} to={94} section="CM-7" /> Review the system annually, as it changes, or when
+incidents occur, then disable or remove what is unnecessary or unsecure; the policy names
+Bluetooth, FTP and peer-to-peer networking as unsecure protocols.
+<Cite page={94} section="CM-7(1)" /> Prevent program execution in accordance with rules of
+behaviour and software terms and conditions. <Cite page={94} to={95} section="CM-7(2)" />
+And then the enhancement people assume is aspirational:
+
+<Callout type="source">
+"a. Identify software programs authorized to execute on the system; b. Employ a deny-all,
+permit-by-exception policy to allow the execution of authorized software programs on the
+system; and c. Review and update the list of authorized software programs annually."
+<Cite page={95} section="CM-7(5)" />
+</Callout>
+
+<Callout type="trap" title="Application allowlisting is in force, not aspirational">
+<ControlId id="CM-7" />(5) is marked `[Priority 1]`. Deny-all, permit-by-exception software
+execution is sanctionable today, alongside an annual review of the authorised list. It is
+routinely filed under "roadmap" because it is expensive, and because the zero-cycle is
+assumed to cover anything difficult. It does not. Difficulty has no bearing on priority
+marking.
+</Callout>
+
+## CM-8: the inventory is specified down to the field
+
+<ControlId id="CM-8" /> wants an inventory that reflects the system accurately, includes all
+components, does not double-count components assigned to another system, and sits at a
+granularity you can report from. <Cite page={95} to={96} section="CM-8a" /> The minimum
+fields are enumerated: date of installation, model, serial number, manufacturer, supplier
+information, component type, software owner, software version number, software license
+information, and hardware and physical location. Review and update it annually.
+<Cite page={96} section="CM-8a" /> Update it as part of installations, removals and system
+updates rather than only at review time. <Cite page={96} section="CM-8(1)" />
+
+<Callout type="source">
+"a. Detect the presence of unauthorized hardware, software, and firmware components within
+the system using automated mechanisms continuously or at least weekly; and b. Take the
+following actions when unauthorized components are detected: disable or isolate the
+unauthorized components and notify organizational personnel with security
+responsibilities." <Cite page={97} section="CM-8(3)" />
+</Callout>
+
+<Callout type="trap" title="Two weekly cadences, one enforcement status">
+The word "weekly" appears twice in this family and the two instances do not bind the same
+way today.
+
+- <ControlId id="CM-8" />(3), automated detection of unauthorized components, is
+  **Priority 1 and in force**. <Cite page={97} /> Detection alone is not enough: the control
+  also requires you to disable or isolate the component and notify security personnel.
+- <ControlId id="CM-11" />c, "Monitor policy compliance through automated methods at least
+  weekly" for user-installed software, is **Priority 2 and zero-cycle**.
+  <Cite page={99} section="CM-11c" />
+
+Reading one cadence off the other in either direction gets you a gap or a misreported
+finding.
+</Callout>
+
+## The zero-cycle half, briefly
+
+<ControlId id="CM-1" /> wants a disseminated configuration management policy and procedures,
+reviewed and updated annually **and following any hardware or software changes** to systems
+that process, store or transmit CJI. <Cite page={87} section="CM-1" /> That trigger is
+unusually aggressive for an `XX-1` control, so it is worth designing the review cycle for
+now even though it is Priority 2.
+
+<ControlId id="CM-9" /> is the configuration management plan: roles and processes, a method
+for identifying configuration items across the life cycle, review and approval by security
+and configuration management personnel, and protection of the plan itself from unauthorised
+disclosure and modification. <Cite page={97} to={98} section="CM-9" />
+<ControlId id="CM-10" /> covers software used in line with contracts and copyright, tracking
+of quantity-licensed software, and control of peer-to-peer file sharing.
+<Cite page={98} section="CM-10" /> <ControlId id="CM-12" /> asks you to document where CJI
+is processed, stored or transmitted, who has access to those components, and any change to
+those locations <Cite page={99} section="CM-12" />, with an enhancement for automated
+discovery tools. <Cite page={100} section="CM-12(1)" />
+
+The family closes with a worked example: a local police department updating its CAD system
+tracked every infrastructure change in a configuration management journal, updated its
+network topology documents to cover the new components, then marked the documentation FOUO
+and stored it securely. <Cite page={100} /> Note the last step: the output of CM work is
+sensitive on its own.
+
+## Where to start
+
+1. **Can you produce both CM-2 artefacts today**, baseline and topological drawing, and show
+   a review triggered by the last component you installed rather than by the calendar?
+2. **Is your change restriction enforced or merely written?** <ControlId id="CM-5" /> is the
+   in-force control; the board is not.
+3. **Do you have a deny-all software policy?** If not, that is your largest sanctionable gap
+   in this family, not your CM plan.
+4. **Does your inventory carry every minimum field CM-8 lists**, and does a weekly automated
+   sweep isolate and report unauthorised components?
+
+Everything else here is real, dated and coming. It is not what you are measured on this
+cycle.

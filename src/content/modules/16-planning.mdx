@@ -1,0 +1,275 @@
+---
+title: 'Planning'
+shortTitle: 'Planning'
+order: 16
+part: 'family'
+family: 'PL'
+outlineRef: 'PL'
+summary: >-
+  Seven controls covering the system security and privacy plan, rules of behavior,
+  architectures, and baseline selection and tailoring. None of them is sanctionable today,
+  and one of them is not an obligation on your agency at all.
+pdfPages: { start: 217, end: 224 }
+covers: ['PL-1', 'PL-2', 'PL-4', 'PL-8', 'PL-9', 'PL-10', 'PL-11']
+enforcement: 'p2'
+readingMinutes: 10
+objectives:
+  - State how many PL controls bind at audit today and how many sit in the zero-cycle.
+  - List what the system security and privacy plan must contain, who approves it, and when.
+  - Explain why PL-9 places no central-management duty on your agency.
+  - Name the four separate annual review clocks this family starts.
+  - Say when rules of behavior must be acknowledged and re-acknowledged, and what the social media enhancement restricts.
+  - Distinguish baseline selection from baseline tailoring, and say what tailoring actually consists of.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Two things go wrong in this family before anyone reads a word of it. The first is treating
+it as paperwork: the plan <ControlId id="PL-2" /> requires is the document an assessor
+opens first, because it is where you state which controls you selected, which you tailored,
+and on what reasoning. The second is misreading <ControlId id="PL-9" />, whose one-sentence
+control text looks like a sweeping obligation and in fact assigns a duty to the FBI CJIS
+ISO rather than to you.
+
+A third thing goes wrong quietly. Every substantive control here says security **and
+privacy**: plans, architectures, the personnel who manage the policy. An agency that
+produces a security plan with no privacy content has satisfied roughly half of
+<ControlId id="PL-2" /> and half of <ControlId id="PL-8" />, and the gap will not be
+obvious from the document's own table of contents.
+
+## What binds today
+
+Every control in this family carries a printed priority marking, and none carries
+`[Existing]` or `[Priority 1]`. <Cite page={217} to={224} />
+
+<Callout type="enforcement" title="Zero in force, seven in the zero-cycle">
+**0 of 7 PL controls are sanctionable today. All 7 sit in the zero-cycle, which ends
+2027-09-30.**
+
+The spread, taken from the marking printed under each control id:
+
+- <ControlId id="PL-1" /> Policy and Procedures, `[Priority 2]` <Cite page={217} />
+- <ControlId id="PL-2" /> System Security and Privacy Plans, `[Priority 2]` <Cite page={218} />
+- <ControlId id="PL-4" /> Rules of Behavior, `[Priority 3]`, and its single enhancement is
+  `[Priority 3]` as well <Cite page={220} />
+- <ControlId id="PL-8" /> Security and Privacy Architectures, `[Priority 2]` <Cite page={221} />
+- <ControlId id="PL-9" /> Central Management, `[Priority 4]` <Cite page={222} />
+- <ControlId id="PL-10" /> Baseline Selection, `[Priority 3]` <Cite page={223} />
+- <ControlId id="PL-11" /> Baseline Tailoring, `[Priority 3]` <Cite page={223} />
+
+Planning is one of only four families (with CP, MA and SR) where not a single row is in
+force. See the [Reference](/reference) page for the full table.
+</Callout>
+
+<Callout type="trap" title="The gaps in the numbering are real">
+The family runs PL-1, PL-2, PL-4, PL-8, PL-9, PL-10, PL-11. Several numbers in between are
+simply absent, and this is not an extraction error or a page you are missing. The
+CJISSECPOL's Planning family contains those seven controls and no others, and the policy's
+own priority table lists exactly those seven rows. <Cite page={217} to={224} />
+
+If a plan, a vendor questionnaire or an assessment template cites a Planning control
+outside that set, it is citing something this policy does not adopt. You cannot inherit,
+tailor or be assessed against a control the document does not contain.
+</Callout>
+
+## PL-1: two review triggers, and one sentence that voids most policies
+
+<ControlId id="PL-1" /> requires the agency to develop, document and disseminate an
+agency-level planning policy to organizational personnel with planning responsibilities,
+covering purpose, scope, roles, responsibilities, management commitment, coordination
+among organizational entities and compliance, plus the procedures that implement it. It
+also requires the agency to designate organizational personnel with information security
+**and privacy** responsibilities to manage that work. <Cite page={217} />
+
+The review clause is where agencies lose points. Policy and procedures are each reviewed
+and updated **annually and following any security incidents involving unauthorized access
+to CJI or systems used to process, store, or transmit CJI.** <Cite page={217} /> An annual
+calendar reminder covers half of it. The incident trigger is event-driven, it fires on
+unauthorised access to the *systems* as well as to CJI itself, and it applies separately to
+the policy and to the procedures.
+
+<Callout type="source" title="PL-1, discussion">
+"Simply restating controls does not constitute an organizational policy or procedure."
+<Cite page={217} />
+</Callout>
+
+That line disposes of the most common planning policy on file: a document that reproduces
+PL-2 through PL-11 in the agency's letterhead font. By the policy's own statement, that is
+not a policy. The discussion also names the events that should force an off-cycle update,
+among them assessment or audit findings, breaches, and changes in law. <Cite page={217} />
+
+## PL-2: fifteen contents, one approval gate
+
+Clause (a) of <ControlId id="PL-2" /> enumerates fifteen things the security and privacy
+plans must do. <Cite page={218} /> The ones that get skipped are specific enough to check
+against your own document:
+
+- consistency with the organization's enterprise architecture, and an explicit definition
+  of the constituent system components;
+- the information types processed, stored and transmitted, and the security categorization
+  of the system **including supporting rationale**;
+- the results of a privacy risk assessment for systems processing personally identifiable
+  information;
+- any relevant control baselines or overlays, if applicable;
+- the controls in place or planned, **including a rationale for any tailoring decisions**;
+- risk determinations for security and privacy architecture and design decisions.
+
+Items eleven and twelve are where <ControlId id="PL-10" /> and <ControlId id="PL-11" />
+land. The baseline you selected and the tailoring you applied are not standalone exercises;
+they are contents of the plan, and the rationale is required, not optional.
+
+Clause (a)(15) is the gate: the plans are **reviewed and approved by the authorizing
+official or designated representative prior to plan implementation.** <Cite page={218} />
+Clauses (b) through (e) then require distribution of copies and communication of subsequent
+changes, review **at least annually or when required due to system changes or
+modifications**, updates to address changes or problems found during implementation or
+control assessments, and protection of the plans from unauthorized disclosure and
+modification. <Cite page={218} />
+
+<Callout type="trap" title="The plan is not required to be one document">
+The discussion is explicit that security and privacy plans need not be single documents.
+They can be a collection of various documents, including documents that already exist, and
+effective plans make extensive use of references to policies, procedures and additional
+documents where more detailed information can be obtained. Organizations may develop a
+single integrated security and privacy plan or maintain separate plans.
+<Cite page={219} />
+
+Two opposite failures follow. One is the thousand-page monolith rewritten from scratch
+every year. The other is a plan so thin it only works for a reader who already knows where
+everything lives. The standard is sufficient information, explicitly or by reference, to
+implement each control correctly and then assess its effectiveness. Plans need not carry
+detailed contingency or incident response content either, but they must define what those
+plans have to accomplish. <Cite page={219} />
+</Callout>
+
+## PL-4: acknowledgment is annual, not once
+
+<ControlId id="PL-4" /> has four clauses: establish and provide the rules describing
+responsibilities and expected behavior for information and system usage, security and
+privacy; receive a documented acknowledgment **before authorizing access**; review and
+update the rules at least annually; and require individuals who acknowledged a previous
+version to read and re-acknowledge **annually, or when the rules are revised or updated.**
+<Cite page={220} />
+
+<Callout type="trap" title="Signing at onboarding does not satisfy PL-4">
+Clause (d) is a yearly obligation on top of the version-change obligation, and the word in
+the text is "or", not "whenever". An agency that collects a signature on day one and
+re-collects only when the document changes fails clause (d) in year two, with a
+file of perfectly valid onboarding paperwork to show for it.
+
+The acknowledgment itself is undemanding: the discussion counts electronic or physical
+signatures and electronic agreement check boxes or radio buttons. <Cite page={220} /> The
+burden is the cadence, not the mechanism.
+</Callout>
+
+The discussion offers one piece of relief. Clause (b), the documented acknowledgment,
+**may be satisfied by the literacy training and awareness and role-based training
+programs** the agency already runs, if that training includes the rules of behavior. It
+also asks agencies to differentiate rules for privileged users from rules for general
+users. <Cite page={220} />
+
+Enhancement (1), also `[Priority 3]`, requires the rules of behavior to include restrictions
+on three things: use of social media, social networking sites and external
+sites/applications; posting organizational information on public websites; and use of
+organization-provided identifiers such as email addresses and authentication secrets such
+as passwords for creating accounts on external sites/applications. <Cite page={220} />
+
+<Callout type="trap" title="The third restriction is the one with teeth">
+Most agencies read the social media enhancement as a conduct rule about what staff post.
+The third clause is different in kind: it restricts using the work email address and the
+work password to register accounts on outside services. That is credential reuse, and it is
+the mechanism by which an unrelated breach becomes your incident.
+
+Note also what the enhancement is not. It governs the *content of the rules of behavior*,
+not the firewall, so filtering the sites and never writing the restriction down leaves it
+unmet. The discussion frames the concern as preventing unauthorized entities from
+obtaining non-public organizational information, including personally identifiable
+information and system account information, directly or through inference.
+<Cite page={221} />
+</Callout>
+
+## PL-8: architectures, and the procurement clause
+
+<ControlId id="PL-8" /> requires architectures that describe the requirements and approach
+for protecting confidentiality, integrity and availability; the requirements and approach
+for processing personally identifiable information so as to minimize privacy risk to
+individuals; how the architectures integrate into and support the enterprise architecture;
+and any assumptions about, and dependencies on, external systems and services.
+<Cite page={221} /> They are reviewed and updated at least annually or when changes to the
+system or its environment occur.
+
+The fourth item is the one that matters most for cloud-hosted CJI: the discussion is direct
+that organizations increasingly do not control all information resources, and that key
+dependencies on external services and providers have to be described. <Cite page={222} />
+
+Clause (c) is the one that reaches outside the security team. Planned architecture changes
+must be reflected in security and privacy plans, Concept of Operations (CONOPS),
+criticality analysis, organizational procedures, **and procurements and acquisitions.**
+<Cite page={221} /> An architecture decision that never reaches the next contract is not
+implemented, by this control's own measure. Development of the architectures is coordinated
+with the senior agency information security officer and the senior agency official for
+privacy. <Cite page={222} />
+
+## PL-9: a control about the FBI, not about you
+
+<Callout type="source" title="PL-9, control text in full">
+"The CJISSECPOL is centrally managed by the FBI CJIS ISO." <Cite page={222} />
+</Callout>
+
+That is the entire control. Everything after it on the page is discussion: a general
+account of what central management means, an argument that centrally managed controls
+behave like common inherited controls, and a long list of controls and enhancements that
+are candidates for full or partial central management, running from AC-2(1) through SI-8.
+<Cite page={222} to={223} />
+
+<Callout type="trap" title="Do not write PL-9 into your plan as an agency obligation">
+The discussion reads like a requirement to centrally manage your own controls. It is not
+the control. The control text assigns central management of the CJISSECPOL itself to the
+FBI CJIS ISO, and it is marked `[Priority 4]`, the lowest in the scheme.
+<Cite page={222} />
+
+The candidate list is still worth using in the one way it is meant: as a shortlist of
+places where a common control inherited from a CSA or a shared service plausibly satisfies
+a system-level obligation. Where full central management is not possible, the control can
+be treated as a hybrid, managed partly centrally and partly at the system level.
+<Cite page={222} />
+</Callout>
+
+## PL-10 and PL-11: selection, then tailoring
+
+Both are single sentences. <ControlId id="PL-10" />: "Select a control baseline for the
+system." <ControlId id="PL-11" />: "Tailor the selected control baseline by applying
+specified tailoring actions." <Cite page={223} />
+
+The weight is in the discussions. Baselines are predefined sets of controls assembled to
+address the protection needs of a group, organization or community of interest, and they
+are a **starting point** with subsequent tailoring to manage risk according to mission and
+business constraints. Federal control baselines are in [SP 800-53B], and [CNSSI 1253]
+covers national security systems. <Cite page={223} />
+
+<Callout type="trap" title="Tailoring is a defined list of actions, not a deselection form">
+<ControlId id="PL-11" /> says "specified tailoring actions", and the discussion specifies
+them: identifying and designating common controls, applying scoping considerations,
+selecting compensating controls, assigning values to control parameters, supplementing the
+baseline with additional controls as needed, and providing information for control
+implementation. <Cite page={224} />
+
+Five of those six either keep a control or add one. Only scoping narrows applicability, and
+it is a documented judgement about whether a control's conditions obtain, not a vote. The
+output of tailoring also has to appear in the plan as a rationale under <ControlId id="PL-2" />
+clause (a)(12), so a tailoring decision with no written reasoning fails two controls rather
+than one. <Cite page={218} />
+</Callout>
+
+## Where this leaves you
+
+Four things to carry out of this family. None of the seven controls is sanctionable before
+2027-10-01, and saying so plainly beats pretending otherwise. The family starts four
+separate annual clocks, in PL-1, PL-2 clause (c), PL-4 clauses (c) and (d), and PL-8
+clause (b), and they are independent of each other. Every plan and architecture obligation
+is a security *and privacy* obligation, including a privacy risk assessment for any system
+processing personally identifiable information. And PL-9 is a statement about how the
+CJISSECPOL itself is managed, which is worth knowing precisely so you stop trying to
+implement it.

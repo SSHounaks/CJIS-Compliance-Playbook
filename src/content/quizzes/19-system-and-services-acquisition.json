@@ -1,0 +1,212 @@
+{
+  "module": "19-system-and-services-acquisition",
+  "title": "Quiz: System and Services Acquisition (SA)",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-which-sa-control-binds",
+      "prompt": "Of the eleven SA controls, which one is sanctionable today, and on what basis?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "SA-1, because a policy control has to be in place before the rest of the family can be assessed."
+        },
+        {
+          "id": "b",
+          "text": "SA-4, because it is marked [Priority 1] and Priority 1 requirements bind immediately."
+        },
+        {
+          "id": "c",
+          "text": "SA-9, because it prints [Existing] [Priority 2] and the [Existing] tag carries it over from v5.9."
+        },
+        {
+          "id": "d",
+          "text": "SA-22, because running unsupported components is the family's highest residual risk."
+        }
+      ],
+      "correct": ["c"],
+      "explanation": "SA-9 External System Services is the only SA control printed with an [Existing] tag, and that tag alone is what keeps it auditable now; its [Priority 2] marking records where it would have sat had it been new. SA-4 is marked [Priority 2], not [Priority 1]: no control in this family is Priority 1, so the familiar 'Priority 1 binds now' shortcut picks nothing here. SA-1 and SA-22 are both tempting on intuition (policy first, unsupported components feel urgent), but intuition is not a marking, and both sit in the zero-cycle running to 2027-09-30.",
+      "citation": "p. 248"
+    },
+    {
+      "id": "q2-enhancement-does-not-inherit",
+      "prompt": "SA-9 prints [Existing] [Priority 2]. What marking does its enhancement SA-9(2) carry, and what follows from it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "[Priority 2] with no [Existing], so the enhancement sits in the zero-cycle even though the base control binds today."
+        },
+        {
+          "id": "b",
+          "text": "[Existing] [Priority 2], inherited from the control it enhances, so it binds today as well."
+        },
+        {
+          "id": "c",
+          "text": "No marking at all, which under the policy's reading rule makes it an existing requirement."
+        },
+        {
+          "id": "d",
+          "text": "[Priority 1], because enhancements are always prioritised above the control they enhance."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "SA-9(2) prints [Priority 2] and nothing else, so it is zero-cycle. Option b is the trap most readers fall into: markings attach to the block of text they sit above, not to the nearest heading, so an enhancement does not inherit the tag printed over its parent control. Option c describes a real rule for non-modernized sections with no marking anywhere, but it does not apply here because SA-9(2) does carry a priority marking.",
+      "citation": "p. 251"
+    },
+    {
+      "id": "q3-sa9-agreements",
+      "prompt": "SA-9 clause a names specific agreement instruments to use when applicable. Which of the following are among them? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "A management control agreement between an NCJA (government) and the CJA, stipulating that management control of the criminal justice function remains solely with the CJA."
+        },
+        {
+          "id": "b",
+          "text": "The CJIS Security Addendum, a uniform addendum between a government agency and a private contractor approved by the Director of the FBI."
+        },
+        {
+          "id": "c",
+          "text": "A service-level agreement that defines expectations of performance, describes measurable outcomes and identifies remedies for noncompliance."
+        },
+        {
+          "id": "d",
+          "text": "The Compact Council Security and Management Control Outsourcing Standard, for Channelers requesting civil fingerprint-based background checks on behalf of an NCJA."
+        }
+      ],
+      "correct": ["a", "b", "d"],
+      "explanation": "Clause a names four instruments: the management control agreement, the Security Addendum, the Outsourcing Standards for Channeling, and the Outsourcing Standards for Non-Channeling. Option c is the near-miss: that exact service-level agreement language is real, but it appears in SA-9's discussion on p. 251, and discussion text explains a control rather than adding a required instrument to it. Writing an SLA does not discharge the duty to execute the agreement your counterparty's category calls for.",
+      "citation": "pp. 249-250"
+    },
+    {
+      "id": "q4-triennial-audit",
+      "prompt": "SA-9 clause c lists the monitoring machinery for external service providers. Which statement matches the policy text?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The agency shall, at a minimum, triennially audit all external service providers that have access to the information system."
+        },
+        {
+          "id": "b",
+          "text": "The provider shall audit itself annually and furnish the results to the agency."
+        },
+        {
+          "id": "c",
+          "text": "The CSA audits providers on the agency's behalf; the agency's duty is to supply the contact list."
+        },
+        {
+          "id": "d",
+          "text": "An audit is triggered only by an alleged security violation, so a provider with a clean record need not be audited."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The clause puts the audit on the agency, not the provider, and 'at a minimum, triennially' sets the longest acceptable gap rather than the target. Option b inverts who audits whom, which is how most vendor relationships actually run day to day, so it reads naturally. Option d confuses two separate obligations in the same clause: permitting an inspection team to inquire into alleged violations is an additional duty on all agencies having access to CJI, and it does not replace the scheduled audit.",
+      "citation": "p. 250"
+    },
+    {
+      "id": "q5-sa4-contract-items",
+      "prompt": "Which of these does SA-4 require to appear in the acquisition contract for a system, component or service, explicitly or by reference? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Acceptance criteria." },
+        {
+          "id": "b",
+          "text": "Allocation of responsibility, or identification of parties responsible, for information security, privacy and supply chain risk management."
+        },
+        {
+          "id": "c",
+          "text": "A description of the system development environment and of the environment in which the system is intended to operate."
+        },
+        {
+          "id": "d",
+          "text": "The schedule on which the agency will audit the provider's facilities."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "SA-4 lists nine items and these three are among them. Option d is the subtle one: the audit duty is real, but it belongs to SA-9 clause c, which requires the agency to have the authority to conduct unannounced inspections and scheduled audits. Authority over premises you do not own has to be secured in the agreement, which is why SA-4 is the practical mechanism for satisfying SA-9 even though SA-4 itself is zero-cycle. The distinction tested here is where each requirement is written, not whether it ends up in the contract.",
+      "citation": "p. 243"
+    },
+    {
+      "id": "q6-addendum-modification",
+      "prompt": "A private contractor returns the CJIS Security Addendum with redlines and asks the agency to accept its edits. What is the correct response under SA-9?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accept the edits if the CSA approves them in writing."
+        },
+        {
+          "id": "b",
+          "text": "Accept the edits if the CJA and the contractor both document the agreed deviation."
+        },
+        {
+          "id": "c",
+          "text": "Refuse: modifications to the CJIS Security Addendum shall be enacted only by the FBI."
+        },
+        {
+          "id": "d",
+          "text": "Refer the edits to the Compact Council, which maintains the Addendum."
+        }
+      ],
+      "correct": ["c"],
+      "explanation": "The text is absolute and names a single body. Options a and b are tempting because CSA sign-off and a documented local agreement are the normal route for many deviations elsewhere in the policy, but there is no counterparty on the other side of this edit. Option d is the closest of the wrong answers: the Compact Council does own the two Outsourcing Standards cited alongside the Addendum in the same clause, which is exactly why its name feels right here. The Addendum itself is approved by the Director of the FBI acting for the U.S. Attorney General, and only the FBI may change it.",
+      "citation": "p. 249"
+    },
+    {
+      "id": "q7-sa5-missing-documentation",
+      "prompt": "A vendor never produced administrator documentation for a component you already run. What does SA-5 require?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Document the steps taken to obtain it, by contacting manufacturers, suppliers or developers and conducting web-based searches, then distribute what you hold to personnel with system and services responsibilities."
+        },
+        {
+          "id": "b",
+          "text": "Nothing further: the control cannot be met where the documentation does not exist."
+        },
+        {
+          "id": "c",
+          "text": "Recreate the documentation in full, in every case where it is unavailable."
+        },
+        {
+          "id": "d",
+          "text": "Replace the component under SA-22, because missing documentation means the component is unsupported."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The control turns an absence into a record: the attempt has to be on file. Option b is the answer agencies give in practice and it fails the control, because the clause addresses exactly the case where documentation is unavailable or nonexistent. Option c overstates the discussion, which says organizations may need to recreate documentation where it is essential to implementing or operating the controls, not that they must do so every time. Option d conflates two different things: SA-22 is about support for the component being withdrawn, not about a manual that was never written.",
+      "citation": "p. 247"
+    },
+    {
+      "id": "q8-sa22-named-options",
+      "prompt": "SA-22 clause b requires alternative sources for continued support of unsupported components. Which sources does the control text itself name?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "In-house customized patches, external providers under contract, and open-source software value-added vendors."
+        },
+        {
+          "id": "b",
+          "text": "Original manufacturer support, or original contracted vendor support."
+        },
+        {
+          "id": "c",
+          "text": "Any source the agency documents as adequate following a risk assessment."
+        },
+        {
+          "id": "d",
+          "text": "Isolation from public or uncontrolled networks, in place of support."
+        }
+      ],
+      "correct": ["b"],
+      "explanation": "The control's second clause names those two sources and no more. Option a quotes real text, but it sits in SA-22's discussion as a description of how organizations obtain continued support, and discussion text explains a control rather than enlarging it, so an agency relying on one of those routes should record why. Option d is also from the discussion, where prohibiting the connection of unsupported components to public or uncontrolled networks is offered as a mitigation for the increased risk, not as a substitute for the clause. Option c reads a tailoring allowance into a sentence that has none.",
+      "citation": "p. 255"
+    }
+  ]
+}

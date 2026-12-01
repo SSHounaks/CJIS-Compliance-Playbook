@@ -1,0 +1,155 @@
+{
+  "module": "12-incident-response",
+  "title": "Quiz: Incident Response",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-one-hour-clock",
+      "prompt": "IR-6a sets the internal reporting deadline. What is it, and what starts it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Immediately but not to exceed one (1) hour after discovery, for suspected incidents."
+        },
+        { "id": "b", "text": "Within one (1) hour of confirming that an incident occurred." },
+        { "id": "c", "text": "Within twenty-four (24) hours of discovery, for confirmed incidents." },
+        { "id": "d", "text": "Immediately upon confirmation, with no fixed outer limit." }
+      ],
+      "correct": ["a"],
+      "explanation": "The control says 'suspected incidents' and 'after discovery'. Every wrong option quietly moves the start of the clock to confirmation, which is the most common way agencies lose the hour: the incident is discovered at 09:00, triaged until noon, and reported late while everyone believes the clock began at noon. Option c also imports a 24-hour window that appears nowhere in IR-6.",
+      "citation": "p. 192"
+    },
+    {
+      "id": "q2-report-recipients",
+      "prompt": "Under IR-6b, who receives the incident information? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Organizational personnel with incident handling responsibilities." },
+        { "id": "b", "text": "The CSO, SIB Chief, or Interface Agency Official." },
+        { "id": "c", "text": "The FBI CJIS ISO." },
+        {
+          "id": "d",
+          "text": "The Department of Justice Computer Incident Response Team (DOJCIRT), notified directly by the reporting agency."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "IR-6b names three recipients and the agency owes all of them. DOJCIRT is real and does appear in this section, which is what makes option d tempting, but Figure 11 shows it being notified by the FBI CSIRC after the FBI CJIS ISO passes on the incident response form, not by the agency that found the incident. Note also that the one-hour limit in IR-6a governs the internal report; the control text attaches no separate interval to (b).",
+      "citation": "pp. 192-195"
+    },
+    {
+      "id": "q3-zero-cycle-member",
+      "prompt": "Which of these IR requirements is NOT yet sanctionable?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Testing the effectiveness of the incident response capability annually (IR-3)."
+        },
+        { "id": "b", "text": "Tracking and documenting incidents (IR-5)." },
+        { "id": "c", "text": "Reporting a suspected incident within one hour (IR-6)." },
+        { "id": "d", "text": "Developing and maintaining an incident response plan (IR-8)." }
+      ],
+      "correct": ["a"],
+      "explanation": "IR-3 carries [Priority 3] with no [Existing] tag and is the only base control in this family that is not a v5.9 carryover, so it sits in the zero-cycle. IR-5 and IR-8 are both marked [Existing] and bind today, and the IR-6 row is flagged as a carryover in the List of Priorities. The trap is assuming the short controls are the soft ones: IR-5 is a single sentence and is fully sanctionable, while the annual exercise that feels like best practice is the deferred one.",
+      "citation": "pp. 190-193"
+    },
+    {
+      "id": "q4-zero-cycle-meaning",
+      "prompt": "IR-8(1), the breach content of the incident response plan, sits in the zero-cycle. What follows from that?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is an approved requirement that is not yet sanctionable; the zero-cycle ends 2027-09-30."
+        },
+        { "id": "b", "text": "It is guidance the agency may decline to implement." },
+        { "id": "c", "text": "It applies only to agencies that have already suffered a breach." },
+        {
+          "id": "d",
+          "text": "It replaces the base IR-8 requirements for any agency that handles PII."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "Zero-cycle status governs when non-compliance becomes sanctionable, not whether the requirement exists, so option b is the standard misreading. Option c inverts the point of a plan, which has to exist before the breach. Option d is wrong because an enhancement adds to its base control rather than displacing it: the base IR-8 is a v5.9 carryover and binds today, while only the three breach items in (1) are deferred.",
+      "citation": "pp. 194-195"
+    },
+    {
+      "id": "q5-breach-definition",
+      "prompt": "The policy says that for agencies, an incident involving personally identifiable information is a breach. Which situations meet that definition? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "An authorized user accesses PII for other than authorized purposes."
+        },
+        {
+          "id": "b",
+          "text": "A person other than an authorized user potentially accesses PII, with no proof of actual access."
+        },
+        { "id": "c", "text": "Loss of control, compromise, or unauthorized acquisition of PII." },
+        {
+          "id": "d",
+          "text": "Any incident on a system that holds CJI, whether or not PII is involved."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "The definition turns on PII and explicitly covers both insider misuse (an authorized user acting for an unauthorized purpose) and potential access, not just proven exfiltration. Option d is tempting because this is a CJI policy, but 'breach' is a PII word here: a CJI incident with no PII involvement is still an incident to be handled and reported, it just is not a breach. Agencies that reserve the word for confirmed external attacks under-report against the policy's own vocabulary.",
+      "citation": "p. 191"
+    },
+    {
+      "id": "q6-review-trigger",
+      "prompt": "How often does IR-1 require the incident response policy and procedures to be reviewed and updated?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Annually, and following any security incidents involving unauthorized access to CJI or to systems used to process, store, or transmit CJI."
+        },
+        { "id": "b", "text": "Annually." },
+        { "id": "c", "text": "Every three years, and after any confirmed breach of CJI." },
+        { "id": "d", "text": "Whenever the CSO or the FBI CJIS ISO requests it." }
+      ],
+      "correct": ["a"],
+      "explanation": "The clause joins two conditions with 'and', so the calendar review is a floor rather than the whole obligation. Option b is the answer most agencies operate on, and it fails the moment an incident occurs. Option c relaxes both halves. The same event-driven trigger is repeated in IR-2b for incident response training content, which is why one unauthorized-access incident makes three reviews due at once. Note the trigger also covers unauthorized access to the systems, not only to the records.",
+      "citation": "p. 188"
+    },
+    {
+      "id": "q7-external-assistance",
+      "prompt": "Your agency engages an outside cyber incident response firm that will need unescorted logical access to CJI. What does IR-7(1) require?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The appropriate controls and procedures (CJIS Security Addendum / Outsourcing Standard) must be in place."
+        },
+        {
+          "id": "b",
+          "text": "Nothing additional; active incident response is an exception to vendor requirements."
+        },
+        { "id": "c", "text": "The firm must be approved in advance by the FBI CJIS ISO." },
+        { "id": "d", "text": "A nondisclosure agreement signed by the firm's responders is sufficient." }
+      ],
+      "correct": ["a"],
+      "explanation": "IR-7(1) names the Security Addendum and Outsourcing Standard directly, and gives IT security firms and law firms as its own examples. Option b is the live risk: the retainer gets signed under time pressure mid-incident and the access precedes the paperwork. Option c invents an approval step the control does not describe, and option d substitutes a confidentiality promise for the control set the policy actually names.",
+      "citation": "p. 193"
+    },
+    {
+      "id": "q8-handling-phases",
+      "prompt": "Which phases must an incident handling capability include under IR-4?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preparation, detection and analysis, containment, eradication, and recovery."
+        },
+        { "id": "b", "text": "Identify, protect, detect, respond, and recover." },
+        { "id": "c", "text": "Preparation, detection, escalation, notification, and closure." },
+        { "id": "d", "text": "Detection, triage, forensics, prosecution, and restoration." }
+      ],
+      "correct": ["a"],
+      "explanation": "IR-4a lists these five, and the phrasing matters because an assessor will look for each one in your plan. Option b is the NIST Cybersecurity Framework's five functions, which is the most seductive wrong answer because it is both real and widely memorised, but it describes a whole security program rather than IR-4's handling lifecycle. Options c and d drop containment and eradication, the two phases agencies most often leave implicit.",
+      "citation": "p. 190"
+    }
+  ]
+}

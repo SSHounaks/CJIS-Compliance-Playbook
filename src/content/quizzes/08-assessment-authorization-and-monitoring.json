@@ -1,0 +1,176 @@
+{
+  "module": "08-assessment-authorization-and-monitoring",
+  "title": "Quiz: Assessment, Authorization, and Monitoring",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-in-force-set",
+      "prompt": "Which controls in the CA family are sanctionable today? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "CA-2 Control Assessments." },
+        { "id": "b", "text": "CA-3 Information Exchange." },
+        { "id": "c", "text": "CA-7 Continuous Monitoring." },
+        { "id": "d", "text": "CA-6 Authorization." }
+      ],
+      "correct": ["b", "c"],
+      "explanation": "Only two of the seven CA controls meet the §1.4 test. CA-3 is printed as [Existing] [Priority 2], and the [Existing] marking is what puts it in force, not the priority number. CA-7 is [Priority 1]. CA-2 and CA-6 are both [Priority 3] and sit in the zero-cycle until 2027-09-30, which is the trap: the family is named Assessment, Authorization, and Monitoring, so the two controls that carry those names feel like the enforceable core and are the two that are not yet sanctionable.",
+      "citation": "pp. 79-83"
+    },
+    {
+      "id": "q2-secondary-dissemination",
+      "prompt": "Under CA-3d, when must a dissemination be logged?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "When CHRI is released to another authorized agency that was not part of the releasing agency's primary information exchange agreement."
+        },
+        { "id": "b", "text": "Every time any CJI leaves the agency, to any recipient." },
+        {
+          "id": "c",
+          "text": "Only when CJI is released to an agency that has no CJIS User Agreement at all."
+        },
+        {
+          "id": "d",
+          "text": "Only when the recipient is outside law enforcement, such as a member of the public."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "CA-3d sets two conditions that must both hold: the information is CHRI, and the receiving agency sits outside the releasing agency's primary exchange agreement. The policy states the exemption in the same breath, so there is no room for inference: if CJI does not contain CHRI and is not part of an information exchange agreement, it does not need to be logged. Option b is the over-reading that buries the log in routine traffic; options c and d invent recipient tests the control does not use. Validating the requestor is a separate obligation in the same paragraph and applies more broadly than the logging duty.",
+      "citation": "p. 81"
+    },
+    {
+      "id": "q3-ca7-content",
+      "prompt": "What does CA-7 require?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A system-level continuous monitoring strategy aligned to the organization-level strategy, twenty named metrics, ongoing monitoring and assessment frequencies, correlation and analysis, response actions, and status reporting."
+        },
+        {
+          "id": "b",
+          "text": "Deploying a tool that aggregates system logs and alerts on anomalies."
+        },
+        {
+          "id": "c",
+          "text": "Periodic testing of the agency's ability to penetrate its own network boundary."
+        },
+        {
+          "id": "d",
+          "text": "An independent control assessment conducted at least once every three years."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "CA-7 enumerates both the metrics and the process around them, and the metrics are named controls from other families rather than metrics the agency chooses. Option b is the common substitution, and it covers roughly one of the twenty items (SI-4). Option c describes the FBI's penetration testing right under the CJIS User Agreement in CA-3, not a CA-7 duty. Option d is CA-2 plus CA-2(1), which is a three-year cycle in the zero-cycle, whereas CA-7's independent assessment enhancement is ongoing and is [Priority 1].",
+      "citation": "pp. 83-84"
+    },
+    {
+      "id": "q4-ca7-metrics",
+      "prompt": "Which of these appear in the list of system-level metrics named in CA-7a? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "AT-4(a) Training Records." },
+        { "id": "b", "text": "PE-16 Delivery and Removal." },
+        { "id": "c", "text": "SI-4 System Monitoring." },
+        { "id": "d", "text": "RA-5 Vulnerability Monitoring and Scanning." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "The CA-7a list runs from AC-2(g) to SI-4 and includes training records, physical delivery and removal, and system monitoring. RA-5 is the tempting one because it appears in CA-7's Related Controls line and again under CA-2, but Related Controls are cross-references, not requirements, and RA-5 is not one of the twenty metrics to be monitored. The wider point is that training records and delivery and removal are not log sources, so a monitoring programme built only on telemetry misses most of the list.",
+      "citation": "pp. 83-84"
+    },
+    {
+      "id": "q5-ca2-frequency-recipient",
+      "prompt": "Under CA-2, how often are controls assessed and who receives the control assessment report?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "At least once every three years, and the results go to the individual who executed the CJIS User Agreement or is in contract with the FBI."
+        },
+        {
+          "id": "b",
+          "text": "Annually, and the results go to the agency's own information security officer."
+        },
+        {
+          "id": "c",
+          "text": "At least once every three years, and the results stay with the assessment team unless an auditor requests them."
+        },
+        {
+          "id": "d",
+          "text": "Every six months, matching the plan of action and milestones update cycle."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "CA-2d sets the three-year interval, covering the system, its environment of operation and any controls impacted by evolving threats, and CA-2f names the recipient explicitly. The other intervals are real clocks borrowed from elsewhere in the same family, which is why they read plausibly: six months is CA-5's plan of action and milestones update, and annual is CA-7's status reporting and CA-9's connection review. Option c misses that reporting outward is part of the control, not an optional follow-up.",
+      "citation": "p. 77"
+    },
+    {
+      "id": "q6-external-audit",
+      "prompt": "Your agency was audited by an external regulatory entity within the last three years. Does that audit satisfy CA-2?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. External audits, including audits by external entities such as regulatory agencies, are outside the scope of CA-2."
+        },
+        { "id": "b", "text": "Yes, provided the auditors were sufficiently independent." },
+        { "id": "c", "text": "Yes, because it falls inside the three-year assessment interval." },
+        {
+          "id": "d",
+          "text": "Only if the authorizing official approved the audit plan before it was conducted."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The CA-2 discussion excludes external audits in one sentence. Options b and c are tempting because CA-2 does allow reuse of existing results, but the permitted sources are named: initial or ongoing authorizations, continuous monitoring, systems engineering processes, and system development life cycle activities. An external audit is not on that list. Option d describes a genuine CA-2c requirement, prior approval of the assessment plan by the authorizing official or designated representative, but that governs the agency's own assessment and cannot convert an external audit into one.",
+      "citation": "p. 78"
+    },
+    {
+      "id": "q7-ca6-authorizing-official",
+      "prompt": "Under CA-6, who is assigned as the authorizing official for common controls available for inheritance by organizational systems?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The CSO, SIB Chief, or IA Official." },
+        {
+          "id": "b",
+          "text": "The senior official the agency assigns as responsible for the system."
+        },
+        { "id": "c", "text": "The FBI Compact Officer." },
+        {
+          "id": "d",
+          "text": "The independent assessor who conducted the most recent control assessment."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "CA-6b names the role rather than leaving it to the agency, which is unusual in this family. Option b is the other half of the same control: CA-6a does require assigning a senior official as responsible for the system, but that is a different appointment. Option c is drawn from the CA-2 discussion, where the FBI Compact Officer appears among authorizing official designated representatives who receive assessment results. Option d inverts the independence rule: assessors are required to be free of conflicts with the systems they assess, and the policy describes authorization as an official management decision by senior officials.",
+      "citation": "p. 82"
+    },
+    {
+      "id": "q8-ca9-internal-connections",
+      "prompt": "Which statement about internal system connections under CA-9 is correct?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connections may be authorized for a class of components with common characteristics, and the continued need for each connection is reviewed at least annually."
+        },
+        {
+          "id": "b",
+          "text": "Every internal connection must be authorized individually; class authorization is not permitted."
+        },
+        {
+          "id": "c",
+          "text": "Internal connections require the same signed written exchange agreements as external ones."
+        },
+        {
+          "id": "d",
+          "text": "The continued need for each internal connection is reviewed at least triennially."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "CA-9d sets an annual review, and the discussion explicitly allows authorizing a class of components, giving printers, scanners and copiers with a specified capability and smart phones and tablets on a specific baseline configuration as examples. Option b is the laborious reading agencies default to. Options c and d import CA-3, which governs exchanges with external systems and carries a triennial review; CA-9 covers connections between components that are part of the same system, with a different clock and no agreement requirement.",
+      "citation": "pp. 85-86"
+    }
+  ]
+}

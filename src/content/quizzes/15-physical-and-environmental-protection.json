@@ -1,0 +1,185 @@
+{
+  "module": "15-physical-and-environmental-protection",
+  "title": "Quiz: Physical and Environmental Protection",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-in-force-set",
+      "prompt": "Which statement describes the enforcement picture for the PE family?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 of the 16 controls bind today, all of them because they are marked [Existing]; the family contains no [Priority 1] control at all."
+        },
+        {
+          "id": "b",
+          "text": "All 16 bind today, because physical security was never part of the modernisation."
+        },
+        {
+          "id": "c",
+          "text": "Only the controls marked [Priority 1] bind today; the rest are in the zero-cycle."
+        },
+        {
+          "id": "d",
+          "text": "None bind today, because every control in the family carries a priority marking."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "PE-2, PE-3, PE-4, PE-5, PE-6 and PE-17 carry [Existing] and so are sanctionable now; the other ten sit in the zero-cycle until 2027-09-30. Option c is the trap: it is the correct general rule applied to a family that happens to contain no Priority 1 control, so it silently empties the in-force set. Option d describes Maintenance, not this family.",
+      "citation": "pp. 207-216"
+    },
+    {
+      "id": "q2-data-center-note",
+      "prompt": "PE-9 through PE-15 each carry the same one-line Note. What does it say?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "This control only applies to data centers as defined in Appendix A Terms and Definitions."
+        },
+        {
+          "id": "b",
+          "text": "This control only applies to facilities that are physically secure locations."
+        },
+        {
+          "id": "c",
+          "text": "This control is recommended practice and is not auditable."
+        },
+        { "id": "d", "text": "This control applies only where the agency operates its own facility." }
+      ],
+      "correct": ["a"],
+      "explanation": "The Note limits power, shutoff, UPS, lighting, fire, HVAC and water-damage controls to data centers, and defers the definition of a data center to Appendix A rather than giving one. Option b is tempting because 'physically secure location' is the family's defining term, but it appears in PE-1's discussion and governs the access controls, not this Note. Option c mistakes a scoping Note for a non-normative marking.",
+      "citation": "p. 212"
+    },
+    {
+      "id": "q3-pe3-clause-h",
+      "prompt": "A detective's home office cannot meet the PE-3 physical access control requirements. What does the policy do?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "PE-3 clause h sends you to PE-17, whose alternate work site controls then apply."
+        },
+        {
+          "id": "b",
+          "text": "The location falls outside the policy, because PE-3 only reaches agency facilities."
+        },
+        {
+          "id": "c",
+          "text": "The agency documents a risk acceptance and PE-3 is treated as not applicable."
+        },
+        {
+          "id": "d",
+          "text": "PE-17 applies only during contingency operations, so nothing applies until one is declared."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "Clause h reads: 'If the above conditions cannot be met refer to the requirements listed in PE-17.' There is no gap and no waiver, which is what options b and c assume. Option d misreads PE-17's discussion: it says alternate work sites can provide readily available alternate locations during contingency operations, but it also names the private residences of employees as ordinary alternate work sites.",
+      "citation": "p. 209"
+    },
+    {
+      "id": "q4-pe17-site-controls",
+      "prompt": "Which controls does PE-17 require at an alternate work site? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "Limit access to the area during CJI processing times to personnel authorized by the agency."
+        },
+        { "id": "b", "text": "Lock the area, room or storage container when unattended." },
+        {
+          "id": "c",
+          "text": "Follow the encryption requirements in SC-13 and SC-28 for CJI in transit and at rest."
+        },
+        {
+          "id": "d",
+          "text": "Install physical intrusion alarms and surveillance equipment at the site."
+        }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "PE-17 clause b lists four site controls: limited access during processing, locking the area or container when unattended, positioning devices and documents to prevent unauthorized access and view, and the SC-13/SC-28 encryption requirement. Option d belongs to PE-6 enhancement (1), which is written for the facility where the system resides. Pulling alarms and cameras into a residential alternate work site is the most common way agencies declare PE-17 impossible and then do nothing.",
+      "citation": "pp. 215-216"
+    },
+    {
+      "id": "q5-cadences",
+      "prompt": "Which of these cadences does the PE family state? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Review the facility access list annually and when personnel changes occur." },
+        { "id": "b", "text": "Review physical access logs quarterly." },
+        { "id": "c", "text": "Inventory all agency-issued physical access devices annually." },
+        { "id": "d", "text": "Retain visitor access records for three (3) years." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "PE-2 pairs the annual access-list review with an event trigger on personnel changes, PE-6 sets the log review at quarterly, and PE-3 sets the device inventory at annual. Option d is wrong on the number: PE-8 requires visitor access records to be maintained for one (1) year. Three years is a retention period readers import from elsewhere; this family does not state it.",
+      "citation": "pp. 208-211"
+    },
+    {
+      "id": "q6-visitor-records-vs-escort",
+      "prompt": "PE-8 is [Priority 4] and therefore not sanctionable until 2027-10-01. What still binds today?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Escorting visitors, and maintaining physical access audit logs for the physically secure location and agency-defined sensitive areas, both under PE-3."
+        },
+        {
+          "id": "b",
+          "text": "Nothing about visitors or access logging binds until PE-8 commences."
+        },
+        {
+          "id": "c",
+          "text": "Only the requirement to report anomalies in visitor records, which PE-6 duplicates."
+        },
+        {
+          "id": "d",
+          "text": "Visitor records bind anyway, because PE-8 enhancement (3) is marked [Existing]."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "PE-3 clauses b and d are in force and cover access logging and visitor escorting independently of PE-8's visitor-record scheme, which is why option b is the costly misreading. Option c invents a duplication: PE-6 covers monitoring and quarterly log review, not the visitor-record anomaly report. Option d is wrong on the marking; PE-8 and its enhancement (3) are both [Priority 4].",
+      "citation": "pp. 208-211"
+    },
+    {
+      "id": "q7-physically-secure-location",
+      "prompt": "Per the definition carried in PE-1's discussion, which of these can be a physically secure location?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A facility, a criminal justice conveyance, or an area, room or group of rooms within a facility, where both physical and personnel security controls are sufficient."
+        },
+        { "id": "b", "text": "Any facility owned or leased by a criminal justice agency." },
+        {
+          "id": "c",
+          "text": "A room whose door is controlled by a card reader, regardless of who may enter it."
+        },
+        { "id": "d", "text": "Only a building or a discrete room inside one; a vehicle cannot qualify." }
+      ],
+      "correct": ["a"],
+      "explanation": "The definition names a criminal justice conveyance alongside a facility, which disposes of option d, and it requires both physical and personnel security controls sufficient to protect CJI and associated information systems. Option c keeps the physical half and drops the personnel half, which is the usual reading error: a reader-controlled door around unscreened staff does not produce a physically secure location.",
+      "citation": "p. 208"
+    },
+    {
+      "id": "q8-output-devices",
+      "prompt": "PE-5 Access Control for Output Devices is [Existing] [Priority 3]. What does it reach?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Output from monitors, printers, scanners, audio devices, facsimile machines and copiers."
+        },
+        { "id": "b", "text": "Printed and faxed output only; screen contents fall under access control." },
+        { "id": "c", "text": "Any device capable of storing CJI, including removable media." },
+        {
+          "id": "d",
+          "text": "Output devices located inside a data center, per the Appendix A definition."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "PE-5 names all six device types and its discussion lists screen filters and headphones among the measures, so an angled monitor at a public counter and audio playing in an open office are both in scope. Option b is the common under-scoping. Option c is media protection, a different family. Option d applies the data-center Note to a control that does not carry it: only PE-9 through PE-15 do.",
+      "citation": "p. 210"
+    }
+  ]
+}
