@@ -75,6 +75,21 @@ for (const file of moduleFiles) {
 
   if (raw.includes('—')) err(file, 'contains an em dash (DESIGN.md §11)');
 
+  // Markings must be written as inline code so the pill plugin can find them.
+  // A bare [Priority 2] in prose renders as literal brackets and loses the
+  // in-force signal entirely.
+  //
+  // Blank out code spans and JSX attribute values before scanning. A combined
+  // `[Existing] [Priority 3]` is one legitimate span, and a marking named
+  // inside a Callout title cannot be a pill because attributes are not
+  // markdown.
+  const scannable = raw
+    .replace(/`[^`\n]*`/g, (m) => ' '.repeat(m.length))
+    .replace(/"[^"\n]*"/g, (m) => ' '.repeat(m.length));
+  for (const m of scannable.matchAll(/\[(?:Existing|Priority\s+\d|P\d)\]/g)) {
+    err(file, `marking ${m[0]} is not in backticks, so it will not render as a pill`);
+  }
+
   // Duplicate order numbers break the register ordering silently.
   const order = Number(fm.order);
   if (seenOrders.has(order)) err(file, `duplicate order ${order}, also in ${seenOrders.get(order)}`);
