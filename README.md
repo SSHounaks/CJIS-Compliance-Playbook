@@ -53,6 +53,20 @@ Two structural facts worth internalizing before reading anything else:
 
 The `/reference` page carries all 182 rows, filterable by enforcement status.
 
+## Reading the source
+
+The policy PDF is served from this site at `/source` and rendered with pdf.js, so every
+citation resolves to an exact page without leaving the site or depending on the reader's
+PDF plugin. It is addressable two ways:
+
+- `/source?page=38` for a page
+- `/source?ref=AC-2` for a named destination: a section mark (`§1.4`), a control id
+  (`AC-2`), an appendix (`Appendix A`) or a Security Addendum clause (`Addendum 4.01`)
+
+The PDF ships with no outline and no named destinations, so the 288-entry index in
+`src/data/locator.json` is built from the extracted text. Policy §1.5 permits hosting the
+document; the official copy stays linked from the viewer.
+
 ## Project layout
 
 ```

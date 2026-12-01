@@ -27,6 +27,8 @@ const familyRanges = new Map(
     .map((i) => [i.ref, [i.start, i.end]]),
 );
 
+const locator = JSON.parse(readFileSync('src/data/locator.json', 'utf8'));
+
 const errors = [];
 const warnings = [];
 
@@ -175,6 +177,35 @@ for (const file of quizFiles) {
     else if (Number(m[1]) < 1 || Number(m[1]) > PDF_PAGES) {
       err(file, `${q.id}: cites page ${m[1]}, outside the 473-page document`);
     }
+  }
+}
+
+// The locator drives every /source?ref= link, so a bad entry is a dead citation.
+{
+  const seen = new Set();
+  for (const e of locator.entries) {
+    const where = `locator:${e.ref}`;
+    if (seen.has(e.ref)) err(where, 'duplicate ref');
+    seen.add(e.ref);
+    if (!Number.isInteger(e.page) || e.page < 1 || e.page > locator.pages) {
+      err(where, `page ${e.page} is outside the ${locator.pages}-page document`);
+    }
+    if (!e.label) warn(where, 'has no label');
+  }
+  // Every control in the priority table should be reachable by ref, except the
+  // handful the policy never prints control text for. Those are catalogued in
+  // controls-without-text.json and surfaced on /reference, so they are expected
+  // here rather than a defect. Anything else is a dead citation.
+  const refs = new Set(locator.entries.map((e) => e.ref));
+  const knownAbsent = new Set(
+    JSON.parse(readFileSync('src/data/controls-without-text.json', 'utf8')).map((c) => c.id),
+  );
+  const unreachable = [...knownControlIds].filter((id) => !refs.has(id) && !knownAbsent.has(id));
+  if (unreachable.length > 0) {
+    err(
+      'locator',
+      `${unreachable.length} controls have no locator entry and are not catalogued as text-less: ${unreachable.slice(0, 6).join(', ')}`,
+    );
   }
 }
 
