@@ -332,6 +332,74 @@
   }
 
   /*
+   * The policy's own enforcement markings, rendered as pills by the
+   * satteri-markings plugin. DESIGN.md §8.
+   *
+   * Status is never colour-alone: a filled dot means in force, a hollow dot
+   * means zero-cycle, and no dot means the pill is only reporting a band.
+   */
+  .markings {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25em;
+    vertical-align: baseline;
+  }
+
+  .marking {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    border: 1px solid;
+    border-radius: 999px;
+    padding: 0.08em 0.6em 0.12em;
+    font-family: var(--font-sans);
+    font-size: 0.75em;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    cursor: help;
+  }
+
+  .marking::before {
+    content: '';
+    width: 0.44em;
+    height: 0.44em;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .marking-inforce {
+    border-color: color-mix(in oklch, var(--inforce) 40%, transparent);
+    background-color: var(--inforce-wash);
+    color: var(--inforce);
+  }
+
+  .marking-inforce::before {
+    background-color: currentColor;
+  }
+
+  .marking-zero {
+    border-color: var(--border-strong);
+    background-color: var(--zerocycle-wash);
+    color: var(--zerocycle);
+  }
+
+  .marking-zero::before {
+    border: 1.5px solid currentColor;
+  }
+
+  /* A band alongside [Existing]: reports the number, carries no verdict. */
+  .marking-band {
+    border-color: var(--border);
+    background-color: transparent;
+    color: var(--text-subtlest);
+  }
+
+  .marking-band::before {
+    display: none;
+  }
+
+  /*
    * Section label. Replaces the uppercase-monospace micro-headers of the first
    * build. Small caps, sans, subtle. DESIGN.md §11.
    */

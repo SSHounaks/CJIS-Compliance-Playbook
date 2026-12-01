@@ -209,6 +209,30 @@ Fixed layout: a 3px vertical bar in the status hue, then the label in Plex Mono 
 Always the same position within its parent. Four variants, mapped to the status vocabulary
 above. Carries a `title` with the full explanation including the zero-cycle end date.
 
+### Marking
+
+The policy's own enforcement markings, `[Existing]` and `[Priority 1]` through
+`[Priority 4]`, rendered as pills. Authors write them as inline code exactly as the policy
+prints them; the `satteri-markings` plugin converts them at build time, so new content gets
+the treatment without anyone remembering a component.
+
+Tone follows **meaning**, not the literal token:
+
+| Printed | Pill | Why |
+| --- | --- | --- |
+| `[Existing]` | Filled dot, green | Predates modernisation, so sanctionable today |
+| `[Priority 1]` | Filled dot, green | Sanctionable today |
+| `[Priority 2–4]` alone | Hollow dot, slate | Zero-cycle, not yet sanctionable |
+| `[Priority 2–4]` beside `[Existing]` | No dot, neutral | Reports the band only. `[Existing]` already carried the verdict, so colouring the number too would state it twice and contradict itself |
+
+Filled, hollow and absent dots mean the pills survive greyscale, per §4.
+
+The control register at `/reference` keeps its own compact `P2*` form. That is deliberate:
+the register reproduces the **List of Priorities table's** notation, while modules reproduce
+the **§5 body text's** notation. They are two different printings in the source, and §4's
+"Where the policy contradicts itself" exists precisely because they sometimes disagree.
+Collapsing them into one rendering would hide that.
+
 ### Cite
 
 Inline, mid-sentence. Monospace, brass, underlined on hover. Renders `§4.1` and `p. 23` as
