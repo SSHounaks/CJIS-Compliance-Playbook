@@ -291,6 +291,21 @@ const moduleFor = new Map(
     </p>
 
     <h3 class="mt-7 font-serif text-title font-semibold text-[var(--text)]">
+      Two cross-references point at sections that no longer exist
+    </h3>
+    <p class="mt-2 max-w-[66ch] font-serif text-[0.95rem] leading-relaxed text-[var(--text-subtle)]">
+      Policy Area 20 sends the reader to "Section 5.3 Incident Response"
+      <Cite page={293} section="§5.20.5" /> and "Section 5.5 Access Control"
+      <Cite page={294} section="§5.20.6" />. Neither number exists anywhere in v6.1, where §5 runs
+      Policy Area 1, then the eighteen lettered families, then Policy Area 20. They are v5.9
+      policy-area numbers that survived modernisation. The titles beside them still resolve, so
+      follow those: Incident Response is now
+      <a href={href('/modules/12-incident-response')} class="text-[var(--accent)] no-underline hover:underline">IR</a>
+      and Access Control is now
+      <a href={href('/modules/05-access-control')} class="text-[var(--accent)] no-underline hover:underline">AC</a>.
+    </p>
+
+    <h3 class="mt-7 font-serif text-title font-semibold text-[var(--text)]">
       Three controls are required but never stated
     </h3>
     <p class="mt-2 max-w-[66ch] font-serif text-[0.95rem] leading-relaxed text-[var(--text-subtle)]">

@@ -41,7 +41,9 @@ export async function getOutline(): Promise<OutlineGroup[]> {
     items: group.items.map((item): OutlineItem => {
       // Exact match on outlineRef. Inferring from `covers` silently failed for
       // refs like '1-2' that no section number starts with.
-      const match = modules.find((m) => m.data.outlineRef === item.ref);
+      const match = modules.find(
+        (m) => m.data.outlineRef === item.ref || m.data.alsoCovers.includes(item.ref),
+      );
 
       const rows = (priorities as PriorityRow[]).filter((r) => r.id.startsWith(`${item.ref}-`));
       const counts =

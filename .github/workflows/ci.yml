@@ -59,6 +59,11 @@ jobs:
       - name: Build
         run: bun run build
 
+      # Catches JSX whitespace collapse, which renders as glued words. Neither
+      # the type-check nor the build can see it: the HTML is valid.
+      - name: No glued text in rendered output
+        run: bun run check-text
+
       - name: Verify build output
         run: |
           test -f dist/index.html || { echo "::error::dist/index.html missing"; exit 1; }

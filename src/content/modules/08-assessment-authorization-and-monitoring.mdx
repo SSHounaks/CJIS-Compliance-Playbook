@@ -13,6 +13,17 @@ pdfPages: { start: 76, end: 86 }
 covers: ['CA-1', 'CA-2', 'CA-3', 'CA-5', 'CA-6', 'CA-7', 'CA-9']
 enforcement: 'mixed'
 readingMinutes: 10
+plainSummary: >-
+  This family is about checking that your security controls really work, formally approving a
+  system before it runs, and writing down the rules whenever you share information with
+  another agency. Only two parts of it can be used against you at an audit today: the signed
+  information exchange agreements in CA-3, and the continuous monitoring programme in CA-7.
+  The other five are real requirements that start being enforced when the zero-cycle, the
+  grace period before enforcement, ends on 2027-09-30. Continuous monitoring is not a product
+  you buy: the policy names twenty things to watch, and nine of them, such as training
+  records and physical access, are not log data at all. Skip the agreements half and criminal
+  history information can leave your agency with nothing written down about audit, logging,
+  training or how it may be used.
 objectives:
   - Name the two CA controls in force today and the five sitting in the zero-cycle.
   - State the exact trigger for logging a secondary dissemination, and the case the policy exempts.
@@ -24,6 +35,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 The two things in this family that can get an agency sanctioned today are neither assessment
 nor authorization. They are the information exchange agreements in <ControlId id="CA-3" />
@@ -84,6 +96,8 @@ Addendum under Title 28 C.F.R. §20.33(a)(6) or (7). The first two require writt
 in advance from the State Compact Officer, the Chief Administrator of the state's criminal
 history record repository, or the FBI Compact Officer. <Cite page={80} to={81} section="CA-3a.3" />
 
+<Plain>In practice an Authorized Recipient cannot pass criminal history information to anyone else for work that is not criminal justice work until one of those three written arrangements is in place, and for the two outsourcing standards the written permission has to come first.</Plain>
+
 Beyond the instruments themselves, CA-3 requires documenting the interface characteristics,
 security and privacy requirements, controls, responsibilities and information impact level
 inside each agreement, and reviewing and updating agreements **at least triennially or when
@@ -125,6 +139,8 @@ drawn from other families: AC-2(g), AC-17(1), AT-4(a), CM-3(f), CM-6(d), CM-11(c
 MA-2(b), MA-3(a), MA-4(a), PE-3(d), PE-6, PE-14(b), PE-16, PS-7(e), SA-9(c), SC-7(a),
 SC-7(24)(b), SC-18(b) and SI-4. <Cite page={83} to={84} section="CA-7a" />
 
+<Plain>Continuous monitoring here is a named list rather than a tool. You need a plan for the individual system that follows the agency wide one, and then you have to watch all twenty of those items, each one borrowed from a different control family.</Plain>
+
 <Callout type="trap" title="Nine of the twenty metrics are not log data">
 Training records (AT-4(a)), controlled maintenance (MA-2(b)), maintenance tools (MA-3(a)),
 nonlocal maintenance (MA-4(a)), physical access control and monitoring (PE-3(d), PE-6),
@@ -157,6 +173,8 @@ and any controls impacted by evolving threats **at least once every three years*
 a control assessment report, and provide the results to the individual who executed the CJIS
 User Agreement or is in contract with the FBI. <Cite page={77} section="CA-2" />
 
+<Plain>In order: pick who assesses, write the assessment plan, get that plan approved before any assessing starts, assess at least once every three years, write up the results, and send them to whoever signed the CJIS User Agreement or holds the contract with the FBI.</Plain>
+
 <Callout type="trap" title="An external audit does not discharge CA-2">
 The discussion is explicit: external audits, including audits by external entities such as
 regulatory agencies, are **outside of the scope of CA-2**. <Cite page={78} />
@@ -172,6 +190,8 @@ authorizing official **for common controls available for inheritance** is the CS
 or IA Official. Before operations commence, the system's authorizing official accepts the
 inherited common controls and authorizes the system to operate, and authorizations are
 updated at least every three years. <Cite page={82} section="CA-6" />
+
+<Plain>Common controls available for inheritance are the ones a system takes from somewhere else instead of building its own, and for those the approver is the CSO, SIB Chief, or IA Official. The system cannot start operating until its own authorizing official has accepted those inherited controls and authorized the system.</Plain>
 
 <ControlId id="CA-5" /> is the lightest control in the family on paper and the heaviest in
 cadence: develop a plan of action and milestones for weaknesses or deficiencies found during

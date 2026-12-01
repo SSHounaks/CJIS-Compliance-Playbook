@@ -6,7 +6,9 @@ interface Props {
   id: string;
   title: string;
   summary: string;
-  order: number;
+  /** The document's own reference, e.g. §4 or AC. Shown instead of a module
+   *  number, so the register and the navigation rail agree. */
+  ref: string;
   family?: string;
   enforcement: string;
   readingMinutes: number;
@@ -14,8 +16,10 @@ interface Props {
   draft?: boolean;
 }
 
-const { id, title, summary, order, family, enforcement, readingMinutes, pdfPages, draft } =
+const { id, title, summary, ref, family, enforcement, readingMinutes, pdfPages, draft } =
   Astro.props;
+// A family module's ref is its code, already shown beside the title.
+const showRef = !family;
 ---
 
 {/* A ruled register row, not a card. DESIGN.md §8. */}
@@ -24,17 +28,12 @@ const { id, title, summary, order, family, enforcement, readingMinutes, pdfPages
     href={href(`/modules/${id}`)}
     class="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-3 gap-y-1 py-4 no-underline transition-colors hover:bg-[var(--surface-raised)] sm:grid-cols-[2.5rem_1fr_auto] sm:px-2"
   >
-    <span class="font-mono text-[0.78rem] tabular-nums text-[var(--text-subtlest)]">
-      {String(order).padStart(2, '0')}
+    <span class="font-mono text-[0.78rem] tabular-nums text-[var(--accent)]">
+      {showRef ? `§${ref}` : ref}
     </span>
 
     <div class="min-w-0">
       <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-        {
-          family && (
-            <span class="font-mono text-[0.78rem] font-medium text-[var(--accent)]">{family}</span>
-          )
-        }
         <h3
           class="font-serif text-[1.02rem] leading-snug font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--accent)]"
         >

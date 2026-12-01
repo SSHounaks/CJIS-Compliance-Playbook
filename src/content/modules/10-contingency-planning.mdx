@@ -13,6 +13,18 @@ pdfPages: { start: 101, end: 112 }
 covers: ['CP-1', 'CP-2', 'CP-3', 'CP-4', 'CP-6', 'CP-7', 'CP-8', 'CP-9', 'CP-10']
 enforcement: 'p2'
 readingMinutes: 11
+plainSummary: >-
+  Contingency planning is about what you do when a system goes down: who does what, where the
+  backups are, and how you get running again. None of these nine controls can be used against
+  you at an audit today, and a system designed now will be assessed against them from October
+  2027. Only two deadlines are fixed in the text: essential functions have to be planned to
+  resume within twenty-four hours of the contingency plan being activated, and anyone given a
+  contingency role is trained within thirty days. Every other clock is one you set yourself
+  in your own plan, and an assessor will hold you to the number you wrote, so a vague plan is
+  unmeasurable and an ambitious one makes you fail against your own document. Filing the
+  whole family under 2027 is the trap: a tape or snapshot holding criminal justice
+  information is still media holding that information, and the media protection and
+  cryptography controls that reach it are in force now.
 objectives:
   - State how many CP controls bind today, how many sit in the zero-cycle, and when that changes.
   - Name the only two fixed deadlines the family states, and say what each clock starts on.
@@ -24,6 +36,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Contingency Planning is the family where the enforcement calendar does the most damage to
 clear thinking, because none of it is sanctionable yet and almost all of it is expensive.
@@ -69,6 +82,8 @@ compromise or failure, addresses eventual full system restoration without deteri
 the controls originally planned and implemented, addresses the sharing of contingency
 information, and is reviewed and approved by the agency head or their designee.
 <Cite page={102} section="CP-2" />
+
+<Plain>The plan has to name the functions the agency cannot operate without, say how quickly and in what order they come back, and name the actual people responsible along with how to reach them. The agency head, or someone they appoint, reviews and approves it.</Plain>
 
 Around that sit the operational clauses: distribute the plan to personnel with contingency
 planning **or incident response** duties, coordinate contingency planning with incident
@@ -175,6 +190,8 @@ requested under enhancement (1), is an FCC programme managed by the Department o
 Security and **requires federal sponsorship to enroll**, so it is not something an agency
 simply turns on. <Cite page={109} section="CP-8(1)" />
 
+<Plain>A standby site with one data or voice circuit still has a single thing that can fail and take everything with it, which is what enhancement (2) exists to catch. Priority of service from the carrier, enhancement (1), is not something you switch on yourself: enrolling needs a federal sponsor.</Plain>
+
 ## The backups are zero-cycle; the data inside them is not
 
 <Callout type="trap" title="CP-9 being unenforceable does not make backup media unregulated">
@@ -204,6 +221,8 @@ capability, re-establishing continuous monitoring, and system reauthorization if
 <Cite page={111} section="CP-10" /> Its single enhancement, (2), requires transaction
 recovery for transaction-based systems such as database management systems, via rollback or
 journaling. <Cite page={112} section="CP-10(2)" />
+
+<Plain>Reconstitution is the tidying up after recovery: turn off the temporary workarounds used during the outage, check the real system is fully back, start continuous monitoring again, and get the system reauthorized if that is required.</Plain>
 
 ## The gaps in the numbering are deliberate
 

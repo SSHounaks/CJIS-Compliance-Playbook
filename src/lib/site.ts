@@ -1,6 +1,6 @@
 export const SITE = {
   title: 'CJIS Compliance Playbook',
-  tagline: 'A working reader for the FBI CJIS Security Policy v6.1',
+  tagline: 'Of 182 controls in the FBI CJIS Security Policy v6.1, 75 are enforceable today. Learn which, and why.',
   policy: {
     name: 'Criminal Justice Information Services (CJIS) Security Policy',
     version: '6.1',
@@ -96,6 +96,16 @@ export const ENFORCEMENT: Record<
     short: 'Advisory',
     detail: 'Guidance, not a requirement. Appendix G.',
     tone: 'advisory',
+  },
+  definitional: {
+    label: 'Definitional',
+    plain: 'Sets what words mean',
+    short: 'Definitional',
+    // Appendix A states no requirements, but it fixes the meaning of terms the
+    // requirements are written in, so it binds indirectly. Neither "in force"
+    // nor "advisory" is honest about that.
+    detail: 'States no requirement of its own, but fixes the meaning of terms every requirement uses.',
+    tone: 'neutral',
   },
   mixed: {
     label: 'Mixed',

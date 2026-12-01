@@ -1,0 +1,52 @@
+---
+import { pdfRef } from '@/lib/site';
+import locator from '@/data/locator.json';
+
+interface Props {
+  /** Prose that may contain section marks or control ids. */
+  text: string;
+}
+
+const { text } = Astro.props;
+
+const norm = (s: string) => s.toLowerCase().replace(/[§\s]/g, '');
+const known = new Map(locator.entries.map((e) => [norm(e.ref), e]));
+
+/**
+ * Link section marks and control ids wherever they appear in plain strings.
+ *
+ * Frontmatter is a string, not markdown, so the objectives list rendered its
+ * 70 references as dead text while the same references in the body were links.
+ */
+const TOKEN = /(§\d+(?:\.\d+)*|\b[A-Z]{2}-\d+(?:\([0-9a-z]+\))?)/g;
+
+type Part = { t: 'text'; v: string } | { t: 'ref'; v: string; page: number; label: string };
+
+const parts: Part[] = [];
+let last = 0;
+for (const m of text.matchAll(TOKEN)) {
+  const raw = m[0];
+  const hit = known.get(norm(raw.replace(/\([0-9a-z]+\)$/, '')));
+  if (!hit) continue;
+  if (m.index > last) parts.push({ t: 'text', v: text.slice(last, m.index) });
+  parts.push({ t: 'ref', v: raw, page: hit.page, label: hit.label });
+  last = m.index + raw.length;
+}
+if (last < text.length) parts.push({ t: 'text', v: text.slice(last) });
+---
+
+{
+  parts.map((p) =>
+    p.t === 'text' ? (
+      p.v
+    ) : (
+      <a
+        href={pdfRef(p.v.replace(/\([0-9a-z]+\)$/, ''))}
+        class="font-mono text-[0.9em] font-medium whitespace-nowrap text-[var(--accent)] no-underline tabular-nums hover:underline"
+        title={`${p.label}. Open the source document at page ${p.page}.`}
+      >
+        {p.v}
+      </a>
+    ),
+  )
+}

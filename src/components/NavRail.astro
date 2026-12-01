@@ -3,9 +3,7 @@ import { href } from '@/lib/site';
 import { getOutline } from '@/lib/nav';
 
 interface Props {
-  /** Module id of the page currently being viewed, when on a module. */
   currentModule?: string;
-  /** Top-level path for non-module pages, e.g. '/reference'. */
   currentPath?: string;
 }
 
@@ -15,30 +13,42 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const here = Astro.url.pathname.replace(/\/$/, '');
 
 const topLinks = [
-  { label: 'Overview', path: '/' },
-  { label: 'Reference', path: '/reference' },
-  { label: 'Source document', path: '/source' },
+  { label: 'Overview', path: '/', badge: null },
+  { label: 'Reference', path: '/reference', badge: null },
+  { label: 'Source document', path: '/source', badge: null },
   { label: 'Review', path: '/review', badge: 'due' },
 ];
 
 const isTopActive = (p: string) =>
   currentPath ? currentPath === p : here === `${base}${p}` || (p === '/' && here === base);
+
+/**
+ * "How to read the policy" is the one module that is genuinely prerequisite:
+ * §1.4's priority system decides what every later control means. It was buried
+ * as the first row of Policy shell, so it gets its own slot above everything.
+ */
+const startHere = groups.flatMap((g) => g.items).find((i) => i.ref === '1');
+const rest = groups.map((g) => ({
+  ...g,
+  items: g.items.filter((i) => i.ref !== '1'),
+}));
+
+/** Open the group containing the current page; collapse the others. */
+function groupHasCurrent(items: { moduleId?: string }[]): boolean {
+  return currentModule !== undefined && items.some((i) => i.moduleId === currentModule);
+}
 ---
 
-<nav class="flex flex-col gap-6 text-[var(--text-subtle)]" aria-label="Document">
+<nav class="flex flex-col gap-5 text-[var(--text-subtle)]" aria-label="Document">
   <ul class="flex flex-col gap-px">
     {
       topLinks.map((l) => (
         <li>
           <a
             href={href(l.path)}
+            data-nav-path={l.path}
             aria-current={isTopActive(l.path) ? 'page' : undefined}
-            class:list={[
-              'flex items-center gap-2 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[0.85rem] no-underline transition-colors',
-              isTopActive(l.path)
-                ? 'bg-[var(--surface-raised)] font-medium text-[var(--text)]'
-                : 'hover:bg-[var(--surface-raised)] hover:text-[var(--text)]',
-            ]}
+            class="flex items-center gap-2 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[0.85rem] no-underline transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)]"
           >
             <span>{l.label}</span>
             {l.badge === 'due' && (
@@ -55,22 +65,49 @@ const isTopActive = (p: string) =>
   </ul>
 
   {
-    groups.map((group) => (
-      <section>
-        <h2 class="eyebrow mb-1.5 px-2.5">{group.group}</h2>
-        <ul class="flex flex-col gap-px">
-          {group.items.map((item) => {
-            const active = item.moduleId !== undefined && item.moduleId === currentModule;
-            const written = item.moduleId !== undefined;
+    startHere?.moduleId && (
+      <a
+        href={href(`/modules/${startHere.moduleId}`)}
+        data-nav-module={startHere.moduleId}
+        aria-current={startHere.moduleId === currentModule ? 'page' : undefined}
+        class="flex flex-col gap-0.5 rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-wash)] px-3 py-2 no-underline transition-colors hover:border-[var(--accent)]"
+      >
+        <span class="eyebrow text-[var(--accent)]">Start here</span>
+        <span class="text-[0.85rem] leading-snug font-medium text-[var(--text)]">
+          How to read the policy
+        </span>
+      </a>
+    )
+  }
 
+  {
+    rest.map((group) => (
+      <details class="group/nav" open={groupHasCurrent(group.items)} data-nav-group>
+        <summary class="eyebrow flex cursor-pointer list-none items-center gap-1.5 px-2.5 py-1 marker:content-none hover:text-[var(--text-subtle)]">
+          <svg
+            class="h-2.5 w-2.5 shrink-0 transition-transform group-open/nav:rotate-90"
+            viewBox="0 0 10 10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m3.5 1.5 4 3.5-4 3.5" />
+          </svg>
+          <span>{group.group}</span>
+          <span class="ml-auto font-mono text-[0.68rem] tabular-nums opacity-70">
+            {group.items.filter((i) => i.moduleId).length}/{group.items.length}
+          </span>
+        </summary>
+
+        <ul class="mt-0.5 flex flex-col gap-px">
+          {group.items.map((item) => {
+            const written = item.moduleId !== undefined;
             const inner = (
               <>
-                <span
-                  class:list={[
-                    'w-[2.6rem] shrink-0 self-start pt-px font-mono text-[0.7rem] tabular-nums',
-                    active ? 'text-[var(--accent)]' : 'text-[var(--text-subtlest)]',
-                  ]}
-                >
+                <span class="w-[2.6rem] shrink-0 self-start pt-px font-mono text-[0.7rem] tabular-nums">
                   {item.ref}
                 </span>
                 <span class="min-w-0 flex-1 leading-snug">{item.label}</span>
@@ -90,13 +127,9 @@ const isTopActive = (p: string) =>
                 {written ? (
                   <a
                     href={href(`/modules/${item.moduleId}`)}
-                    aria-current={active ? 'page' : undefined}
-                    class:list={[
-                      'flex items-start gap-2 border-l-2 py-1.5 pr-2 pl-2 text-[0.82rem] no-underline transition-colors',
-                      active
-                        ? 'border-[var(--accent)] bg-[var(--surface-raised)] font-medium text-[var(--text)]'
-                        : 'border-transparent hover:border-[var(--border-strong)] hover:bg-[var(--surface-raised)] hover:text-[var(--text)]',
-                    ]}
+                    data-nav-module={item.moduleId}
+                    aria-current={item.moduleId === currentModule ? 'page' : undefined}
+                    class="flex items-start gap-2 border-l-2 border-transparent py-1.5 pr-2 pl-2 text-[0.82rem] no-underline transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-raised)] hover:text-[var(--text)]"
                   >
                     {inner}
                   </a>
@@ -112,7 +145,7 @@ const isTopActive = (p: string) =>
             );
           })}
         </ul>
-      </section>
+      </details>
     ))
   }
 </nav>
@@ -120,10 +153,14 @@ const isTopActive = (p: string) =>
 <script>
   import { load, dueCount } from '@/lib/srs';
 
-  /**
-   * Fill the due badge from localStorage. Server-rendered as empty and hidden,
-   * because the count is per browser and the page is static.
-   */
+  const ACTIVE = [
+    'border-[var(--accent)]!',
+    'bg-[var(--surface-raised)]',
+    'font-medium',
+    'text-[var(--text)]',
+  ];
+  const ACTIVE_TOP = ['bg-[var(--surface-raised)]', 'font-medium', 'text-[var(--text)]'];
+
   function paintDue(): void {
     const n = dueCount(load(), Date.now());
     for (const el of document.querySelectorAll<HTMLElement>('[data-due-badge]')) {
@@ -132,6 +169,46 @@ const isTopActive = (p: string) =>
     }
   }
 
-  paintDue();
-  document.addEventListener('astro:page-load', paintDue);
+  /**
+   * The rail is persisted across view transitions, so its server-rendered
+   * active state is stale after a navigation. Recompute it from the URL.
+   */
+  function paintActive(): void {
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    const path = window.location.pathname.replace(/\/$/, '');
+    const moduleId = path.startsWith(`${base}/modules/`)
+      ? path.slice(`${base}/modules/`.length)
+      : null;
+
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-nav-module]')) {
+      const on = a.dataset.navModule === moduleId;
+      a.classList.toggle('aria-current-page', on);
+      on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      a.classList.remove(...ACTIVE);
+      if (on) a.classList.add(...ACTIVE);
+    }
+
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-nav-path]')) {
+      const target = `${base}${a.dataset.navPath}`.replace(/\/$/, '');
+      const on = path === target || (a.dataset.navPath === '/' && path === base);
+      on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      a.classList.remove(...ACTIVE_TOP);
+      if (on) a.classList.add(...ACTIVE_TOP);
+    }
+
+    // Open the group holding the current page, leaving any the reader opened
+    // themselves alone.
+    if (!moduleId) return;
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('[data-nav-group]')) {
+      if (d.querySelector(`[data-nav-module="${CSS.escape(moduleId)}"]`)) d.open = true;
+    }
+  }
+
+  function wire(): void {
+    paintDue();
+    paintActive();
+  }
+
+  wire();
+  document.addEventListener('astro:page-load', wire);
 </script>

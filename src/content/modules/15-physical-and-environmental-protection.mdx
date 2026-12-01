@@ -13,6 +13,15 @@ pdfPages: { start: 207, end: 216 }
 covers: ['PE-1', 'PE-2', 'PE-3', 'PE-4', 'PE-5', 'PE-6', 'PE-8', 'PE-9', 'PE-10', 'PE-11', 'PE-12', 'PE-13', 'PE-14', 'PE-15', 'PE-16', 'PE-17']
 enforcement: 'mixed'
 readingMinutes: 12
+plainSummary: >-
+  This family is about the building and the room: who gets in, who gets escorted, where
+  screens and printers face, and whether the wiring closet is locked. Six of the sixteen
+  controls can be penalised at an audit today, and they are the ones about people, doors,
+  screens, cabling and home working, not the ones about power and fire. The power, lighting,
+  fire and water controls are deferred to 2027-10-01, and the policy applies them only to
+  data centers, so an agency without one has nothing to build there. If a place cannot meet
+  the physical access rules the policy does not excuse it, it sends you to the alternate work
+  site control, which is why an undocumented home office is already a finding.
 objectives:
   - State how many PE controls are sanctionable today, and why none of them is in force on priority grounds.
   - Name the seven controls the policy limits to data centers, and quote the Note that does it.
@@ -24,6 +33,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Two things in this family get inverted almost every time. The first is which half is
 enforceable: agencies budget for the uninterruptible power supply and the fire panel, both
@@ -101,6 +111,9 @@ an independent energy source, HVAC at manufacturer-recommended levels monitored
 continuously, and master shutoff or isolation valves for water that are accessible, working
 and known to key personnel. <Cite page={212} to={215} />
 
+<Plain>If your agency has no data center, there is nothing to build here at all. If it has
+one, those seven arrive together and sanctions for them start 2027-10-01.</Plain>
+
 <Callout type="trap" title="Do not decide for yourself what a data center is">
 The Note does not define the term. It defers to Appendix A, and the scoping decision for
 every one of those seven controls rests on that definition. A server room, a wiring closet
@@ -153,6 +166,11 @@ combinations and other physical access devices; inventory all agency-issued phys
 devices annually; and change combinations and keys when keys are lost, combinations are
 compromised, or the individuals holding them are transferred or terminated. <Cite page={209} />
 
+<Plain>In practice: check the person is authorised before letting them in, keep a log of who
+came in, lock the doors and the place the keys live, escort every visitor, count the keys and
+badges you have issued once a year, and change locks and combinations when a key goes missing
+or a key holder moves on.</Plain>
+
 Then clause h, one sentence long: "If the above conditions cannot be met refer to the
 requirements listed in PE-17." <Cite page={209} />
 
@@ -175,6 +193,11 @@ to reach information security and privacy personnel in case of incidents. <Cite 
 Determining and documenting every alternate facility or location allowed for use is clause
 a, which means an undocumented home office is already a finding.
 </Callout>
+
+<Plain>A detective working a case file at the kitchen table is inside this control. The room
+or container gets locked when nobody is there, the screen and the papers are kept out of
+other people's view, the data is encrypted, and the agency has to have written down in
+advance that working from that location is allowed.</Plain>
 
 ## Annual, quarterly, and one year
 

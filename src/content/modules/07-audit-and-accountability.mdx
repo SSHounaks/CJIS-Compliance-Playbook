@@ -13,6 +13,16 @@ pdfPages: { start: 66, end: 75 }
 covers: ['AU-1', 'AU-2', 'AU-3', 'AU-4', 'AU-5', 'AU-6', 'AU-7', 'AU-8', 'AU-9', 'AU-11', 'AU-12']
 enforcement: 'mixed'
 readingMinutes: 11
+plainSummary: >-
+  This family is about keeping a record of who did what on a system, and being able to prove
+  it afterwards, which takes more than owning a log collector. The policy fixes what has to
+  be inside each record, who is allowed near it, how fast you react when the logging itself
+  breaks, how often a person reads the output, and how long it is kept. Four numbers are the
+  ones an assessor can measure you against: alert within one hour of a logging failure,
+  review the records weekly, stamp the time to hundredths of a second, and keep the records
+  for a minimum of one year. Seven of the twelve rows here can already be used against you at
+  an audit. Without the records there is no way to show afterwards who looked at a criminal
+  history record, or who switched the logging off.
 objectives:
   - Name which AU rows are sanctionable today and which sit in the zero-cycle, and explain why the priority number does not tell you.
   - 'Recite the four measurable numbers AU sets: one hour, weekly, hundredths of a second, one year.'
@@ -24,6 +34,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 The fastest way to fail on this family is to point at a log aggregator and call it done.
 AU does not ask whether you collect logs. It fixes what has to be inside a record, who is
@@ -100,6 +111,8 @@ and operational transactions, with NCIC and III given as the examples. AU-2b the
 that logging function to be coordinated with the other organizational entities that need
 audit-related information. <Cite page={67} section="AU-2" />
 
+<Plain>AU-2a asks what your system is able to log. AU-2c, below, fixes what it must actually log, so a list of what the product could capture is not evidence that the capture is switched on.</Plain>
+
 **AU-2c is the specified list**, and it is the part an assessor will read to you.
 
 <Callout type="source" title="AU-2c, with its sub-items condensed">
@@ -138,6 +151,8 @@ generated for. <Cite page={75} />
 of event occurred, when it occurred, where it occurred, the source of the event, the outcome
 of the event, and the identity of any individuals, subjects, or objects/entities associated
 with it.** <Cite page={68} section="AU-3" />
+
+<Plain>Every record has to answer six questions: what happened, when it happened, where it happened, what the event came from, how it turned out, and who or what was involved.</Plain>
 
 <ControlId id="AU-3" />(1) adds session, connection, transaction and activity duration;
 source and destination addresses; the object or filename involved; and bytes sent and
@@ -211,6 +226,8 @@ responsibilities, and system/network administrators. <Cite page={74} section="AU
 The reason is stated plainly: privileged users who are *also the subject of an audit* can
 affect the reliability of audit information by inhibiting audit activities or modifying
 records. Administrative privilege and audit privilege are meant to be two different things.
+
+<Plain>Only three groups may manage the logging itself: audit staff, security and privacy staff, and system or network administrators. The point is that a person being audited should not be able to switch off the record of their own actions.</Plain>
 
 ## Generation, reduction, and the policy itself
 

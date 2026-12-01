@@ -13,6 +13,14 @@ pdfPages: { start: 113, end: 187 }
 covers: ['IA-1', 'IA-2', 'IA-3', 'IA-4', 'IA-5', 'IA-6', 'IA-7', 'IA-8', 'IA-11', 'IA-12']
 enforcement: 'mixed'
 readingMinutes: 15
+plainSummary: >-
+  This family is about proving who you are before a system lets you in, and about how
+  passwords, cards and codes are handed out, stored and replaced. Four of its ten controls
+  are sanctionable today, which means an agency can be penalised now for failing them. A
+  password on its own is not enough: privileged and ordinary accounts alike need a second
+  factor, whether the person signs in at the desk, over the network, or from somewhere else.
+  Put multi-factor sign-in on the remote connection only and leave the console on a password,
+  and you have already failed a rule that binds today.
 objectives:
   - Name the four IA controls in force today and the six that sit in the zero-cycle.
   - Explain why a Priority 3 marking can still be sanctionable.
@@ -25,6 +33,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 This is the longest family in the policy, pages 113 to 187, and its shape misleads in both
 directions. More than half of it is a single control, <ControlId id="IA-5" />, which is
@@ -84,6 +93,10 @@ A servicing agency may run inquiries on behalf of another agency under the reque
 agency's ORI, or under its own if the means and procedures provide an audit trail for the
 current specified retention period. An agency holding a limited access ORI shall not use
 another agency's full access ORI <Cite page={113} />.
+
+<Plain>Every transaction sent to a CJIS system, a search for example, has to carry the code
+of the agency it is really for, so the system knows who asked and how much that agency is
+allowed to see. An agency with a limited code cannot borrow a fuller one to see more.</Plain>
 
 <Callout type="trap" title="'Will be modernized' is not a deferral">
 That requirement carries a note saying it will be included in AC-3 Access Enforcement when
@@ -147,6 +160,10 @@ this control and reading forty pages:
 | n | Authenticator binding <Cite page={129} /> |
 | o | Session management <Cite page={133} /> |
 
+<Plain>IA-5 is long because a national standard for digital identity was written into the
+policy whole. The letters are the index: find the one that matches your question and you are
+reading a few pages instead of forty.</Plain>
+
 ### Figures an assessor will ask for
 
 - Reauthenticate at least once per 12 hours during an extended usage session, and again
@@ -169,6 +186,11 @@ this control and reading forty pages:
   meaningful notice of the risk, address it in the risk assessment, and hold a migration
   plan <Cite page={150} to={151} />.
 
+<Plain>A one-time code sent by text message or phone call is still allowed, but only on
+conditions: the provider has to offer a way that does not use them, warn people about the
+risk, write it into the risk assessment, and hold a plan to move off them. Codes sent by email or by internet calling
+are not allowed at all, because neither proves the person is holding a particular device.</Plain>
+
 <Callout type="trap" title="Two failed-attempt limits, and the smaller one governs passwords">
 IA-5 l (4) says that where a given authenticator's description does not specify otherwise,
 the verifier shall limit consecutive failed authentication attempts on a single account to
@@ -190,6 +212,10 @@ construction to an accepted trust anchor **and a local cache of revocation data*
 <Cite page={159} />. The stated reason is availability: without the cache, a system that
 cannot reach the network or an OCSP responder may admit users whose certificates have been
 revoked.
+
+<Plain>A certificate counts only if the system can trace it back to an issuer it already
+trusts. The stored copy of the cancelled list matters because a system that cannot reach the
+network would otherwise still let in someone whose certificate was withdrawn.</Plain>
 
 IA-5 (6) requires authenticators to be protected commensurate with the security category
 of the information they unlock, and where categories are mixed without reliable physical or

@@ -1,0 +1,233 @@
+{
+  "module": "24-appendix-a-terms",
+  "title": "Quiz: Appendix A, terms and definitions",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A state tax authority runs a fraud unit that makes arrests under a statute, but the unit accounts for a small fraction of the authority's annual budget. Under Appendix A, is the authority a Criminal Justice Agency?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because it performs the administration of criminal justice pursuant to a statute."
+        },
+        {
+          "id": "b",
+          "text": "No, because the definition also requires a substantial part of the annual budget to be allocated to the administration of criminal justice."
+        },
+        {
+          "id": "c",
+          "text": "Yes, because any governmental agency whose staff can make arrests is a CJA."
+        },
+        {
+          "id": "d",
+          "text": "No, because only courts and police departments can be CJAs."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The CJA entry is a conjunction: performance of the administration of criminal justice pursuant to a statute or executive order AND allocation of a substantial part of the annual budget to it. Option (a) is tempting because it satisfies the first element and most readers stop reading at the comma. Option (c) generalises from arrest powers, which the definition never mentions. Option (d) is wrong in the other direction: the definition covers any governmental agency or subunit that meets both elements, and names State and federal Inspectors General Offices as included.",
+      "citation": "p. 300"
+    },
+    {
+      "id": "q2",
+      "prompt": "A state's central IT organization administers the servers a state law enforcement agency uses for CJI. How does Appendix A classify it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Criminal Justice Agency, because it handles CJI daily."
+        },
+        {
+          "id": "b",
+          "text": "A Contractor, because it performs functions for another agency."
+        },
+        {
+          "id": "c",
+          "text": "NCJA (Government), because its charter does not include responsibility to administer criminal justice."
+        },
+        {
+          "id": "d",
+          "text": "NCJA (Public), because it is funded publicly."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "This is the policy's own worked example for NCJA (Government). The subcategories turn on the agency's charter, not on what data passes through it, which is why (a) fails: processing CJI never converts an agency into a CJA. Option (b) is tempting because the arrangement looks like outsourcing, but the Contractor entry describes a private business, agency or individual, and the Contracting Government Agency entry puts the government party on the other side of an agreement with a private contractor. Option (d) confuses the Public and Government subcategories; the policy's illustration of NCJA (Public) is a county school board using CHRI in hiring.",
+      "citation": "p. 307"
+    },
+    {
+      "id": "q3",
+      "prompt": "A police department runs record checks on Neighborhood Watch volunteers and shares the outcomes with the program's civilian organiser. What changes?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. Crime prevention programs are listed inside the administration of criminal justice."
+        },
+        {
+          "id": "b",
+          "text": "The activity no longer meets the definition of administration of criminal justice, because the condition requires that results not be disseminated outside the law enforcement agency."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, as long as the organiser signs a user agreement."
+        },
+        {
+          "id": "d",
+          "text": "It becomes a secondary dissemination, which is the only consequence."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Crime prevention programs are inside the term only on a two-part condition: access limited to law enforcement agencies for law enforcement programs, and the results not disseminated outside the law enforcement agency. Option (a) quotes the inclusion and drops the condition, which is the most common way this entry is misread. Option (c) invents a cure the definition does not offer. Option (d) names a real term but the wrong one; secondary dissemination concerns a releasing agency and a recipient agency not covered by a prior agreement, and in any case it would not repair the failed condition.",
+      "citation": "p. 296"
+    },
+    {
+      "id": "q4",
+      "prompt": "Which statement matches Appendix A's definition of Authorized Recipient?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Any agency named in a current information exchange agreement with the releasing agency."
+        },
+        {
+          "id": "b",
+          "text": "Any criminal justice agency that requests the record for an investigation."
+        },
+        {
+          "id": "c",
+          "text": "An agency or entity authorized by federal statute or executive order, or by state statute approved by the United States Attorney General, to receive CHRI."
+        },
+        {
+          "id": "d",
+          "text": "Any entity the CJIS Systems Officer has approved in writing."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "All three branches of the definition rest on a statute or an executive order, with the third adding the Attorney General's approval of a state statute. Option (a) is tempting because agreements are how recipients are identified in practice, but an agreement records a relationship and does not create the status; it is the absence of one that defines secondary dissemination. Option (b) assumes membership in the criminal justice community is self-authorising. Option (d) borrows a real role, the CSO, who has discretion elsewhere in the policy but is not the source of Authorized Recipient status here.",
+      "citation": "p. 297"
+    },
+    {
+      "id": "q5",
+      "prompt": "Which of these are consistent with Appendix A's treatment of escorts? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "A camera system covering the whole server room satisfies the requirement for an escort."
+        },
+        {
+          "id": "b",
+          "text": "An escort must be authorized personnel, which means vetted through a national fingerprint-based record check and granted access to CJI."
+        },
+        {
+          "id": "c",
+          "text": "A virtual escort must be able to end the remote maintenance session at any time deemed necessary."
+        },
+        {
+          "id": "d",
+          "text": "A physical escort accompanies the visitor at all times while within the physically secure location."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "Options (b), (c) and (d) are the three load-bearing parts of the pair of entries. Option (a) is the one the appendix rules out by name: the use of cameras or other electronic means to monitor a physically secure location does not constitute an escort. It is tempting because the virtual escort entry does allow monitoring, so the two get merged, but a virtual escort is about a remote maintenance session and its test is the power to terminate the session, not the act of watching.",
+      "citation": "pp. 302-312"
+    },
+    {
+      "id": "q6",
+      "prompt": "An employee's personally owned phone is enrolled in the agency's central management so it can be secured for access to CJI. Which description fits Appendix A?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agency issued, because the agency now controls it."
+        },
+        {
+          "id": "b",
+          "text": "Agency controlled, since that term expressly covers BYOD as well as agency issued devices."
+        },
+        {
+          "id": "c",
+          "text": "Neither, because personally owned devices fall outside both definitions."
+        },
+        {
+          "id": "d",
+          "text": "Both, because central management makes the two terms equivalent."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Agency Controlled Mobile Device says the device can be agency issued or BYOD, while Agency Issued Mobile Device says the device is owned by the agency and is not BYOD. Option (a) treats control as a proxy for ownership and so reads a requirement addressed to issued devices as reaching this phone. Option (c) is the mirror error and would put an enrolled personal phone outside controls written for agency controlled devices. Option (d) collapses two entries the appendix deliberately separates on the ownership axis.",
+      "citation": "p. 296"
+    },
+    {
+      "id": "q7",
+      "prompt": "A patrol vehicle is used for criminal justice activities and, while in operation, can meet PE-3 Physical Access Control. Under Appendix A, what is it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A criminal justice conveyance, which the definition of physically secure location includes."
+        },
+        {
+          "id": "b",
+          "text": "An exception to the physically secure location requirement, granted for vehicles."
+        },
+        {
+          "id": "c",
+          "text": "A physically secure location only while parked inside an agency facility."
+        },
+        {
+          "id": "d",
+          "text": "A controlled area, as defined in Appendix A."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Physically Secure Location names a facility, a criminal justice conveyance, or an area or room within a facility, and the conveyance entry defines the vehicle by its capability to comply with PE-3 during operational periods. Option (b) is tempting because treating vehicles as a carve-out is the usual shorthand, but the conveyance is inside the definition rather than excused from it. Option (c) adds a condition the entry does not state. Option (d) names a term Appendix A does not define at all, so nothing in this appendix fixes its meaning.",
+      "citation": "p. 309"
+    },
+    {
+      "id": "q8",
+      "prompt": "A set of fingerprint records held by an agency contains nothing indicating the individuals' involvement with the criminal justice system. How does Appendix A treat them?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "As CHRI, because fingerprints are collected by criminal justice agencies."
+        },
+        {
+          "id": "b",
+          "text": "As outside the CHRI definition, which excludes identification information such as fingerprint records that do not indicate involvement with the criminal justice system."
+        },
+        {
+          "id": "c",
+          "text": "As outside CJI entirely, since the CHRI definition excludes them."
+        },
+        {
+          "id": "d",
+          "text": "As CHRI, because the definition covers any record arising from an arrest process."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The CHRI entry ends with an express carve-out for identification information such as fingerprint records where the information does not indicate involvement with the criminal justice system. Option (a) reasons from who collected the data rather than from what the record shows. Option (c) is the overcorrection worth watching: fingerprints are biometric data and biometric data is CJI, so falling outside CHRI does not put them outside protection. Option (d) states a rule the definition does not contain.",
+      "citation": "pp. 299-300"
+    }
+  ]
+}

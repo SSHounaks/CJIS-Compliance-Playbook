@@ -13,6 +13,14 @@ pdfPages: { start: 196, end: 200 }
 covers: ['MA-1', 'MA-2', 'MA-3', 'MA-4', 'MA-5', 'MA-6']
 enforcement: 'p2'
 readingMinutes: 9
+plainSummary: >-
+  Maintenance is about who is allowed to touch your equipment, with which tools, from where,
+  and what is left on a machine when it leaves the building. None of these six rules can be
+  penalised at an audit before 2027-10-01, which is why agencies skip the family. The conduct
+  it describes is already covered by rules in other families that can be penalised now: a
+  vendor on your network, a disk leaving the building, a technician standing over a terminal.
+  So treating the date as permission to do nothing can still cost you at an audit, under
+  those other rules.
 objectives:
   - State how many MA controls bind at audit today and how many sit in the zero-cycle.
   - Name the in-force controls MA cross-references, and explain why maintenance conduct is reachable before 2027 anyway.
@@ -24,6 +32,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Five pages, six controls, and nothing in them is sanctionable today. That fact is the
 reason most agencies skip this family, and it is also the reason skipping it is a mistake.
@@ -85,6 +94,10 @@ calendar reminder satisfies half of it. The incident trigger is event-driven, it
 unauthorised access to the *systems* as well as to CJI itself, and it applies separately to
 the policy and to the procedures.
 
+<Plain>A yearly calendar reminder only covers half of this. Someone getting into a system
+that handles CJI, without permission, makes the review due again straight away, and the
+policy and the step-by-step procedures each have to be looked at, not just one of them.</Plain>
+
 <Callout type="source" title="MA-1, discussion">
 "Simply restating controls does not constitute an organizational policy or procedure."
 <Cite page={196} />
@@ -102,6 +115,10 @@ requirements; approve and monitor all maintenance, on site or remote; require ex
 approval from personnel with information security and privacy responsibilities before
 anything leaves the facility; sanitise equipment before it leaves; check all potentially
 impacted controls afterwards; and record a fixed set of fields. <Cite page={197} />
+
+<Plain>Before a machine leaves the building, two separate things have to happen: someone with
+security responsibility approves it in so many words, and the information on it is
+removed.</Plain>
 
 The record fields in clause (f) are enumerated, so there is nothing to interpret.
 <Cite page={197} />
@@ -195,6 +212,10 @@ employ multi-factor authentication. Strong authenticators include PKI where cert
 are stored on a token protected by a password, passphrase, or biometric."
 <Cite page={199} />
 </Callout>
+
+<Plain>A password typed into a remote session is not strong authentication. The sign-in has
+to be one an eavesdropper cannot capture and replay later, and it has to use a second factor,
+such as a certificate held on a token you unlock.</Plain>
 
 Clause (e), terminating the session and the network connection on completion, is the one
 that shows up in incident reports: the standing vendor VPN opened for one maintenance

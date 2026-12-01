@@ -12,6 +12,15 @@ pdfPages: { start: 31, end: 34 }
 covers: ['4.1', '4.1.1', '4.2.1', '4.2.2', '4.2.3', '4.2.4', '4.2.5', '4.3']
 enforcement: 'existing'
 readingMinutes: 9
+plainSummary: >-
+  This part of the policy says which information is protected and who you may pass it to.
+  Two of the rules turn on what the data arrives with rather than on what it is: a plate or
+  a record number on its own is treated differently from the same number sitting beside a
+  person's name. Criminal history information may be given to another agency on only two
+  grounds, and ten named NCIC files have to be protected to the same standard. One NCIC
+  reply can carry both kinds of record at once, so treating the whole reply as a single
+  thing is how agencies disclose something they should not. Handling it wrongly can lead to
+  services being terminated and to state and federal criminal penalties.
 objectives:
   - Classify a data item as CJI or not, including the two cases that depend on what accompanies it.
   - Name the ten NCIC restricted files and state the standard to which they must be protected.
@@ -23,6 +32,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Two errors in this section are expensive, and neither is a definitional quibble. The first
 is deciding whether something is CJI by looking at the field name: two of the rules in §4.1
@@ -47,6 +57,9 @@ sets housed by the FBI CJIS architecture. <Cite page={31} section="§4.1" />
 
 The definition is written as "including, but not limited to", so the five categories
 describe the architecture rather than closing the set.
+
+<Plain>The five rows describe what the FBI's systems hold. They are not a closed list, so
+data can still be protected without fitting neatly into one of them.</Plain>
 
 <Callout type="trap" title="Classification depends on company, not on field name">
 Two rules in §4.1 are conditional and both get flattened in practice.
@@ -82,6 +95,10 @@ its access, use and dissemination. Title 28, Part 20 of the Code of Federal Regu
 defines CHRI and provides the regulatory guidance for its dissemination, and the III and
 the NCIC are specifically identified in 28 CFR Part 20 and the NCIC Operating Manual as
 associated with CHRI. <Cite page={31} section="§4.1.1" />
+
+<Plain>Criminal history record information is a smaller circle drawn inside criminal
+justice information, and it carries extra rules on top. A separate federal regulation, 28
+CFR Part 20, is what defines it and sets the terms for passing it on.</Plain>
 
 Information obtained from the III is considered CHRI. The III shall be accessed only for an
 authorized purpose, and CHRI shall only be used for an authorized purpose consistent with
@@ -151,6 +168,11 @@ enforcement purposes can be used by authorized criminal justice personnel "only 
 the status of a person or property (i.e., wanted or stolen)". A nominal administrative fee
 may be charged for that service, and non-restricted files information "shall not be
 disseminated commercially". <Cite page={33} section="§4.2.3.2" />
+
+<Plain>For a purpose other than law enforcement, information from these files may only be
+used to confirm a status: that a person is wanted, or that property is stolen. A small
+administrative fee is allowed for that, and passing the information on commercially never
+is.</Plain>
 
 Read the verbs precisely. Bulk requests are *discouraged*, which is not the same as
 prohibited; commercial dissemination is *shall not*, which is. Where no federal, state or

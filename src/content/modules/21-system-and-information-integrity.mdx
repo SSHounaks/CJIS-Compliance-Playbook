@@ -13,6 +13,14 @@ pdfPages: { start: 271, end: 282 }
 covers: ['SI-1', 'SI-2', 'SI-3', 'SI-4', 'SI-5', 'SI-7', 'SI-8', 'SI-10', 'SI-11', 'SI-12', 'SI-16']
 enforcement: 'mixed'
 readingMinutes: 12
+plainSummary: >-
+  This part of the policy is about keeping systems healthy: fixing known flaws, catching
+  malware, watching traffic in and out, and checking that files have not been changed behind
+  your back. Most of the clocks here are set for you rather than left to the agency, so an
+  assessor can test you with simple date arithmetic. Seven of the eleven rows are
+  sanctionable today, meaning an audit can penalise you for them now, and the patch deadlines
+  are 15, 30, 60 and 90 days from the day an update is released. Skip this family and you
+  miss deadlines you never chose, on the one part of the policy that is easiest to measure.
 objectives:
   - Recite the four flaw remediation deadlines in SI-2c and name the event that starts the clock.
   - Say which SI rows bind at audit today and which four sit in the zero-cycle.
@@ -25,6 +33,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 The expensive mistake in this family is treating its numbers as yours to set.
 <ControlId id="SI-2" /> prints four deadlines in the control text (Critical 15 days, High
@@ -33,6 +42,8 @@ The expensive mistake in this family is treating its numbers as yours to set.
 another. All four are `[Priority 1]`, so all four are sanctionable now.
 <Cite page={272} to={278} /> This is the family where the policy stopped saying
 "organization-defined" and started saying how many days.
+
+<Plain>Most security rules ask an agency to pick its own timings. This family prints the numbers instead, and the four controls carrying them can be enforced at an audit right now.</Plain>
 
 ## What binds today
 
@@ -86,6 +97,8 @@ not record this row as a carryover, which is why this site flags it zero-cycle. 
 not agree, so plan against the stricter reading: treat retention, PII minimisation and
 disposal as live obligations, not 2027 work.
 </Callout>
+
+<Plain>The Existing label means the rule carried over from the old policy and binds now, so read it before you read the priority number. A Priority 2, 3 or 4 on its own means the rule is real but not yet enforceable, and that waiting period ends 2027-09-30.</Plain>
 
 ## SI-2: four deadlines and a clock you did not start
 
@@ -155,6 +168,8 @@ written procedure for what happens when the scanner quarantines something operat
 a tuning preference.
 </Callout>
 
+<Plain>A sweep of the disk every night covers only half of this. Files also have to be checked the moment they are downloaded, opened or run, on servers as well as on staff machines.</Plain>
+
 Clause (c)(2) also binds the response path: block or quarantine, take mitigating actions,
 implement incident response procedures when necessary, and send an alert to system or
 network administrators and personnel with information security responsibilities.
@@ -183,6 +198,8 @@ firewall monitoring logs to organizational personnel with information security
 responsibilities **weekly**. <Cite page={275} section="SI-4" /> Having the logs in a console
 those personnel could in principle open is not the same as providing them weekly.
 </Callout>
+
+<Plain>Neither of these is a tooling problem. You need a written legal opinion before you monitor staff traffic, and the logs have to be put in front of your security people every week rather than left somewhere they could look.</Plain>
 
 The three enhancements carry `[Existing] [Priority 1]`, so they are in force on both tests
 at once. <Cite page={276} /> Enhancement (2) requires automated tools and mechanisms

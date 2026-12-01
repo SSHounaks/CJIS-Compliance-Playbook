@@ -349,6 +349,26 @@ What Normal mode may do:
 - Add a plain label beside a status or marking: "Required now" beside "In force".
 - Show the policy's own worked examples.
 - Offer a jargon key for the six words that carry the most weight.
+- Show a **plain summary** above the precise one, and **`<Plain>` glosses** after hard
+  paragraphs.
+
+### The plain layer
+
+Two components, and they are the only place on this site where a part of the policy is
+explained in our words rather than the policy's.
+
+`plainSummary` is a frontmatter field: three to five short sentences saying what this part
+of the document is about, why it matters, and what goes wrong if it is skipped. It renders
+**above** the precise summary in Normal mode, never instead of it.
+
+`<Plain>` is a one or two sentence gloss placed **after** a hard paragraph, never before
+and never replacing it. Use it sparingly. If every paragraph needs one, the paragraph is
+the thing to fix.
+
+Both obey the same rule as everything else here: **simplify the language, never the
+substance.** Do not round a number, soften a deadline, or drop a condition to make a
+sentence read more easily. A plain summary that is easier to read and slightly wrong is
+worse than no plain summary.
 
 What it may not do:
 

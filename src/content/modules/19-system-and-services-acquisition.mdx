@@ -14,6 +14,16 @@ pdfPages: { start: 241, end: 255 }
 covers: ['SA-1', 'SA-2', 'SA-3', 'SA-4', 'SA-5', 'SA-8', 'SA-9', 'SA-10', 'SA-11', 'SA-15', 'SA-22']
 enforcement: 'mixed'
 readingMinutes: 11
+plainSummary: >-
+  This family is about how a system gets funded, specified, bought, built, and then handed to
+  somebody else to run. Only one of its eleven controls can be penalised at an audit today,
+  and it is the one about outside providers: the agreements they sign, your duty to audit
+  every provider at least once every three years, and the rule that a contractor's people are
+  held to the same training and audit standards as the agencies themselves. Nearly all of it
+  is won or lost while the contract is being drafted, because authority over a building
+  you do not own exists only if somebody wrote it into the agreement first. File the whole
+  family under procurement to revisit in 2027 and you have mislaid your vendor oversight
+  along with it.
 objectives:
   - Say how many SA controls bind at audit today, which one it is, and what makes it bind.
   - Name the four agreement instruments SA-9 requires and the party each one covers.
@@ -25,6 +35,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Ten of this family's eleven controls describe how to specify, buy and build a system. One
 describes what happens when somebody else runs it, and that one is the only control here an
@@ -95,6 +106,8 @@ with the CJISSECPOL, and names four instruments to use when applicable. <Cite pa
    ancillary functions for an NCJA are subject to the Compact Council Outsourcing Standard for
    Non-Channeling. <Cite page={250} />
 
+<Plain>Four documents for four kinds of partner: one where another government department runs part of the job for you, one where a private contractor does, and two standards covering firms that work for an agency which is not a criminal justice agency, whether they submit fingerprint-based background checks or do other support work.</Plain>
+
 <Callout type="trap" title="Your contractors inherit your training and audit exposure, and the Addendum is not negotiable">
 The same rider is attached to all three contractor routes: they shall meet **the same training
 and certification criteria** required by governmental agencies performing a similar function,
@@ -144,6 +157,8 @@ with a local, network, or remote connection to an agency information system must
 functions, ports, protocols and other services required for the use of the service.
 <Cite page={251} />
 
+<Plain>Any provider whose system connects to yours at all, locally, over the network or remotely, has to tell you exactly which functions, ports, protocols and other services it needs in order to work.</Plain>
+
 <Callout type="source" title="SA-9, discussion">
 "External system services are provided by an external provider, and the organization has no
 direct control over the implementation of the required controls or the assessment of control
@@ -163,6 +178,8 @@ requirements; requirements for protecting that documentation; a description of t
 environment and of the environment the system is intended to operate in; allocation of
 responsibility for information security, privacy and supply chain risk management; and
 acceptance criteria. <Cite page={243} />
+
+<Plain>All nine belong in the contract itself, either spelled out or by pointing at another document. The time to put them there is while it is being drafted, because nearly every obligation in this family lands in a document signed before the service starts.</Plain>
 
 The functional requirements are derived from the high-level requirements described in
 <ControlId id="SA-2" />, so the two controls run in sequence rather than in parallel, and
@@ -273,6 +290,8 @@ you, your contract language should repeat the policy's wording rather than subst
 longer available from the developer, vendor or manufacturer, or provide alternative sources for
 continued support, and the control names exactly two of those: original manufacturer support, or
 original contracted vendor support. <Cite page={255} />
+
+<Plain>When the maker stops supporting something, you either replace it or keep support coming from one of two named places: the original manufacturer, or the vendor you contracted with in the first place.</Plain>
 
 <Callout type="trap" title="The wider menu is in the discussion, not in the control">
 In-house customized patches, external providers under contract, and open-source value-added

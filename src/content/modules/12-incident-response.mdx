@@ -13,6 +13,15 @@ pdfPages: { start: 188, end: 195 }
 covers: ['IR-1', 'IR-2', 'IR-3', 'IR-4', 'IR-5', 'IR-6', 'IR-7', 'IR-8']
 enforcement: 'mixed'
 readingMinutes: 11
+plainSummary: >-
+  If you think something has gone wrong with a system that holds criminal justice
+  information, you have one hour from noticing to tell your own agency's incident response
+  team. You do not have to be sure first, and the hour runs from the moment someone notices,
+  not from the moment the checking is finished. The agency then reports onward to the people
+  the policy names outside it, including the FBI CJIS ISO, and has to keep a written plan,
+  trained staff, and a record of every incident. Seven of this family's ten rows are
+  sanctionable today, so an audit can penalise an agency for them now. Wait until you are
+  certain before telling anyone, and the hour has already gone.
 objectives:
   - State the deadline in IR-6a, what event starts it, and who has to be told.
   - Name which IR rows bind today and which three sit in the zero-cycle.
@@ -25,6 +34,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 The expensive mistake in this family is a timing mistake. <ControlId id="IR-6" /> gives
 personnel **one (1) hour after discovery** to report a **suspected** incident.
@@ -84,6 +94,10 @@ rows are carryovers, and carryover status is what decides sanctionability; the p
 number only sequences work inside the zero-cycle, which in-force rows never entered.
 </Callout>
 
+<Plain>Two parts of the policy print different labels for the same rows. What settles it is
+that both agree these rows came across from the older version, and a carried-over rule can be
+penalised now whatever number sits beside it.</Plain>
+
 ## An incident resets your annual clocks
 
 <ControlId id="IR-1" /> wants the incident response policy and the procedures that implement
@@ -128,6 +142,9 @@ management systems and tools for live response data collection, full network pac
 and forensic analysis. Its discussion holds the most useful sentence in the family for a
 small agency, which is that incident handling **could be inherited from an upstream agency
 or could be part of a state-level process**. <Cite page={191} section="IR-4" />
+
+<Plain>A small agency does not have to stand up its own forensics team. The capability can
+come from an agency above it or from a process the state runs.</Plain>
 
 <ControlId id="IR-5" /> is one line of control text, and it is in force: track and document
 incidents. The discussion sets the bar for "document": records of each incident, its status,
@@ -175,6 +192,10 @@ distribution to personnel with incident handling responsibilities, updates for s
 organizational changes or problems found during implementation, execution or testing,
 communication of those changes, and protection of the plan itself **from unauthorized
 disclosure and modification**. <Cite page={194} section="IR-8" />
+
+<Plain>Writing the plan is not the end of it. Senior leadership has to approve it every year,
+it has to name who is responsible, and the plan itself has to be kept from being read or
+altered by anyone who should not have it.</Plain>
 
 Defining reportable incidents is the element that makes IR-6 operable. The one-hour clock
 runs from discovery of a *suspected incident*, and the plan is where your agency says what

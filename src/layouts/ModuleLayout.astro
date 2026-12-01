@@ -6,6 +6,7 @@ import ControlId from '@/components/ControlId.astro';
 import RelatedControls from '@/components/RelatedControls.astro';
 import UseCases from '@/components/UseCases.astro';
 import JargonKey from '@/components/JargonKey.astro';
+import RefText from '@/components/RefText.astro';
 import { href, pdfPage, PART_META, ENFORCEMENT, SITE } from '@/lib/site';
 
 interface NavLink {
@@ -24,6 +25,7 @@ interface Props {
   pdfPages: { start: number; end: number };
   covers: string[];
   objectives: string[];
+  plainSummary?: string;
   headings: MarkdownHeading[];
   hasQuiz: boolean;
   moduleId: string;
@@ -33,7 +35,7 @@ interface Props {
 
 const {
   title, summary, order, part, family, enforcement, readingMinutes, pdfPages,
-  covers, objectives, headings, hasQuiz, moduleId, prev, next,
+  covers, objectives, plainSummary, headings, hasQuiz, moduleId, prev, next,
 } = Astro.props;
 
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
@@ -65,8 +67,24 @@ const shortTitleOrTitle = title;
         <h1 class="font-serif text-display leading-[1.08] font-semibold tracking-[-0.02em] text-[var(--text)]">
           {title}
         </h1>
+        {/*
+          Normal mode gets the plain version first, then the precise summary
+          below it. Both are always present; the mode decides what shows.
+        */}
+        {plainSummary && (
+          <div class="only-normal mt-4 flex gap-0">
+            <div class="w-[3px] shrink-0 rounded-[1px] bg-[var(--accent-border)]" aria-hidden="true" />
+            <div class="pl-4">
+              <p class="eyebrow mb-1.5 text-[var(--accent)]">In plain terms</p>
+              <p class="max-w-[58ch] font-serif text-[1.02rem] leading-relaxed text-[var(--text-subtle)]">
+                {plainSummary}
+              </p>
+            </div>
+          </div>
+        )}
+
         <p class="mt-3.5 max-w-[58ch] font-serif text-[1.06rem] leading-relaxed text-[var(--text-subtle)]">
-          {summary}
+          <RefText text={summary} />
         </p>
 
         {/* Document header block: status, extent, authority. */}
@@ -90,8 +108,17 @@ const shortTitleOrTitle = title;
           {covers.length > 0 && (
             <div class="col-span-2 sm:col-span-1">
               <dt class="eyebrow mb-1">Covers</dt>
-              <dd class="font-mono text-[0.78rem] tabular-nums text-[var(--text-subtle)]">
-                {covers.slice(0, 4).join(', ')}{covers.length > 4 && ` +${covers.length - 4}`}
+              <dd class="flex flex-wrap gap-x-1.5 font-mono text-[0.78rem] tabular-nums text-[var(--text-subtle)]">
+                {/* Each item needs its own element, or flex gap has nothing to
+                    space: RefText yields bare text nodes for non-reference
+                    covers, which then render glued to the next comma. */}
+                {covers.slice(0, 4).map((c, i) => (
+                  <span>
+                    <RefText text={c} />
+                    {i < Math.min(covers.length, 4) - 1 && ','}
+                  </span>
+                ))}
+                {covers.length > 4 && <span>+{covers.length - 4}</span>}
               </dd>
             </div>
           )}
@@ -123,7 +150,7 @@ const shortTitleOrTitle = title;
                 <span class="shrink-0 font-mono text-[0.72rem] tabular-nums text-[var(--text-subtlest)] pt-[0.3em]">
                   {i + 1}
                 </span>
-                <span>{o}</span>
+                <span><RefText text={o} /></span>
               </li>
             ))}
           </ol>

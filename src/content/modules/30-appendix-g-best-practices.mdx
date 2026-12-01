@@ -1,0 +1,227 @@
+---
+title: 'Appendix G: Best Practices'
+shortTitle: 'Appendix G'
+order: 30
+part: 'appendix'
+outlineRef: 'G'
+summary: >-
+  A quarter of the document by page count and none of it binds you. Nine sub-appendices
+  assembled from NIST papers, a SANS table and a conference handout, two of them still worth
+  your afternoon. A map of what is in G.1 through G.9, which parts to read, and how to tell
+  the advice from the obligation it is describing.
+pdfPages: { start: 352, end: 461 }
+covers: ['G.1', 'G.2', 'G.3', 'G.4', 'G.5', 'G.6', 'G.7', 'G.8', 'G.9']
+enforcement: 'non-normative'
+readingMinutes: 12
+plainSummary: >-
+  Appendix G is 110 pages of advice, about a quarter of the whole 473-page document, and none
+  of it is a requirement. It is other people's material gathered together: NIST papers, a SANS
+  table, a conference handout, some of it years out of date. Nobody can raise a finding against
+  any of it, so read it or skip it as you like. Two pieces repay the time: the mobile appendix,
+  and the three pages on how to check a vendor's encryption certificate. Mistake the rest for
+  policy and you build controls nobody asked for; read it instead of §5 and you arrive at an
+  audit with good practice and a finding.
+objectives:
+  - State what Appendix G is, what it weighs, and why neither fact makes it enforceable.
+  - Name the nine sub-appendices, their page ranges, and what each one actually contains.
+  - Decide which parts of Appendix G repay reading and which can be skipped on sight.
+  - Convert a piece of Appendix G advice into the §5 control that carries the real obligation.
+  - Recognise the three kinds of sentence in Appendix G that read as mandatory and are not.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
+
+Appendix G introduces itself in one sentence: "This appendix contains best practices."
+<Cite page={352} /> That sentence governs the next 110 pages, through to the start of
+Appendix H. <Cite page={352} to={461} /> It is about a quarter of the 473-page document.
+None of it is a requirement. Across all 110 pages the word "shall" appears exactly twice,
+both times inside quoted NIST text about cloning an authenticator key,
+<Cite page={458} /> <Cite page={460} /> and no bracketed priority marking appears anywhere.
+The operative verbs are "should", which appears over a hundred times, and "must", which
+appears over fifty.
+
+<Plain>Those counts are the evidence. "Shall" is the policy's word for a duty, and across 110 pages it appears twice, both times inside text quoted from NIST, so the "should" and "must" around them are advice rather than something CJIS is asking of you.</Plain>
+
+This module is a map, not a summary. You cannot usefully compress 110 pages, and most of
+them do not deserve the compression. What follows is what each sub-appendix contains, which
+two of them repay an afternoon, and how to turn a line of Appendix G advice into the §5
+control that actually binds.
+
+<Callout type="trap" title="Weight is not authority, in either direction">
+A quarter of a federal instrument is a lot of pages to be optional, which is why readers
+reliably mis-rank Appendix G. Both failure modes cost real money. An agency that implements
+Appendix G as though it were policy builds controls nobody asked for, and then has to
+explain at audit why its VoIP architecture follows a NIST paper summarised here in 2008. An
+agency that reads Appendix G instead of §5 arrives at audit with best practices and a
+finding, because the assessor is working from the control families and Appendix G is not in
+them. Neither error is caught by reading more of Appendix G.
+</Callout>
+
+## The nine sub-appendices
+
+| Ref | Title | Pages | What it actually is |
+| --- | --- | --- | --- |
+| G.1 | Virtualization | 353 to 355 | Three pages. Quotes Microsoft on Windows Server 2008 Hyper-V and three trade-press items from September 2008, then lists benefits, vulnerabilities and mitigations as bullets. |
+| G.2 | Voice over Internet Protocol | 356 to 366 | NIST SP 800-58, condensed. Per-vulnerability REMEDIATION notes, then eight NIST recommendations. |
+| G.3 | Cloud Computing | 367 to 383 | NIST SP 800-144/145/146 plus three worked CJI-in-the-cloud scenarios and a checklist of applicability questions. |
+| G.4 | Mobile Appendix | 384 to 404 | The longest at 21 pages, and the only one written against CJIS controls section by section. |
+| G.5 | Administrator Accounts for Least Privilege and Separation of Duties | 405 to 417 | An essay on why small agencies share admin accounts, then verbatim NIST SP 800-53 Rev 4 text and the SANS CSC 12 table. |
+| G.6 | Encryption | 418 to 427 | Symmetric, asymmetric and hybrid explained from first principles, then FIPS 140-2 compliant versus certified. |
+| G.7 | Incident Response | 428 to 440 | The NIST SP 800-61r2 life cycle walked through five example incidents, phase by phase. |
+| G.8 | Secure Coding | 441 to 449 | A pointer to OWASP. Three of its nine pages are figures carrying almost no text. |
+| G.9 | NIST Authentication Primer | 450 to 461 | A 2022 conference handout: the nine NIST authenticator types in a fixed four-question table. |
+
+<Cite page={353} to={461} />
+
+## Read these two
+
+**G.4, the Mobile Appendix, pp. 384 to 404.** It is the only sub-appendix organised by
+control family, and it names them: Incident Response, Audit and Accountability, Access
+Control, <ControlId id="AC-8" />, <ControlId id="AC-11" />, Media Protection, System and
+Information Integrity. <Cite page={388} to={404} /> It tells you which CJIS requirements a
+limited-feature operating system cannot satisfy natively and what compensates. The clearest
+example is the personal firewall. G.4 reproduces the same five firewall activities that
+§5.20.4.3 fixes, attributes them to the SC and SI families rather than to §5.20, and answers
+them one at a time, conceding that item 5, maintaining an IP traffic log, "may not be
+technically feasible" without rooting the device. <Cite page={403} /> Read it alongside
+[Mobile Devices](/modules/23-mobile-devices), which carries the obligations themselves.
+
+**G.6's FIPS section, pp. 425 to 427.** The first seven pages of G.6 are a cryptography
+primer you can skip. The last three are not: they separate *certified* from *compliant*,
+reprint NIST's own list of eight vendor claims that do not count, and state the test. A
+module does not conform "unless a reference can be made to the validation certificate
+number", and the module used must be the same version or part number as the one on the
+certificate. <Cite page={426} /> That is a procurement question with a yes or no answer, and
+it is the one place in Appendix G whose method is sharper than the control it serves,
+<ControlId id="SC-13" /> `[Existing]` `[Priority 2]`. <Cite page={419} />
+
+<Callout type="trap" title="Read G.6's method, not its standard">
+Appendix G refers to 140-2 twenty-two times, eighteen of them written out as "FIPS 140-2",
+all of them in G.2 and G.6, and never once says FIPS 140-3. <Cite page={364} to={365} /> <Cite page={425} to={427} /> The whole of
+G.6's certification section is headed "Federal Information Processing Standard (FIPS) 140-2
+Explained". <Cite page={425} /> But <ControlId id="SC-13" /> requires FIPS 140-3 certified
+modules and puts an end date on FIPS 140-2 certificates, as set out in
+[System and Communications Protection](/modules/20-system-and-communications-protection).
+The certified-versus-compliant distinction survives the version change untouched, because it
+is about what a certificate number proves. The standard named beside it does not. Ask the
+vendor for a certificate number, then check which standard it was issued against.
+</Callout>
+
+<Plain>Appendix G only ever names FIPS 140-2, while <ControlId id="SC-13" /> requires modules certified against FIPS 140-3 and puts an end date on FIPS 140-2 certificates. What still works here is the method: get the validation certificate number, then check which standard it was issued against.</Plain>
+
+## Skim these, skip the rest
+
+G.3's three scenarios, pp. 370 to 371, are worth ten minutes because they turn key custody
+into a personnel question. In Scenario 1 the agency encrypts before upload and holds the
+keys, so provider employees "would not need to undergo fingerprint-based background checks,
+nor have security awareness training". <Cite page={370} /> In Scenario 2 the same data is
+decrypted inside the provider's virtual environment, and every administrator who can reach
+that environment must be identified and subjected to awareness training and personnel
+security controls. <Cite page={371} /> Same provider, same data, opposite answer, and the
+hinge is where decryption happens.
+
+G.9's AAL statement, p. 451, is one line worth knowing: NIST defines three Authenticator
+Assurance Levels and "the risk profile for CJIS is AAL2". <Cite page={451} /> The nine
+authenticator tables that follow are reference material, not reading.
+
+G.1 and G.8 can be skipped on sight. G.1's sources are dated September 2008 and one of its
+NIST URLs is visibly corrupted in the printed text. <Cite page={354} /> G.8 is a link list
+to OWASP resources plus a summary of the 2017 Top Ten. <Cite page={446} to={448} /> G.2 and
+G.7 are competent restatements of NIST SP 800-58 and SP 800-61r2 respectively; read the NIST
+originals instead if you need them. One tell for how assembled this appendix is: G.2's
+recommendations are printed numbered 9 through 16, eight items beginning at nine.
+<Cite page={363} to={366} />
+
+## Where the advice points at a control
+
+Appendix G names real controls constantly, and that is the useful way to read it. G.3 asks
+whether cloud access counts as remote access and points at <ControlId id="AC-17" /> and
+<ControlId id="MA-4" />, whether multifactor applies and points at <ControlId id="IA-2" />,
+who screens the provider's staff and points at <ControlId id="CA-3" />,
+<ControlId id="SA-9" /> and <ControlId id="PS-3" />, and how logging is handled and points
+at Audit and Accountability. <Cite page={369} to={370} /> G.4 attributes patch management to
+<ControlId id="SI-2" /> by name <Cite page={401} /> and auditable events to a numbered
+paragraph of <ControlId id="AU-2" />. <Cite page={390} /> G.5 reprints
+<ControlId id="AC-6" /> and <ControlId id="AC-5" /> in full. <Cite page={409} to={417} />
+
+The pointer is the obligation. The surrounding paragraph is not. When G.3 says that
+authorizations such as FedRAMP, StateRAMP or SOC Type 2 "do not guarantee compliance with
+the CJIS Security Policy", <Cite page={370} /> it is telling you that a provider's
+attestation letter answers a different question than <ControlId id="SC-28" /> does.
+
+The pointer is also sometimes missing. G.4 has a section headed "Spam Protection" that
+discusses upstream mail filtering and web mail restrictions without naming a control at all,
+<Cite page={404} /> so a reader who wants the requirement has to find
+<ControlId id="SI-8" /> unaided. Treat an unnamed control as a gap in the map, not as
+evidence that no control exists.
+
+<Callout type="trap" title="The 'P1' in G.5 is not a CJIS priority marking">
+G.5 reprints NIST SP 800-53 Rev 4 verbatim, including its Priority and Baseline Allocation
+lines: "P1 LOW Not Selected MOD AC-6 (1) (2) (5) (9) (10)" for least privilege,
+<Cite page={412} /> and the same form for separation of duties. <Cite page={417} /> That P1
+is NIST's Rev 4 sequencing code and its MOD baseline, not CJIS's `[Priority 1]`. They are
+different vocabularies that happen to collide, and the lists do not agree: the Rev 4 MOD
+baseline printed here omits `AC-6(7)`, which CJIS adopts. <Cite page={17} to={21} />
+Appendix G says so itself, twice, that the NIST requirements "are not enforceable under the
+CJIS Security Policy" and "were the genesis of the Policy".
+<Cite page={408} /> <Cite page={417} /> Take your enhancement list from the List of
+Priorities, never from the reprint.
+</Callout>
+
+<Plain>Two different schemes both use the label P1 and they do not mean the same thing. A P1 copied out of the NIST text reprinted in G.5 tells you nothing about what CJIS requires, so take your list from the List of Priorities.</Plain>
+
+## Three kinds of sentence that read as mandatory
+
+**Restatements of a §5 rule.** G.4 says access to CJI using only the device PIN and embedded
+credentials "is not compliant with CJIS Security Policy unless protected with Advanced
+Authentication". <Cite page={392} /> True, and the obligation lives in §5.20.7, not here.
+Cite the section.
+
+**Advice the appendix itself marks as optional.** G.4 says device tracking "is not currently
+required in the CJIS Security Policy but should be applied to agency owned devices where
+possible", <Cite page={400} /> and that connecting to public hotspots is "not specifically
+prohibited in the current CJIS Security Policy" but should be restricted by configuration
+where possible. <Cite page={394} /> These are the honest ones. They tell you their own
+status.
+
+**Sentences carried in from somewhere else.** G.4's own preamble settles the whole question:
+its recommendations "do not supersede or modify the requirements listed in the CJIS Security
+Policy". <Cite page={384} />
+
+<Callout type="trap" title="G.9 is a 2022 symposium handout, reprinted">
+Its first page says so: the primer "is being provided as a quick-reference guide for those
+attending the 2022 CJIS ISO Symposium", and "the CJIS Security Policy takes precedence when
+making decisions about procuring products". It then promises a policy update "later this
+year". <Cite page={451} /> The attribution page cites
+NIST SP 800-63-4, <Cite page={450} /> while the handout body points readers at the 800-63-3
+site. <Cite page={451} /> So when G.9's table gives a memorized secret minimum of eight
+characters if user-chosen and six if verifier-chosen, <Cite page={453} /> that is NIST's
+number as summarised for a conference audience, not the CJIS requirement. The requirement is
+in <ControlId id="IA-5" />, which G.4 is careful to cite by its full name when it raises the
+same subject. <Cite page={398} />
+</Callout>
+
+<Callout type="enforcement" title="Appendix G sits outside the enforcement scheme entirely">
+No part of Appendix G carries a priority marking. The marking rule in §1.4, covered in
+[module 1](/modules/01-how-to-read-the-policy), makes an unmarked non-modernized section
+auditable as an existing requirement, and that rule is what makes an unmarked §5 section
+dangerous. It does not reach here, because Appendix G states no requirement for a marking
+to attach to. Appendix G is equally not in the zero-cycle ending 2027-09-30: that cycle
+defers enforcement of `[Priority 2]` through `[Priority 4]`, and there is nothing here to
+defer. An assessor cannot write a finding against Appendix G. An assessor can and will
+write one against the §5 control that a piece of Appendix G was describing.
+</Callout>
+
+<Plain>The zero-cycle is the grace period holding back enforcement of the Priority 2 to 4 requirements until 2027-09-30. Appendix G is outside it, not because it is already in force, but because it asks nothing of you for enforcement to attach to.</Plain>
+
+## Two checks to leave with
+
+1. For every control you implemented on the strength of something in Appendix G, name the
+   §5 control or policy section it serves and its marking. If you cannot, you have built
+   something nobody asked for.
+2. For every vendor claim of FIPS 140-2, ask for the validation certificate number and the
+   version or part number on it. <Cite page={426} /> That one page of Appendix G is worth
+   the other 109.

@@ -1,0 +1,105 @@
+{
+  "module": "27-appendix-c-topology",
+  "title": "Quiz: Appendix C, network topology diagrams",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-examples-not-mandate",
+      "prompt": "An assessor says your state agency's topology is non-compliant because it does not match Figure C-1-B. What does Appendix C itself say about that?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The diagrams are examples; their purpose is to aid understanding of diagram expectations and they should not be construed as a mandated method for network topologies." },
+        { "id": "b", "text": "The diagrams are mandatory reference architectures for agencies of the matching size and type." },
+        { "id": "c", "text": "The diagrams bind state agencies only, because C.1-B is the one drawn at state scale." },
+        { "id": "d", "text": "The diagrams are mandatory, but an agency may deviate where it files a documented exception." }
+      ],
+      "correct": ["a"],
+      "explanation": "The appendix says it twice on the same page: the diagrams are examples to use while developing, maintaining and updating your own, and they in no way constitute a standard for network engineering, only for the expected quality of documentation. Option b is the reflex that an appendix printed inside a security policy must be normative, which is exactly the assumption this appendix was written to head off. Option c invents a scope rule from the figure captions; the captions describe what each conceptual agency is, not who the drawing binds. Option d is the most plausible wrong answer because exception processes exist elsewhere in the Policy, but there is nothing to deviate from here and so nothing to except.",
+      "citation": "p. 317"
+    },
+    {
+      "id": "q2-which-control",
+      "prompt": "Appendix C names one control that these example drawings help an agency comply with. Which one?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "CM-2 Baseline Configuration" },
+        { "id": "b", "text": "CM-8 System Component Inventory" },
+        { "id": "c", "text": "SC-7 Boundary Protection" },
+        { "id": "d", "text": "PL-2 System Security and Privacy Plans" }
+      ],
+      "correct": ["a"],
+      "explanation": "The appendix states that by using these example drawings as a guideline, agencies can form the foundation for ensuring compliance with CM-2 Baseline Configuration, and it names CM-2 a second time when describing the municipal example. The other three are tempting because each is genuinely related to what a topology drawing shows: an inventory (CM-8) overlaps with the components on the page, boundary protection (SC-7) is what the interfaces between agencies implement, and a security plan (PL-2) is where many agencies file the diagram. None of them is the control the appendix names.",
+      "citation": "p. 317"
+    },
+    {
+      "id": "q3-detail-level",
+      "prompt": "Figures C-1-B through C-1-D omit manufacturer and model for the elements they show. What does the appendix expect from an agency's own diagram?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Full manufacturer and model detail for each element of the diagram." },
+        { "id": "b", "text": "The same level of detail as the examples, since the examples define the expectation." },
+        { "id": "c", "text": "Manufacturer and model for security devices only, such as firewalls and intrusion detection." },
+        { "id": "d", "text": "No product detail at all, because naming products in a diagram is a disclosure risk." }
+      ],
+      "correct": ["a"],
+      "explanation": "The omission is a drafting choice for the published figures, and the appendix says so in the same sentence: the details are omitted here, but it is expected that any agency producing such documentation will provide diagrams with full manufacturer and model detail for each element. Option b is the trap, because treating the example as the bar means inheriting an omission the text told you to fill in. Option c sounds like sensible prioritisation and the text draws no such line. Option d is a real-world instinct that the appendix does not share.",
+      "citation": "p. 317"
+    },
+    {
+      "id": "q4-omissions",
+      "prompt": "Which of these does the appendix say an agency's own diagram should carry, despite the examples not showing them? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "The logical location of all components, including the high-availability complexity that C.1-B omits for clarity." },
+        { "id": "b", "text": "The quantities of clients, to assist the auditor in understanding the scale of assets and information being protected." },
+        { "id": "c", "text": "Manufacturer and model detail for each element of the diagram." },
+        { "id": "d", "text": "The identical icons used in the example diagrams, so that auditors can read any agency's drawing." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "All three gaps are flagged in the same stretch of prose, each with its correction attached. The high-availability point is the sharpest: C.1-B shows only the major moving parts for clarity, and the very next clause notes that the Policy requires the logical location of all components be shown. Option d inverts an explicit statement: agencies are not required to use the identical icons depicted. It is tempting because standardised symbols would in fact help an auditor, which is a reason the appendix declines to adopt.",
+      "citation": "p. 317"
+    },
+    {
+      "id": "q5-vendor-endorsement",
+      "prompt": "A vendor's bid states that its product line appears in the CJIS Security Policy's own network topology diagrams. What does that depiction mean?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Nothing about the product. No depiction of a particular vendor product should be construed as an endorsement of that product by the FBI CJIS Division." },
+        { "id": "b", "text": "The product has been assessed by the FBI CJIS Division and found acceptable for CJI environments." },
+        { "id": "c", "text": "The product is approved for the agency type shown in the diagram it appears in." },
+        { "id": "d", "text": "The product is approved provided the agency also documents it in the baseline configuration." }
+      ],
+      "correct": ["a"],
+      "explanation": "The appendix disclaims this directly, in the same sentence that frees agencies from using the identical icons. Options b, c and d are all versions of the same procurement argument, graded from strong to hedged, and the hedged ones are the dangerous kind: adding a condition like an agency type or a baseline entry makes the claim sound carefully scoped while still asserting an approval that the FBI CJIS Division has not given.",
+      "citation": "p. 317"
+    },
+    {
+      "id": "q6-smallest-design",
+      "prompt": "What does the appendix say Figure C-1-D, the conceptual municipal agency, is showing?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "One of the smallest designs that could be assembled that, assuming all other details are properly considered, would meet the criteria for CM-2 Baseline Configuration." },
+        { "id": "b", "text": "The minimum architecture every small agency must implement to satisfy CM-2." },
+        { "id": "c", "text": "A design that fails CM-2, included to show what an insufficient diagram looks like." },
+        { "id": "d", "text": "A municipal agency that is exempt from CM-2 because it has no precinct-to-patrol data communications." }
+      ],
+      "correct": ["a"],
+      "explanation": "The appendix presents C.1-D as a small agency lacking precinct-to-patrol data communications, and uses it to demonstrate the diversity in size among agencies handling criminal justice data. Option b is the same mandate error as question 1, narrowed to one figure, and the qualifier the appendix attaches is the giveaway: assuming all other details are properly considered. The diagram is not the whole compliance picture. Option c inverts the point. Option d turns an observation about scale into an exemption, and nothing in the appendix exempts anyone.",
+      "citation": "p. 318"
+    },
+    {
+      "id": "q7-why-diagrams-matter",
+      "prompt": "Appendix C gives a reason network diagrams matter beyond troubleshooting and optimization. What is it?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "They are integral to demonstrating the manner in which each agency ensures criminal justice data is afforded appropriate technical security protections and is protected during transit and at rest." },
+        { "id": "b", "text": "They are the artefact an assessor reviews in place of a system security plan." },
+        { "id": "c", "text": "They satisfy the information exchange agreement requirement for agencies sharing CJI." },
+        { "id": "d", "text": "They record the agency's approved deviations from the topologies in this appendix." }
+      ],
+      "correct": ["a"],
+      "explanation": "That sentence is why the drawing is evidence rather than an engineering convenience, and it reaches both data in transit and data at rest. Option b overstates the role: the diagram supports an assessment, it does not replace a plan. Option c borrows a requirement from Policy Area 1, which is about agreements between parties and not about drawings. Option d presumes the appendix sets topologies to deviate from, which the same page denies.",
+      "citation": "p. 317"
+    }
+  ]
+}

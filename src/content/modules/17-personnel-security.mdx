@@ -13,6 +13,15 @@ pdfPages: { start: 225, end: 233 }
 covers: ['PS-1', 'PS-2', 'PS-3', 'PS-4', 'PS-5', 'PS-6', 'PS-7', 'PS-8', 'PS-9']
 enforcement: 'mixed'
 readingMinutes: 11
+plainSummary: >-
+  This family decides which people have to be checked out before they can get near criminal
+  justice information. The test is one line: anyone with unescorted access to unencrypted CJI
+  is in scope, including people who do not work for you and people who never log in to
+  anything. Those checks, which include a fingerprint-based record check, happen before
+  access is granted, not during someone's first week. Three of the nine controls can be
+  penalised at an audit today, so this is current work rather than 2027 work. The usual
+  failures are a vendor's staff nobody screened, and a leaver whose access is still live more
+  than 24 hours after they go.
 objectives:
   - Apply the section's scope test to decide which people, employees or not, are inside Personnel Security.
   - Name the PS controls that are sanctionable today and the ones that are not, with the counts.
@@ -24,6 +33,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 The family turns on a single test, and the policy states it before the first control rather
 than inside one. Personnel Security reaches **all personnel who have unescorted access to
@@ -92,6 +102,8 @@ background checks are required** for them. <Cite page={232} /> In the **PaaS** c
 work is code development with no CJI involved, so platform support staff stay out on the
 same reasoning. <Cite page={232} to={233} />
 
+<Plain>The deciding fact in both cases is that nobody at the provider can actually read the data: your agency holds the keys in the first, and there is no CJI at all in the second.</Plain>
+
 The **SaaS** case splits a single supply chain in two. A SaaS provider hosts a records
 management system on someone else's cloud and supports it directly, with unescorted access
 to unencrypted CJI inside the RMS. The cloud provider underneath does not have that access,
@@ -125,6 +137,8 @@ record checks shall be conducted**, the national check under an FBI-approved aut
 as a federal statute or a state statute approved pursuant to Public Law 92-544. If the
 person resides in a different state from the assigned agency, the agency **also** conducts
 state record checks for the agency's own state. <Cite page={227} />
+
+<Plain>Before anyone is given access you run a records check in the state where they live and a national fingerprint check. If they live in a different state from the agency, you run the agency's own state check as well.</Plain>
 
 Two carve-outs sit immediately under that, both narrow. Agencies authorized to bypass state
 repositories in compliance with federal law conduct **only** the national fingerprint-based
@@ -192,6 +206,8 @@ all security-related system property, and retain access to information and syste
 controlled by the terminated individual. <Cite page={228} to={229} /> System property is
 defined broadly, covering hardware authentication tokens, system administration technical
 manuals, keys, identification cards, and building passes. <Cite page={229} />
+
+<Plain>On the way out you take back the tokens, manuals, keys, cards and passes, hold an exit interview that covers keeping CJI and personal information to themselves, and make sure the agency can still reach whatever the leaver was looking after.</Plain>
 
 <Callout type="trap" title="PS-4(e) does not leave the leaver's account alive">
 "Retain access to organizational information and systems formerly controlled by terminated

@@ -13,6 +13,14 @@ pdfPages: { start: 201, end: 206 }
 covers: ['MP-1', 'MP-2', 'MP-3', 'MP-4', 'MP-5', 'MP-6', 'MP-7']
 enforcement: 'existing'
 readingMinutes: 10
+plainSummary: >-
+  Media means anything the information sits on: hard drives, backup tapes, USB sticks, and
+  paper files too. All seven rules here can be penalised at an audit today, so there is no
+  waiting period to fall back on in this family. It is also one of the few places where the
+  policy names the method rather than the goal: overwrite a drive at least three times or
+  degauss it (erase it with a magnetic field), and crosscut shred or incinerate paper. A
+  single-pass wipe, a strip-cut shredder, and a leased office printer handed back with its
+  internal drive still in it are all failures you cannot argue your way out of.
 objectives:
   - State how many MP controls bind at audit today, and explain why the printed priority markings make that easy to get wrong.
   - Distinguish MP-2 from MP-7 using the policy's own contrast between access to media and use of media on systems.
@@ -24,6 +32,7 @@ objectives:
 import Callout from '@/components/Callout.astro';
 import Cite from '@/components/Cite.astro';
 import ControlId from '@/components/ControlId.astro';
+import Plain from '@/components/Plain.astro';
 
 Two things make this family unlike the ones around it, and both cut against the habit of
 skimming a priority marking and moving on. Every MP control is already sanctionable. And MP is
@@ -77,6 +86,9 @@ around proven exposure of CJI, so a box of case files left in an unlocked car, a
 unaccounted-for backup tape, or a stolen laptop obliges you to revisit the policy and the
 procedures as two separate artefacts, whether or not anyone can show a record was read.
 
+<Plain>A backup tape nobody can account for, or case files left in an unlocked car, starts
+the review. You do not have to prove that anyone read the information first.</Plain>
+
 <Callout type="source" title="MP-1, discussion">
 "Simply restating controls does not constitute an agency policy or procedure."
 <Cite page={201} />
@@ -100,6 +112,10 @@ prohibits digital media devices that have no identifiable owner. <Cite page={205
 types of media on systems, for example, restricting or prohibiting the use of flash drives or
 external hard disk drives." <Cite page={206} />
 </Callout>
+
+<Plain>MP-2 asks who is allowed to get at the filing cabinet. MP-7 asks whether a drive may
+be plugged into the machine at all, and two kinds are banned outright: anything personally
+owned, and anything whose owner cannot be identified.</Plain>
 
 <Callout type="trap" title="Clauses b and c are prohibitions, not risk decisions">
 MP-7a offers you a choice of control type, and the policy supplies examples: port disabling,
@@ -149,6 +165,10 @@ CUI Program also prohibits markings or practices not included in 32 CFR 2002 or 
 Registry, and it disposes of your legacy stamps in one line: "If legacy markings remain on
 information, the legacy markings are void and no longer indicate that the information is
 protected or that it is or qualifies as CUI." <Cite page={203} />
+
+<Plain>You do not invent your own labels. They come from a federal list, and the stamps your
+agency used before that list no longer mean anything, even where they are still printed on
+the page.</Plain>
 
 ## MP-4 and MP-5: storage and transport, and one conditional word
 

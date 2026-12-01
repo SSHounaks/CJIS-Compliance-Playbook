@@ -22,7 +22,9 @@ export const PARTS = ['shell', 'family', 'policy-area', 'appendix'] as const;
  * that began 2024-10-01 and ends 2027-09-30, and are not yet enforced at audit.
  * `non-normative` covers Appendix G, which is guidance rather than requirement.
  */
-export const ENFORCEMENT = ['existing', 'p1', 'p2', 'p3', 'p4', 'non-normative', 'mixed'] as const;
+export const ENFORCEMENT = [
+  'existing', 'p1', 'p2', 'p3', 'p4', 'non-normative', 'definitional', 'mixed',
+] as const;
 
 const pdfPages = z
   .object({
@@ -48,12 +50,21 @@ const modules = defineCollection({
      * section number starts with.
      */
     outlineRef: z.string(),
+    /** Extra outline entries this same module covers, e.g. §1 and §2. */
+    alsoCovers: z.array(z.string()).default([]),
     summary: z.string(),
     /** Page range in the official v6.1 PDF, so every claim is traceable. */
     pdfPages,
     /** Policy section numbers covered, e.g. ['1.1', '1.2'] or ['AC-2', 'AC-3']. */
     covers: z.array(z.string()).default([]),
     enforcement: z.enum(ENFORCEMENT).default('mixed'),
+    /**
+     * Three to five plain sentences shown only in Normal mode, above the
+     * precise summary. This is the one place the site is allowed to explain
+     * a part of the policy in its own words rather than the policy's, which
+     * is why it sits beside the exact wording instead of replacing it.
+     */
+    plainSummary: z.string().optional(),
     /** What a reader should be able to do after this module. */
     objectives: z.array(z.string()).min(1),
     readingMinutes: z.number().int().positive(),

@@ -20,32 +20,45 @@ const grouped = PARTS.map((part) => ({
 
 <BaseLayout title={SITE.title} currentPath="/">
   {/* Masthead, left-aligned like a document title page. */}
-  <header class="max-w-[62ch] border-b border-[var(--border)] pb-8">
-    <p class="eyebrow mb-3">{SITE.policy.publisher}</p>
-    <h1 class="font-serif text-display leading-[1.06] font-semibold tracking-[-0.02em] text-[var(--text)]">
-      Criminal Justice Information Services Security Policy
-    </h1>
-    <p class="mt-3 font-mono text-[0.85rem] tabular-nums text-[var(--accent)]">
-      Version {SITE.policy.version} · {SITE.policy.published} · {SITE.policy.pages} pages
+  <header class="max-w-[64ch] border-b border-[var(--border)] pb-8">
+    <p class="eyebrow mb-3">
+      {SITE.policy.publisher} · v{SITE.policy.version} · {SITE.policy.published} · {SITE.policy.pages} pages
     </p>
-    <p class="mt-5 font-serif text-[1.05rem] leading-relaxed text-[var(--text-subtle)]">
-      A working reader for the instrument itself. Module study guides, browser-graded quizzes,
-      and the complete control register, with every claim linked to the page of the official PDF
-      that settles it.
+
+    {/*
+      Lead with the fact a reader can act on. The old copy described the
+      product; this states the thing almost nobody arrives knowing.
+    */}
+    <h1 class="font-serif text-display leading-[1.06] font-semibold tracking-[-0.02em] text-balance text-[var(--text)]">
+      Most of this policy does not bind you yet.
+    </h1>
+
+    <p class="mt-5 font-serif text-[1.08rem] leading-relaxed text-[var(--text-subtle)]">
+      Of the {totals.total} controls in the CJIS Security Policy,{' '}<strong
+        class="font-semibold text-[var(--text)]">{totals.inForce} are enforceable today</strong
+      >. The other {totals.zeroCycle} are real requirements with a start date that has not arrived.
+      The paragraph that tells them apart is on page 22, and almost everything people get wrong
+      about this document follows from not having read it.
+    </p>
+
+    <p class="mt-3.5 font-serif text-[1rem] leading-relaxed text-[var(--text-subtle)]">
+      So start there. Then take the families that apply to you. Every claim on this site links
+      to the page of the official PDF that settles it, so you never have to take our word for
+      anything.
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
       {first && (
         <a
           href={href(`/modules/${first.id}`)}
-          class="rounded-[var(--radius-sm)] bg-[var(--accent)] px-4 py-2 text-[0.87rem] font-medium text-[var(--surface)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
+          class="rounded-[var(--radius-sm)] bg-[var(--accent)] px-4 py-2.5 text-[0.87rem] font-medium text-[var(--surface)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
         >
-          Start reading
+          Start here: how to read the policy
         </a>
       )}
       <a
         href={href('/reference')}
-        class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-4 py-2 text-[0.87rem] font-medium text-[var(--text)] no-underline transition-colors hover:bg-[var(--surface-raised)]"
+        class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-4 py-2.5 text-[0.87rem] font-medium text-[var(--text)] no-underline transition-colors hover:bg-[var(--surface-raised)]"
       >
         Control register
       </a>
@@ -53,7 +66,7 @@ const grouped = PARTS.map((part) => ({
         data-resume
         hidden
         href={href('/')}
-        class="rounded-[var(--radius-sm)] border border-[var(--accent-border)] px-4 py-2 text-[0.87rem] font-medium text-[var(--accent)] no-underline transition-colors hover:bg-[var(--accent-wash)]"
+        class="rounded-[var(--radius-sm)] border border-[var(--accent-border)] px-4 py-2.5 text-[0.87rem] font-medium text-[var(--accent)] no-underline transition-colors hover:bg-[var(--accent-wash)]"
       >
       </a>
       <a
@@ -151,7 +164,7 @@ const grouped = PARTS.map((part) => ({
                   id={m.id}
                   title={m.data.shortTitle ?? m.data.title}
                   summary={m.data.summary}
-                  order={m.data.order}
+                  ref={m.data.outlineRef}
                   family={m.data.family}
                   enforcement={m.data.enforcement}
                   readingMinutes={m.data.readingMinutes}

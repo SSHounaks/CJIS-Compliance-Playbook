@@ -1,0 +1,20 @@
+---
+/**
+ * A one-line plain-language gloss on a paragraph that is hard going.
+ *
+ * Shown only in Normal mode, and always *after* the precise text rather than
+ * instead of it. DESIGN.md §12: Normal mode is additive, so a reader can
+ * always see and quote what the policy actually says.
+ *
+ * Use sparingly. If every paragraph needs one, the paragraph above it is the
+ * thing to fix.
+ */
+---
+
+<aside class="only-normal not-prose my-4 flex gap-0">
+  <div class="w-[3px] shrink-0 rounded-[1px] bg-[var(--accent-border)]" aria-hidden="true"></div>
+  <p class="pl-4 text-[0.9rem] leading-relaxed text-[var(--text-subtle)]">
+    <span class="eyebrow mr-2 text-[var(--accent)]">In plain terms</span>
+    <slot />
+  </p>
+</aside>

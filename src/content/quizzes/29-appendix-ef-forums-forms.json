@@ -1,0 +1,147 @@
+{
+  "module": "29-appendix-ef-forums-forms",
+  "title": "Quiz: Appendices E and F, security forums and sample forms",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What does Appendix E require an agency to do?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. It prints a list of security forums and organizational entities and states no requirement."
+        },
+        {
+          "id": "b",
+          "text": "Monitor at least one of the listed sources for threat information."
+        },
+        {
+          "id": "c",
+          "text": "Ensure the Information Security Officer subscribes to the listed forums."
+        },
+        {
+          "id": "d",
+          "text": "Document in local policy which of the listed entities the agency uses."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The appendix is a bare list under the heading Online Security Forums / Organizational Entities, with no shall, no priority marking and no control attached. Options (b) and (c) are tempting because threat-information monitoring and ISO duties are real obligations elsewhere in the policy, so a reader transplants them onto the nearest list of sources. Option (d) invents a documentation duty from the fact that the list exists, which is the same error one step removed.",
+      "citation": "p. 349"
+    },
+    {
+      "id": "q2",
+      "prompt": "The Open Web Application Security Project appears in Appendix E. What does that establish?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "That OWASP guidance is incorporated into the policy by reference."
+        },
+        {
+          "id": "b",
+          "text": "That the FBI has reviewed and approved OWASP as a source."
+        },
+        {
+          "id": "c",
+          "text": "Only that the policy names it. The listing is not an endorsement, an approval or a requirement."
+        },
+        {
+          "id": "d",
+          "text": "That agencies developing web applications must follow OWASP guidance."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Each entry is a name with no description, no ranking and no statement of why it was included, so nothing follows from a listing beyond the listing itself. Option (a) is the most dangerous reading because incorporation by reference is a real mechanism and would turn another body's guidance into policy text. Option (b) reads approval into publication, which the appendix never claims. Option (d) is (a) applied to one technology area, and would create an obligation the policy does not state.",
+      "citation": "p. 349"
+    },
+    {
+      "id": "q3",
+      "prompt": "What enforcement marking does Appendix E carry?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Existing, so it is sanctionable at audit today."
+        },
+        {
+          "id": "b",
+          "text": "None. It is non-normative and contains no requirement text to mark."
+        },
+        {
+          "id": "c",
+          "text": "Priority 2, so it sits in the zero-cycle and is not yet enforced."
+        },
+        {
+          "id": "d",
+          "text": "Priority 4, the lowest band, which is why it is easy to overlook."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "There is no marking on the appendix because there is no requirement to prioritise. Options (c) and (d) are the trap this course sets up elsewhere: readers learn that an unmarked section can still be sanctionable and that Priority 2 to 4 items are real requirements inside the zero-cycle, then assume every part of the document sits somewhere on that scale. Option (a) makes the same assumption with the worst consequence, treating a reading list as audit scope.",
+      "citation": "p. 349"
+    },
+    {
+      "id": "q4",
+      "prompt": "Appendix F contains the FBI CJIS Division ISO security incident reporting form. What does the appendix say about using it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "That it must be submitted within 24 hours of detecting an incident."
+        },
+        {
+          "id": "b",
+          "text": "That agencies may design their own form only with CSO approval."
+        },
+        {
+          "id": "c",
+          "text": "Nothing. The appendix says only that it contains sample forms, and does not state who files, when, or whether the layout is mandatory."
+        },
+        {
+          "id": "d",
+          "text": "That the form replaces any state-level incident reporting process."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Appendix F is one sentence plus the form, and the heading is Sample Forms. The form's own fields and its copies-to line addressed to the FBI CJIS Division ISO are all it provides. Option (a) attaches a deadline that reads plausibly because incident reporting timeframes exist in the policy, just not in this appendix. Option (b) invents an approval route, and option (d) invents a precedence rule; both are the kind of local practice that gets written up as if Appendix F authorised it.",
+      "citation": "pp. 350-351"
+    },
+    {
+      "id": "q5",
+      "prompt": "An agency's local policy states: \"Security staff monitor the sources listed in CJISSECPOL Appendix E.\" In practice nobody does. What is the position?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A CJIS finding, because the agency has failed to meet Appendix E."
+        },
+        {
+          "id": "b",
+          "text": "Appendix E creates no duty, so it supports no finding. The exposure comes from the agency's own written commitment, not from the policy."
+        },
+        {
+          "id": "c",
+          "text": "No issue at all, since Appendix E is non-normative."
+        },
+        {
+          "id": "d",
+          "text": "A finding only if the agency also failed to date-check the list for currency."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Appendix E states no requirement, so there is nothing in it to fail. Option (a) treats the citation as the source of the duty, which is exactly backwards. Option (c) is the overcorrection: the appendix is harmless, but a self-imposed policy statement is still a statement an agency can be measured against. Option (d) borrows a real observation, that the list is undated and its currency is the reader's problem, and turns it into a requirement the policy never sets.",
+      "citation": "p. 349"
+    }
+  ]
+}

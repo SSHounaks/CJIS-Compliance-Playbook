@@ -1,55 +1,218 @@
 [
-  {
-    "group": "Policy shell",
-    "part": "shell",
-    "items": [
-      { "ref": "1-2", "label": "Introduction and approach", "start": 22, "end": 24 },
-      { "ref": "3", "label": "Roles and responsibilities", "start": 25, "end": 30 },
-      { "ref": "4", "label": "CJI, CHRI and PII", "start": 31, "end": 34 },
-      { "ref": "5.1", "label": "Information exchange agreements", "start": 35, "end": 36 }
-    ]
-  },
-  {
-    "group": "Control families",
-    "part": "family",
-    "items": [
-      { "ref": "AC", "label": "Access Control", "start": 37, "end": 57 },
-      { "ref": "AT", "label": "Awareness and Training", "start": 58, "end": 65 },
-      { "ref": "AU", "label": "Audit and Accountability", "start": 66, "end": 75 },
-      { "ref": "CA", "label": "Assessment, Authorization, Monitoring", "start": 76, "end": 86 },
-      { "ref": "CM", "label": "Configuration Management", "start": 87, "end": 100 },
-      { "ref": "CP", "label": "Contingency Planning", "start": 101, "end": 112 },
-      { "ref": "IA", "label": "Identification and Authentication", "start": 113, "end": 187 },
-      { "ref": "IR", "label": "Incident Response", "start": 188, "end": 195 },
-      { "ref": "MA", "label": "Maintenance", "start": 196, "end": 200 },
-      { "ref": "MP", "label": "Media Protection", "start": 201, "end": 206 },
-      { "ref": "PE", "label": "Physical and Environmental Protection", "start": 207, "end": 216 },
-      { "ref": "PL", "label": "Planning", "start": 217, "end": 224 },
-      { "ref": "PS", "label": "Personnel Security", "start": 225, "end": 233 },
-      { "ref": "RA", "label": "Risk Assessment", "start": 234, "end": 240 },
-      { "ref": "SA", "label": "System and Services Acquisition", "start": 241, "end": 255 },
-      { "ref": "SC", "label": "System and Communications Protection", "start": 256, "end": 270 },
-      { "ref": "SI", "label": "System and Information Integrity", "start": 271, "end": 282 },
-      { "ref": "SR", "label": "Supply Chain Risk Management", "start": 283, "end": 288 }
-    ]
-  },
-  {
-    "group": "Policy areas",
-    "part": "policy-area",
-    "items": [{ "ref": "5.20", "label": "Mobile Devices", "start": 289, "end": 295 }]
-  },
-  {
-    "group": "Appendices",
-    "part": "appendix",
-    "items": [
-      { "ref": "A", "label": "Terms and Definitions", "start": 296, "end": 312 },
-      { "ref": "B", "label": "Acronyms", "start": 313, "end": 316 },
-      { "ref": "C", "label": "Network Topology Diagrams", "start": 317, "end": 322 },
-      { "ref": "D", "label": "Sample Exchange Agreements", "start": 323, "end": 348 },
-      { "ref": "E/F", "label": "Security Forums and Sample Forms", "start": 349, "end": 351 },
-      { "ref": "G", "label": "Best Practices", "start": 352, "end": 461 },
-      { "ref": "H", "label": "Security Addendum", "start": 462, "end": 469 },
-      { "ref": "I", "label": "References", "start": 470, "end": 473 }
-    ]
-  }
+ {
+  "group": "Policy shell",
+  "part": "shell",
+  "items": [
+   {
+    "ref": "1",
+    "label": "Introduction",
+    "start": 22,
+    "end": 23
+   },
+   {
+    "ref": "2",
+    "label": "Policy approach",
+    "start": 24,
+    "end": 24
+   },
+   {
+    "ref": "3",
+    "label": "Roles and responsibilities",
+    "start": 25,
+    "end": 30
+   },
+   {
+    "ref": "4",
+    "label": "CJI, CHRI and PII",
+    "start": 31,
+    "end": 34
+   },
+   {
+    "ref": "5.1",
+    "label": "Information exchange agreements",
+    "start": 35,
+    "end": 36
+   }
+  ]
+ },
+ {
+  "group": "Control families",
+  "part": "family",
+  "items": [
+   {
+    "ref": "AC",
+    "label": "Access Control",
+    "start": 37,
+    "end": 57
+   },
+   {
+    "ref": "AT",
+    "label": "Awareness and Training",
+    "start": 58,
+    "end": 65
+   },
+   {
+    "ref": "AU",
+    "label": "Audit and Accountability",
+    "start": 66,
+    "end": 75
+   },
+   {
+    "ref": "CA",
+    "label": "Assessment, Authorization, Monitoring",
+    "start": 76,
+    "end": 86
+   },
+   {
+    "ref": "CM",
+    "label": "Configuration Management",
+    "start": 87,
+    "end": 100
+   },
+   {
+    "ref": "CP",
+    "label": "Contingency Planning",
+    "start": 101,
+    "end": 112
+   },
+   {
+    "ref": "IA",
+    "label": "Identification and Authentication",
+    "start": 113,
+    "end": 187
+   },
+   {
+    "ref": "IR",
+    "label": "Incident Response",
+    "start": 188,
+    "end": 195
+   },
+   {
+    "ref": "MA",
+    "label": "Maintenance",
+    "start": 196,
+    "end": 200
+   },
+   {
+    "ref": "MP",
+    "label": "Media Protection",
+    "start": 201,
+    "end": 206
+   },
+   {
+    "ref": "PE",
+    "label": "Physical and Environmental Protection",
+    "start": 207,
+    "end": 216
+   },
+   {
+    "ref": "PL",
+    "label": "Planning",
+    "start": 217,
+    "end": 224
+   },
+   {
+    "ref": "PS",
+    "label": "Personnel Security",
+    "start": 225,
+    "end": 233
+   },
+   {
+    "ref": "RA",
+    "label": "Risk Assessment",
+    "start": 234,
+    "end": 240
+   },
+   {
+    "ref": "SA",
+    "label": "System and Services Acquisition",
+    "start": 241,
+    "end": 255
+   },
+   {
+    "ref": "SC",
+    "label": "System and Communications Protection",
+    "start": 256,
+    "end": 270
+   },
+   {
+    "ref": "SI",
+    "label": "System and Information Integrity",
+    "start": 271,
+    "end": 282
+   },
+   {
+    "ref": "SR",
+    "label": "Supply Chain Risk Management",
+    "start": 283,
+    "end": 288
+   }
+  ]
+ },
+ {
+  "group": "Policy areas",
+  "part": "policy-area",
+  "items": [
+   {
+    "ref": "5.20",
+    "label": "Mobile Devices",
+    "start": 289,
+    "end": 295
+   }
+  ]
+ },
+ {
+  "group": "Appendices",
+  "part": "appendix",
+  "items": [
+   {
+    "ref": "A",
+    "label": "Terms and Definitions",
+    "start": 296,
+    "end": 312
+   },
+   {
+    "ref": "B",
+    "label": "Acronyms",
+    "start": 313,
+    "end": 316
+   },
+   {
+    "ref": "C",
+    "label": "Network Topology Diagrams",
+    "start": 317,
+    "end": 322
+   },
+   {
+    "ref": "D",
+    "label": "Sample Exchange Agreements",
+    "start": 323,
+    "end": 348
+   },
+   {
+    "ref": "E/F",
+    "label": "Security Forums and Sample Forms",
+    "start": 349,
+    "end": 351
+   },
+   {
+    "ref": "G",
+    "label": "Best Practices",
+    "start": 352,
+    "end": 461
+   },
+   {
+    "ref": "H",
+    "label": "Security Addendum",
+    "start": 462,
+    "end": 469
+   },
+   {
+    "ref": "I",
+    "label": "References",
+    "start": 470,
+    "end": 473
+   }
+  ]
+ }
 ]
