@@ -1,0 +1,119 @@
+---
+title: 'Appendix B: the acronyms that mean two things'
+shortTitle: 'Acronyms'
+order: 26
+part: 'appendix'
+outlineRef: 'B'
+summary: >-
+  Appendix B expands 94 short forms and defines none of them. What costs a reader time is
+  the handful that collide with a §5 family code, with each other, or with a short form
+  the table never lists at all.
+pdfPages: { start: 313, end: 316 }
+covers: ['AA', 'AC', 'AP', 'APB', 'CGA', 'CSA', 'CSIRC', 'CSO', 'CSP', 'DAA', 'HIDS', 'HIPS', 'IDS', 'IP', 'IPS', 'ISO', 'IT', 'LASO', 'NIDS', 'NIPS', 'QA', 'RF', 'RP', 'SA', 'SCO', 'SP', 'SPRC', 'TAC', 'VM']
+enforcement: 'definitional'
+readingMinutes: 5
+objectives:
+  - Tell an Appendix B acronym apart from a §5 control family code when both are two letters.
+  - Name the short form that carries three meanings in this policy and appears in Appendix B under none of them.
+  - Separate the entries that name a role with duties from the entries that name a thing.
+  - State what Appendix B gives you and which appendix you go to next for the test.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Appendix B is one table: 94 rows, an acronym on the left and its expansion on the right.
+<Cite page={313} to={316} /> It carries no requirement, and unlike
+[Terms and Definitions](/modules/24-appendix-a-terms) it does not define anything. It tells
+you what the letters stand for and stops. All 94 are already searchable on this site and
+already carry a hover expansion, so this module does not reprint them.
+
+The cost is elsewhere. This policy already runs three numbering systems: section numbers,
+NIST control ids, and the 18 two-letter family codes that §5 is built from. Appendix B adds
+a fourth vocabulary over the top and reconciles none of the overlaps.
+
+## Two letters, two readings
+
+Eleven of the 94 entries are two letters long: AA, AC, AP, IP, IT, QA, RF, RP, SA, SP and
+VM. <Cite page={313} to={316} /> Two of the eleven are also §5 family codes, and in each
+case the two meanings sit in unrelated parts of the instrument.
+
+<Callout type="trap" title="AC and SA each name a family and an acronym">
+**AC** in Appendix B is **Agency Coordinator**, a person. <Cite page={313} /> **AC** as a
+family code is **Access Control**, the §5 family that <ControlId id="AC-2" /> and
+<ControlId id="AC-18" /> belong to.
+
+**SA** in Appendix B is the **Security Addendum**, the contractual instrument reproduced in
+Appendix H. <Cite page={316} /> **SA** as a family code is **System and Services
+Acquisition**, which holds <ControlId id="SA-4" /> and <ControlId id="SA-9" />.
+
+The tell is what follows. A family code is nearly always trailed by a hyphen and a number.
+A bare `AC` or `SA` in prose is the Appendix B reading: a person or a contract, not a
+control.
+</Callout>
+
+## CA is the collision the table does not list
+
+Appendix B lists **CGA**, Contracting Government Agency. <Cite page={313} /> It does not
+list **CA** in any sense. <Cite page={313} to={316} /> Yet CA carries three meanings here:
+the family code for Assessment, Authorization, and Monitoring; the **Contracting Agency**
+of §3.2.6, the body that appoints the AC, covered in
+[Roles and responsibilities](/modules/02-roles-and-responsibilities); and the **Certificate
+Authority** heading an Appendix A entry.
+
+<Callout type="trap" title="An absence from Appendix B is not evidence of anything">
+Eight short forms that Appendix A introduces in its own entry headings are missing from all
+94 rows: AL, AR, ARSO, CA, CSA ISO, FBI CJIS ISO, ROT and SBU. <Cite page={313} to={316} />
+
+Looking one up here and finding nothing reads as "not a term of art". It is the opposite:
+those are defined terms, and their definitions sit in Appendix A. Appendix B is a list of
+expansions, not an index of every short form the document uses.
+</Callout>
+
+## Neighbours that differ by one letter
+
+AP and APB are adjacent rows. **AP** is an **Access Point**, wireless hardware that
+<ControlId id="AC-18" /> governs. **APB** is the **Advisory Policy Board**, a governance
+body. <Cite page={313} /> **IT** is **Information Technology** <Cite page={314} /> and is
+not a family code at all, so the habit of reading a two-letter capital as a pointer into §5
+misfires on it, and on AP, QA, RF, RP, SP and VM as well.
+
+The intrusion cluster is six rows across two pages: IDS and IPS, HIDS and HIPS
+<Cite page={314} />, NIDS and NIPS. <Cite page={315} /> The letter that varies is the one
+that decides what the thing does. D is detection, which reports. P is prevention, which
+intervenes. H is host-based and N is network-based.
+
+Four consecutive rows read CSA, CSIRC, CSO and CSP, and they are an agency, a capability,
+an officer and a provider in that order. <Cite page={313} /> Two pages later, SP is a
+Special Publication and SPRC is the Security Policy Resource Center. <Cite page={316} />
+
+## Which entries name a person
+
+Seven rows name a role somebody has to hold: **AC**, Agency Coordinator, and **CSO**, CJIS
+Systems Officer <Cite page={313} />; **DAA**, Designated Approving Authority, **ISO**,
+Information Security Officer, and **LASO**, Local Agency Security Officer
+<Cite page={314} />; **SCO**, State Compact Officer, and **TAC**, Terminal Agency
+Coordinator. <Cite page={316} />
+
+Appendix B gives you the title and nothing else. No duty, no appointing authority, no
+restriction on who may hold the post, and no routing between the posts. All of that is in
+§3, which is where to go for whether a role may be outsourced, who appoints it, and how an
+incident travels between the two ISOs. See
+[Roles and responsibilities](/modules/02-roles-and-responsibilities).
+
+<Callout type="trap" title="Expanding an acronym is not reading its definition">
+Fewer than half of the 94 expansions have a matching entry in Appendix A. The rest are
+expanded here and nowhere else, so "CSO means CJIS Systems Officer" is the whole of what
+this policy tells you about the letters, and none of what it tells you about the officer.
+
+The reverse error is quieter and worse. ISO expands to Information Security Officer
+<Cite page={314} />, so in this document ISO is a named individual with an incident
+reporting path, not a standards body that happens to share the initials.
+</Callout>
+
+## What to carry out of here
+
+Two questions settle most of it. **Does this short form have a second meaning in this
+document?** If it is two letters, check the family codes first. **Does the expansion come
+with a test?** If it does, the test is in Appendix A and the expansion was only the way in.

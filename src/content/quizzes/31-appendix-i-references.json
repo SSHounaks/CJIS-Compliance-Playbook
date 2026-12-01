@@ -1,0 +1,205 @@
+{
+  "module": "31-appendix-i-references",
+  "title": "Quiz: Appendix I, references",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "An assessor says your agency is out of compliance because it has not implemented NIST SP 800-46, Security for Telecommuting and Broadband Communications, which is listed in Appendix I. What is the correct response?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Appendix I entries are advisory, so the finding should be downgraded to a recommendation."
+        },
+        {
+          "id": "b",
+          "text": "Appendix I carries no priority marking and imposes nothing; a finding has to rest on a control in the policy that cites the document."
+        },
+        {
+          "id": "c",
+          "text": "Every document in Appendix I is incorporated by reference, so the finding stands."
+        },
+        {
+          "id": "d",
+          "text": "The entry applies only to federal agencies, so a state agency is exempt from everything in Appendix I."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The reference list states no requirement and carries no priority marking, so nothing in it can be the basis of a finding on its own. Option (c) is the misreading the appendix invites, and it is wrong in both directions: listing does not incorporate, and some incorporated standards are not listed. Option (a) is tempting because 'advisory' sounds close, but it concedes that the entry imposes something, which it does not. Option (d) invents a scope limit the appendix never states, and the real answer does not depend on who the agency is.",
+      "citation": "pp. 470-473"
+    },
+    {
+      "id": "q2",
+      "prompt": "Which standards does Appendix I NOT list, despite their being named in the policy's cryptographic requirements?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "FIPS 199 and FIPS 200"
+        },
+        {
+          "id": "b",
+          "text": "FIPS 140-3 and FIPS 197"
+        },
+        {
+          "id": "c",
+          "text": "NIST SP 800-52 and NIST SP 800-77"
+        },
+        {
+          "id": "d",
+          "text": "NIST IR 8523 and CNSS Instruction No. 4009"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Appendix I lists exactly three FIPS publications: 199, 200 and 201. The two that SC-13's cryptographic requirements turn on, FIPS 140-3 and FIPS 197, appear nowhere in the appendix, which is the sharpest evidence that this list is not the inventory of incorporated standards. Option (a) names two FIPS entries that are present. Options (c) and (d) name NIST and CNSS entries that are also present; they tempt because the SP 800-series entries look like filler and the CJIS-specific ones look too important to be in a mere bibliography.",
+      "citation": "pp. 470-473"
+    },
+    {
+      "id": "q3",
+      "prompt": "Appendix I lists FIPS 201, Personal Identity Verification for Federal Employees and Contractors. Where does an actual obligation to use FIPS 201-approved products come from?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "From the Appendix I entry itself, once an agency deploys PIV cards."
+        },
+        {
+          "id": "b",
+          "text": "From an acquisition control in §5, which directs agencies to employ only products on the FIPS 201-approved products list for PIV capability."
+        },
+        {
+          "id": "c",
+          "text": "From Appendix A, which defines Personal Identity Verification."
+        },
+        {
+          "id": "d",
+          "text": "From FISMA, which is also listed in Appendix I."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "SA-4's acquisition-process enhancement is the citing control, and its text is in §5 rather than on these four pages, so read it there before quoting it. Option (a) is the error the whole module is about: the bibliography line gives a title, not a duty. Option (c) confuses two non-normative appendices; a definition fixes the meaning of a term and still imposes nothing. Option (d) is tempting because FISMA is genuine federal law, but a statute appearing in a reference list is not how this policy creates an obligation on an agency.",
+      "citation": "p. 470"
+    },
+    {
+      "id": "q4",
+      "prompt": "The entry tagged [NIST SP 800-30] is titled 'Risk Management Guide for Information Technology Systems' but prints its publication number as 800-36. How should a reader resolve it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "By the printed publication number, 800-36, because the number is more precise than a title."
+        },
+        {
+          "id": "b",
+          "text": "By the title, since it is the only field not contradicted by another field in the same entry."
+        },
+        {
+          "id": "c",
+          "text": "By treating both 800-30 and 800-36 as the same document under two numbers."
+        },
+        {
+          "id": "d",
+          "text": "By ignoring the entry, since a self-contradictory entry has no effect."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The bracket tag and the trailing publication number disagree, and 800-36 has its own separate entry on the same page with a different title, so the two numbers are not interchangeable. Option (a) sounds disciplined and is the usual instinct with citations, but here the number is the field that is wrong. Option (c) is ruled out by the presence of a distinct 800-36 entry. Option (d) over-corrects: the entry still identifies a real document, and the same defect appears in three other entries, so discarding them all is not a usable rule.",
+      "citation": "p. 470"
+    },
+    {
+      "id": "q5",
+      "prompt": "Which of these are true of Appendix I as printed? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two entries are marked DRAFT on their face."
+        },
+        {
+          "id": "b",
+          "text": "One listed document is marked For Official Use Only."
+        },
+        {
+          "id": "c",
+          "text": "The list includes a commercially published book."
+        },
+        {
+          "id": "d",
+          "text": "Every entry carries a revision number and a publication date."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "SP 800-60 Revision 1 and SP 800-63-1 are both printed as DRAFT; the CJIS Security Policy Risk Assessment Report is marked For Official Use Only, so a reader cannot obtain it; and 'Surviving Security: How to Integrate People, Process, and Technology, Second Edition, 2004' is a trade book sitting among federal publications. Option (d) is tempting because a bibliography in a federal policy looks uniform at a glance, but the entries are inconsistent: one has no title at all, many carry no date, and only some name a revision.",
+      "citation": "pp. 470-473"
+    },
+    {
+      "id": "q6",
+      "prompt": "Appendix I lists the FBI CJIS Security Addendum, dated 8/2006. What does that entry tell you about where the Addendum's operative text lives?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Addendum is an external FBI document that must be obtained separately from the policy."
+        },
+        {
+          "id": "b",
+          "text": "The entry is a provenance note; the policy reproduces the Addendum in full in a later appendix."
+        },
+        {
+          "id": "c",
+          "text": "The entry replaces the Addendum, so the bibliography line is the controlling version."
+        },
+        {
+          "id": "d",
+          "text": "The Addendum applies only to federal contractors, so most readers can skip it."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The reference line records the Addendum's date and origin, while the document itself is printed as its own appendix with a signature block. Option (a) is the trap: a bibliography entry makes a document look external when the policy already carries it. Option (c) inverts the relationship; a reference line never supersedes the text it points at. Option (d) is a scope claim the entry does not make, and it would be a costly assumption for any agency that signs the Addendum.",
+      "citation": "p. 470"
+    },
+    {
+      "id": "q7",
+      "prompt": "An OMB circular in Appendix I is printed as 'Revised; February 8, 1996'. What is the right way to report that date?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Report it as printed, since the policy does not say whether a later edition applies."
+        },
+        {
+          "id": "b",
+          "text": "Silently substitute the current edition of the circular, because the old one is obsolete."
+        },
+        {
+          "id": "c",
+          "text": "Treat the entry as withdrawn, because a 1996 date cannot bind anyone today."
+        },
+        {
+          "id": "d",
+          "text": "Report both the printed date and a determination that the superseded edition no longer governs."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The appendix prints a date and says nothing about currency, so reporting the date as printed is the only claim the source supports. Options (b) and (d) both look more helpful and are the same error: supplying a conclusion about which edition governs that the policy never states. Option (c) goes further still, treating a stale date as a withdrawal; the entry's age is a fact about the bibliography, not a ruling on the circular's status.",
+      "citation": "p. 472"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "module": "30-appendix-g-best-practices",
+  "title": "Quiz: Appendix G, Best Practices",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-enforcement-status",
+      "prompt": "An assessor reviews your agency and finds you have implemented none of the virtualization mitigations listed in G.1. What is the correct characterisation of that fact?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "It is not a finding. Appendix G states best practices and creates no requirement for an assessor to test against." },
+        { "id": "b", "text": "It is a finding, because Appendix G is part of the published policy and everything in the policy is auditable." },
+        { "id": "c", "text": "It is a deferred finding, because unmarked material sits in the zero-cycle until 2027-09-30." },
+        { "id": "d", "text": "It is a finding only if your agency runs virtual environments that process CJI." },
+        { "id": "e", "text": "It depends on whether the CSO has adopted Appendix G locally." }
+      ],
+      "correct": ["a"],
+      "explanation": "Appendix G says what it is in a single sentence: this appendix contains best practices. It states no requirement, carries no priority marking, and uses 'shall' twice in 110 pages, both times inside quoted NIST text. Option b is the most common error and the most expensive one, because it treats page count as authority. Option c is the subtler trap: unmarked material in the body of a policy area does default to an existing requirement under the marking rule, and the zero-cycle does defer Priority 2 to 4, but neither mechanism can reach text that imposes no obligation in the first place. Option d confuses applicability with enforceability; if there were a requirement here it would bind virtualized agencies, but there is not. Option e invents a local-adoption mechanism Appendix G does not describe.",
+      "citation": "p. 352"
+    },
+    {
+      "id": "q2-nist-p1-reprint",
+      "prompt": "G.5 reprints, verbatim, the line \"P1 LOW Not Selected MOD AC-6 (1) (2) (5) (9) (10)\". What does that P1 tell you about your obligations?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Nothing. It is NIST SP 800-53 Rev 4's own sequencing code and baseline allocation, reprinted along with the control text." },
+        { "id": "b", "text": "That AC-6 is marked [Priority 1] in CJISSECPOL and is therefore sanctionable today." },
+        { "id": "c", "text": "That AC-6 is in the zero-cycle at Priority 1 and becomes enforceable on 2027-09-30." },
+        { "id": "d", "text": "That the five listed enhancements are the ones CJIS has adopted for AC-6." }
+      ],
+      "correct": ["a"],
+      "explanation": "Two vocabularies collide on the same two characters. NIST Rev 4 used P1, P2, P3 to sequence implementation; CJISSECPOL uses bracketed Priority markings to say what is sanctionable and when. G.5 is quoting the former. Option b happens to reach a true conclusion about AC-6 by an invalid route, which is exactly what makes it dangerous: cite the reprint at audit and you have cited a document the appendix itself says is not enforceable under the CJIS Security Policy. Option c misreads the zero-cycle, which defers Priority 2 to 4 and never Priority 1. Option d fails on the detail: the Rev 4 MOD baseline printed here omits AC-6(7), which CJIS does adopt, so copying the enhancement list out of Appendix G gives you the wrong scope. Take the list from the List of Priorities.",
+      "citation": "p. 412"
+    },
+    {
+      "id": "q3-cloud-key-custody",
+      "prompt": "Using G.3's scenarios: in which case must the cloud provider's administrators undergo fingerprint-based background checks and security awareness training?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Scenario 2, where CJI is decrypted inside the provider's virtual environment, so administrators able to reach that environment can see unencrypted CJI." },
+        { "id": "b", "text": "Scenario 1, where the agency encrypts before upload and holds the keys, because the data is still CJI while it sits in the provider's storage." },
+        { "id": "c", "text": "Both scenarios, because any provider storing CJI is a private contractor handling CJI." },
+        { "id": "d", "text": "Neither, provided the provider holds a FedRAMP or SOC Type 2 authorization." }
+      ],
+      "correct": ["a"],
+      "explanation": "The hinge is where decryption happens, not where the bytes live. In Scenario 1 the agency encrypts before upload and keeps the keys, and G.3 says the provider's employees would not need fingerprint-based background checks nor security awareness training, because only key holders can see CJI in unencrypted form. In Scenario 2 the same data is decrypted inside the provider's virtual environment, and anyone with access to that environment must be identified and subjected to those controls. Option b is tempting because 'our CJI is on their disks' feels like it should settle it, and it does not. Option c over-applies the right instinct and loses the distinction the scenarios exist to teach. Option d is the procurement shortcut G.3 explicitly closes: those authorizations do not guarantee compliance with the CJIS Security Policy. Remember that these are worked illustrations in a non-normative appendix; the obligations themselves sit in the PS and AT families.",
+      "citation": "pp. 370-371"
+    },
+    {
+      "id": "q4-fips-certified",
+      "prompt": "A vendor states: \"Our module implements FIPS Approved algorithms and has algorithm certificates, and has been independently reviewed and tested to comply with FIPS 140-2.\" Per the NIST FAQ reproduced in G.6, is that acceptable conformance?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "No. NIST answers no to both of those claims. Conformance requires a reference to the validation certificate number, and the module must be the same version or part number as the certificate." },
+        { "id": "b", "text": "Yes. Algorithm certificates are issued by the same programme and are the evidence the standard asks for." },
+        { "id": "c", "text": "Yes, provided the independent review was carried out by an accredited CST laboratory." },
+        { "id": "d", "text": "No, because FIPS 140-2 cannot be satisfied by any commercial module." }
+      ],
+      "correct": ["a"],
+      "explanation": "G.6 reproduces NIST's own list of eight vendor claims and marks seven of them no. Both halves of this vendor's sentence appear on that list, and both get a no. Only one claim gets a yes: the module has been validated and has received a certificate number. Options b and c are the two most plausible near-misses in real procurement: algorithm certificates are real documents and CST laboratories are the right laboratories, which is precisely why those claims get used to stand in for the validation they are not. Option d overcorrects; validated modules exist, and the whole point of the certificate number is that you can check. One thing this page does not tell you: Appendix G never mentions FIPS 140-3, which is the standard SC-13 actually requires, so use the method here and get the standard from the control.",
+      "citation": "p. 426"
+    },
+    {
+      "id": "q5-device-tracking",
+      "prompt": "G.4 says device tracking \"is not currently required in the CJIS Security Policy but should be applied to agency owned devices where possible\". How should an agency treat that sentence?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "As advice that labels its own status. Tracking is worth doing as risk mitigation, and its absence cannot be written up as a finding." },
+        { "id": "b", "text": "As a requirement, because 'should' in a federal security policy carries the same force as 'shall'." },
+        { "id": "c", "text": "As a requirement that applies only to agency owned devices and not to BYOD." },
+        { "id": "d", "text": "As obsolete text, since AC-19 now requires tracking for all mobile devices." }
+      ],
+      "correct": ["a"],
+      "explanation": "This is one of the honest sentences in Appendix G: it states its own enforcement status before giving the advice. Option b is the single most common misreading of the whole appendix, and it is worth testing against the counts: across 110 pages 'shall' appears twice and 'should' appears over a hundred times, which is what a guidance document looks like. Option c is tempting because the sentence does name agency owned devices, but the scoping is about where the advice is practical, not about where a requirement lands; G.4 goes on to say tracking on personally owned devices raises employee privacy concerns and needs legal concurrence. Option d invents a control obligation; if you want to know what AC-19 requires, read AC-19 rather than inferring it from a sentence in an appendix.",
+      "citation": "p. 400"
+    },
+    {
+      "id": "q6-where-to-look",
+      "prompt": "You need to know how to satisfy CJIS auditing and access control requirements on a smartphone running a limited-feature operating system. Which part of Appendix G is written for that, and what is its standing?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "G.4, the Mobile Appendix, pp. 384 to 404. It is organised by CJIS control family, and its own preamble says its recommendations do not supersede or modify the policy's requirements." },
+        { "id": "b", "text": "G.4, the Mobile Appendix, pp. 384 to 404. It is the one part of Appendix G that is normative, because Policy Area 20 incorporates it by reference." },
+        { "id": "c", "text": "G.1, Virtualization, pp. 353 to 355, since a limited-feature operating system sandboxes each application." },
+        { "id": "d", "text": "G.9, the NIST Authentication Primer, pp. 450 to 461, since device access is an authentication problem." }
+      ],
+      "correct": ["a"],
+      "explanation": "G.4 is the longest sub-appendix at 21 pages and the only one walked through section by section against CJIS control families, which is what makes it the most useful part of Appendix G and also the easiest to mistake for policy. Option b is the trap, and it is a near miss rather than a wild guess: G.4 really does read like policy, it uses compliance language throughout, and it names controls on almost every page. Its own preamble settles it. Option c confuses application sandboxing with server virtualization, and G.1 is three pages of 2008 trade-press quotations in any case. Option d picks a real sub-appendix for the wrong problem: G.9 catalogues NIST authenticator types and says nothing about auditing on a handset.",
+      "citation": "p. 384"
+    },
+    {
+      "id": "q7-aal2-primer",
+      "prompt": "G.9 states that the risk profile for CJIS is AAL2, and separately gives a memorized secret minimum of eight characters if chosen by the user. Which statements about this material are correct? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "G.9 labels itself a quick-reference guide prepared for attendees of the 2022 CJIS ISO Symposium." },
+        { "id": "b", "text": "G.9 states that the CJIS Security Policy takes precedence when making decisions about procuring products." },
+        { "id": "c", "text": "The character minimums are NIST's figures as summarised for a conference audience, so the binding authenticator rules are in IA-5, not here." },
+        { "id": "d", "text": "Because G.9 names AAL2 explicitly, the AAL2 statement is enforceable even though the rest of Appendix G is not." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "The first page of G.9 does three useful things at once: it dates itself to a 2022 symposium, it promises a policy update 'later this year', and it tells you outright that the policy takes precedence over the primer. That is unusually candid for reference material and it is the reason a and b are true. Option c follows: a summarised NIST figure is a good orientation and a bad citation, so take authenticator requirements from IA-5. Option d is the one to watch, because it is how non-normative text gets promoted in practice. Naming a specific value does not change the standing of the document that names it, and the same page that gives you AAL2 is the page that tells you to go and check the policy. The AAL2 statement is worth knowing precisely because it points you at IA-2; it is not itself the requirement.",
+      "citation": "p. 451"
+    }
+  ]
+}

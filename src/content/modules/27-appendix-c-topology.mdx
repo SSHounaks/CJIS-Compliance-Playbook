@@ -1,0 +1,133 @@
+---
+title: 'Appendix C: Network Topology Diagrams'
+shortTitle: 'Network diagrams'
+order: 27
+part: 'appendix'
+outlineRef: 'C'
+summary: >-
+  Four example drawings and two pages of prose telling you not to treat them as a standard.
+  The appendix sets an expected quality of documentation, names CM-2 Baseline Configuration
+  as the control it supports, and endorses nothing it depicts.
+pdfPages: { start: 317, end: 322 }
+covers: ['C.1-A', 'C.1-B', 'C.1-C', 'C.1-D']
+enforcement: 'non-normative'
+readingMinutes: 4
+objectives:
+  - State what Appendix C says its diagrams are for, and the limit it puts on them twice on one page.
+  - Name the control the appendix ties the diagrams to, and say where the obligation to produce a drawing actually comes from.
+  - List the three details the appendix says a real agency's diagram carries that the examples deliberately leave out.
+  - Say what the depiction of a vendor product in an example diagram means, and what it does not.
+  - Find each of the four figures by page in the source viewer and say what each one is a diagram of.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Appendix C is six pages: two of prose and four full-page drawings. The prose opens by saying
+what the drawings are not. The diagrams labeled C.1-A through C.1-D are examples for agencies
+to use during the development, maintenance, and update stages of their own network diagrams,
+and their stated purpose is to aid agencies in their understanding of diagram expectations.
+<Cite page={317} /> Then the limit, in the appendix's own words.
+
+<Callout type="source" title="Appendix C, opening prose">
+"...should not be construed as a mandated method for network topologies."
+</Callout>
+
+It makes the same point a second time, about C.1-A, in different words: these diagrams in no
+way constitute a standard for network engineering, but rather, for the expected quality of
+documentation. <Cite page={317} />
+
+<Callout type="trap" title="An appendix is not automatically a requirement, and that cuts both ways">
+The first wrong reading treats the drawings as a template, so an agency redraws its network
+to resemble C.1-B, or accepts a finding that its topology is wrong because it does not match
+the example. The appendix disclaims that twice on one page. <Cite page={317} />
+
+The second wrong reading overcorrects: if the appendix is not mandatory, the drawing must be
+optional. It is not. The appendix exists because by using these example drawings as a
+guideline, agencies can form the foundation for ensuring compliance with
+<ControlId id="CM-2" /> Baseline Configuration. <Cite page={317} /> The example is optional.
+The artefact is not, and the control text and its enforcement status are in
+[Configuration Management](/modules/09-configuration-management).
+</Callout>
+
+## Why a drawing is an audit artefact
+
+Network diagrams are integral to demonstrating the manner in which each agency ensures
+criminal justice data is afforded appropriate technical security protections and is protected
+during transit and at rest. <Cite page={317} /> That is the sentence to quote when a diagram
+is treated as an operations convenience that engineering will update when it gets time. The
+appendix gives an operational reason as well, troubleshooting and optimization, but the audit
+reason is the one above. <Cite page={317} />
+
+## The four figures, and where to look at them
+
+The appendix numbers them two ways, which matters if you are searching the PDF. The prose
+calls them Appendix C.1-A through C.1-D, while the captions printed under the drawings read
+Figure C-1-A through Figure C-1-D. <Cite page={317} /> <Cite page={319} to={322} />
+
+- **C.1-A**, <Cite page={319} />, conceptual connections between various agencies. An overview
+  of the types of agencies that can be involved in handling of CJI and several ways those
+  interconnections might occur. The appendix asks you to note the types of network interfaces
+  in use between agencies: in some cases dedicated circuits with encryption mechanisms, in
+  other cases VPNs over the Internet. It is explicitly not intended to demonstrate the level
+  of detail required for any given agency's documentation. <Cite page={317} />
+- **C.1-B**, <Cite page={320} />, a conceptual state law enforcement agency. Common
+  technologies, some compulsory per CJIS policy and some optional, including Mobile Broadband
+  cards, VPNs, Firewalls, Intrusion Detection Devices and VLANs. <Cite page={317} />
+- **C.1-C**, <Cite page={321} />, a conceptual county law enforcement agency. Proprietary
+  Packet-over-RF infrastructures and advanced authentication techniques, included to reflect
+  the diversity in the community and to show that agencies can act as proxies for other
+  agencies. <Cite page={317} to={318} />
+- **C.1-D**, <Cite page={322} />, a conceptual municipal agency, presumably a small one that
+  lacks any precinct-to-patrol data communications. The appendix calls it one of the smallest
+  designs that could be assembled that, assuming all other details are properly considered,
+  would meet the criteria for <ControlId id="CM-2" /> Baseline Configuration. <Cite page={318} />
+
+Open the pages and look at the drawings. What the appendix teaches is an expected quality of
+documentation, and you can only judge that by eye.
+
+<Callout type="trap" title="The omissions in C.1-B to C.1-D are not permissions">
+Each simplification comes with its own correction attached in the same paragraph, so copying
+the example's level of detail inherits the gap without the correction.
+
+**Manufacturer and model.** Omitted from C.1-B through C.1-D, but it is expected that any
+agency producing such documentation will provide diagrams with full manufacturer and model
+detail for each element of the diagram. <Cite page={317} />
+
+**Components.** C.1-B omits high-availability complexity and shows only the major moving parts
+for clarity, and the appendix immediately notes that the Policy requires the logical location
+of all components be shown. <Cite page={317} />
+
+**Client counts.** The quantities of clients should be documented in order to assist the
+auditor in understanding the scale of assets and information being protected. <Cite page={317} />
+
+So "we matched Appendix C" defends a diagram that is missing three things Appendix C told you
+to put in.
+</Callout>
+
+## Icons and products carry nothing
+
+Agencies are not required to use the identical icons depicted in the example diagrams, and
+should not construe any depiction of a particular vendor product as an endorsement of that
+product by the FBI CJIS Division. <Cite page={317} /> Those are two separate statements. The
+first frees your drawing conventions. The second forecloses a procurement argument: a product
+shown in a federal security policy's own example has not been blessed by the FBI, and citing
+it that way in a bid misrepresents the source.
+
+<Callout type="enforcement" title="Nothing in Appendix C is independently sanctionable">
+No priority marking and no "shall" appears in the appendix's prose. <Cite page={317} to={318} />
+The one requirement-sounding sentence, that the Policy requires the logical location of all
+components be shown, points outward at the Policy rather than creating a rule here.
+<Cite page={317} /> Your diagram is audited through <ControlId id="CM-2" />, not through a
+comparison against these four figures.
+</Callout>
+
+## Three checks to leave with
+
+1. Open your network diagram beside <Cite page={320} />: does every element carry
+   manufacturer and model detail, and are client quantities on the page?
+2. Confirm the drawing shows the logical location of all components, including the
+   high-availability pairs that the example omitted for clarity. <Cite page={317} />
+3. If anyone cites Appendix C as the reason a topology or a product is required, send them
+   the sentence saying the diagrams are not a mandated method. <Cite page={317} />

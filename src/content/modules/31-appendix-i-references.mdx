@@ -1,0 +1,144 @@
+---
+title: 'Appendix I: a list of documents is not a list of requirements'
+shortTitle: 'References'
+order: 31
+part: 'appendix'
+outlineRef: 'I'
+summary: >-
+  Appendix I names sixty external documents and requires none of them. Force comes from the
+  §5 control that cites a standard, never from the bibliography line. The categories, the
+  entries worth knowing, and the two standards doing the most work in §5 that this list omits.
+pdfPages: { start: 470, end: 473 }
+covers: ['FIPS 199', 'FIPS 200', 'FIPS 201', 'NIST IR 8523', 'NIST SP 800-series', 'CNSS Instruction No. 4009', 'FISMA', 'OMB Circular A-130', 'OMB M-07-16', 'USC Title 5 Section 552', 'USC Title 44 Section 3506', 'FBI Security Addendum', 'CJIS Security Policy Risk Assessment']
+enforcement: 'non-normative'
+readingMinutes: 5
+objectives:
+  - Name the categories of document Appendix I lists and the issuer behind each.
+  - Explain why listing a document here creates no obligation, and say what does create one.
+  - Give a §5 control that reaches a listed standard, and name two incorporated standards this list omits.
+  - Resolve an entry whose bracket tag, title and publication number disagree with each other.
+  - Report an entry's printed date, revision and draft status without inferring whether a later edition applies.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Appendix I is a bibliography: sixty entries over four pages, carrying no priority marking,
+no "shall", and nothing an assessor could write up as a finding. <Cite page={470} to={473} />
+It imposes nothing at all, which is why readers skip it, and why skipping it costs more than
+it appears to.
+
+Several of the documents named here are load-bearing elsewhere in the policy. Where a
+control tells you to buy from a named approved list, that external document starts governing
+your build. The obligation comes from the control. Appendix I only supplies the full title of
+what the control pointed at.
+
+## What the sixty entries are
+
+Sorted by issuer, the appendix is five piles and an oddity.
+
+**Statute.** Three entries: FISMA, printed as the Federal Information Security Management
+Act of 2002, House of Representatives Bill 2458, Title III; United States Code Title 5
+Section 552, on public information and agency records; and Title 44 Section 3506, Federal
+Information Policy. <Cite page={470} to={473} />
+
+**Executive and OMB material.** The appendix opens with a White House memorandum,
+"Designation and Sharing of Controlled Unclassified Information (CUI)", dated May 9, 2008.
+<Cite page={470} /> Six OMB items follow: Circular A-130, and memoranda M-04-04, M-06-15,
+M-06-16, M-06-19 and M-07-16. Four of the five memoranda concern personally identifiable
+information, covering safeguarding, breach response and incident reporting.
+<Cite page={472} to={473} />
+
+**FIPS.** Exactly three: FIPS 199 on security categorization, FIPS 200 on minimum security
+requirements, and FIPS 201-1 on Personal Identity Verification for federal employees and
+contractors. <Cite page={470} />
+
+**NIST.** The bulk of the appendix: forty-two Special Publications in the 800-series, plus
+NIST Internal Report 8523, Multi-Factor Authentication for Criminal Justice Information
+Systems. <Cite page={470} to={472} /> The SP entries spread across risk management,
+contingency planning, public key technology, PIV, wireless, VoIP, forensics and cloud
+computing.
+
+**CNSS and FBI.** One CNSS item, Instruction No. 4009, the National Information Assurance
+Glossary, dated 26 April 2010. Two FBI documents: the CJIS Security Policy Risk Assessment
+Report of August 2008, prepared by Noblis for the CJIS Division and marked For Official Use
+Only, and the CJIS Security Addendum, 8/2006. <Cite page={470} />
+
+**And one trade book**, Surviving Security: How to Integrate People, Process, and
+Technology, Second Edition, 2004. <Cite page={473} />
+
+<Callout type="trap" title="Listed is not incorporated, and incorporated is not always listed">
+Appearing in Appendix I confers no authority: nothing on these pages carries a priority
+marking, so no entry can stand alone as a requirement. <Cite page={470} to={473} /> What
+binds is a control in §5 that names the document, and the clean example is
+<ControlId id="SA-4" /> enhancement (10), whose control text directs an agency to employ only
+information technology products on the FIPS 201-approved products list for PIV capability.
+FIPS 201 is the third of the three FIPS entries here. <Cite page={470} /> That control text
+sits in §5, not on these pages, so read it there before quoting it.
+
+The reverse direction catches more people. This list is **not** the inventory of documents
+the policy incorporates. The cryptographic requirements under <ControlId id="SC-13" /> turn
+on FIPS 140-3 and FIPS 197, and neither number appears anywhere in Appendix I.
+<Cite page={470} to={473} /> An agency treating this appendix as the authoritative set of
+external standards will miss the two that do the most work.
+</Callout>
+
+## Which entries a reader will actually meet
+
+Most of the SP 800-series entries are background reading that no control turns into a
+requirement. Four of the sixty are worth knowing by sight.
+
+NIST IR 8523 is the one written for this audience: multi-factor authentication for criminal
+justice information systems, rather than for federal agencies generally. <Cite page={470} />
+CNSS Instruction No. 4009 is the National Information Assurance Glossary, so it is a
+vocabulary source rather than a control document. <Cite page={470} /> FIPS 201 is the PIV
+standard the acquisition control above points at. <Cite page={470} />
+
+The fourth is the Security Addendum entry, the easiest to misread as a pointer to something
+external. The policy reproduces that document in full, with its own signature block, as
+[Appendix H](/modules/25-appendix-h-security-addendum). The Appendix I line gives its date
+and origin, not the operative text. <Cite page={470} />
+
+One entry cannot be followed at all: the CJIS Security Policy Risk Assessment Report is
+marked For Official Use Only. <Cite page={470} /> It records provenance; it is not reading
+material.
+
+## Dates, revisions and drafts, as printed
+
+Report what the page prints and stop there. The policy never says whether a superseded
+edition still applies, so neither does this module.
+
+What the page prints: Circular A-130 is marked "Revised; February 8, 1996"; CNSS 4009 is
+dated 26 April 2010; the FBI risk assessment is August 2008; FIPS 199 is February 2004 and
+FIPS 200 is March 2006. <Cite page={470} to={472} /> Two entries carry DRAFT on their face,
+SP 800-60 Revision 1 and SP 800-63-1, and SP 800-53 is listed at Revision 2.
+<Cite page={471} /> Several titles date themselves: guidance for securing Microsoft Windows
+XP systems, guidelines on PDA forensics, and guidelines on cell phone and PDA security.
+<Cite page={471} to={472} />
+
+<Callout type="trap" title="The bracket tag, the title and the publication number can disagree">
+Four entries are defective in ways that make the short tag unsafe to follow on its own.
+
+The entry tagged `[NIST SP 800-30]` is titled Risk Management Guide for Information
+Technology Systems but gives its publication number as 800-36, which has its own separate
+entry further down the same page. <Cite page={470} /> The entry tagged `[NIST SP 800-63-3]`
+is titled Digital Identity Guidelines and gives its number as 800-63-4, and a second
+800-63 entry sits above it. <Cite page={471} /> The entry tagged `[NIST SP 800-64]` has no
+title at all, only the number repeated. <Cite page={471} /> And M-07-16 is introduced as an
+"OMB Meme". <Cite page={473} />
+
+Resolve by **title**, which is the field no other field in the same entry contradicts. Where
+there is no title, as with 800-64, the entry identifies nothing beyond a number, so confirm
+it against the control that cites it rather than against this page.
+</Callout>
+
+## Three questions to put to any entry
+
+1. **Who issued it?** Statute, executive memorandum, FIPS, NIST, CNSS and FBI are six
+   different kinds of authority, and the pile tells you how to argue about it.
+2. **Does a control name it?** If no §5 control cites the document, the document asks nothing
+   of you. If one does, read the control's wording, because that wording is what an assessor
+   measures.
+3. **Can you obtain it?** One entry here is For Official Use Only and one is a commercial
+   book. <Cite page={470} to={473} />

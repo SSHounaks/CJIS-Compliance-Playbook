@@ -1,0 +1,134 @@
+{
+  "module": "28-appendix-d-agreements",
+  "title": "Quiz: Appendix D, sample information exchange agreements",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-samples-not-mandated",
+      "prompt": "An agency drafts its own management control wording rather than copying the text of D.2. An assessor objects that the agreement \"does not follow Appendix D\". Who is right?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The assessor. §5.1.1 incorporates Appendix D by reference, so the sample wording is the required wording."
+        },
+        {
+          "id": "b",
+          "text": "The agency. Appendix D states that it contains sample agreements, and the test is whether the agreement meets §5.1's requirements, not whose sentences it uses."
+        },
+        {
+          "id": "c",
+          "text": "The assessor, but only for D.2, which is the one sample the policy makes mandatory."
+        },
+        {
+          "id": "d",
+          "text": "Neither. Any departure from Appendix D wording has to be approved in advance by the FBI CJIS Division."
+        }
+      ],
+      "correct": ["b"],
+      "explanation": "Appendix D describes itself in one line as containing sample information exchange agreements, and §5.1.1 points at it for examples. Option a is tempting because Appendix D is printed inside the policy and looks as authoritative as §5; the giveaway is the word sample. Option c singles out D.2 for no reason in the text; the appendix draws no distinction of that kind between its four documents. Option d confuses two separate facts: the FBI is a party to D.1, D.3 and D.4, which can be amended only with the parties' written concurrence or mutual consent, but D.2 has no FBI party and an agency's own agreement wording needs no FBI sign-off.",
+      "citation": "p. 323"
+    },
+    {
+      "id": "q2-which-documents",
+      "prompt": "Which documents does Appendix D actually print? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "A CJIS User Agreement, signed by a CSO, IA official or SIB Chief and by an FBI CJIS Division Assistant Director" },
+        { "id": "b", "text": "A one-page Management Control Agreement between two government bodies" },
+        { "id": "c", "text": "A Noncriminal Justice Agency Agreement and Memorandum of Understanding with the FBI" },
+        { "id": "d", "text": "An Interagency Connection Agreement for interim remote latent users" },
+        { "id": "e", "text": "The CJIS Security Addendum, for signature by a private contractor" },
+        { "id": "f", "text": "A Security Addendum Certification page, for signature by a contractor employee" }
+      ],
+      "correct": ["a", "b", "c", "d"],
+      "explanation": "Appendix D prints exactly four documents, D.1 through D.4, and the first four options name them. Options e and f are the single most common mistake about this appendix: they are real instruments, but they live in Appendix H, not here. Nothing in Appendix D is signed by a private business at all, and the only places a contractor is mentioned are inside Part 3's one-line descriptions of other FBI documents and in the rule that an IA official may not be a contract employee. Going to Appendix D for \"the contractor agreement\" and leaving with D.3 is how a vendor ends up papered with a connectivity MOU.",
+      "citation": "pp. 324-343"
+    },
+    {
+      "id": "q3-ia-official",
+      "prompt": "A state has outsourced its CJIS network operations. The vendor proposes that its own senior engineer, who already plans the hardware, software and training, be named as the Interface Agency official on the User Agreement. Is that acceptable?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Yes, provided the engineer has signed the Security Addendum Certification page." },
+        { "id": "b", "text": "Yes, because the IA official role is defined by the duties performed, and the engineer performs them." },
+        { "id": "c", "text": "No. Part 1 states that the IA official shall not be a contract employee." },
+        { "id": "d", "text": "No, unless the state CSO concurs in writing and keeps the concurrence on file." }
+      ],
+      "correct": ["c"],
+      "explanation": "Part 1 defines the IA official as an employee of the IA responsible for planning the agency's hardware, software, funding and training, and then adds one flat sentence: the IA official shall not be a contract employee. Options a and b both describe exactly the person the sentence excludes, and b is especially tempting because the engineer really does perform the duties; the definition makes employment status, not competence, the test. Option d invents a cure. No concurrence is offered anywhere in the User Agreement for this restriction, and the signature block already requires a concurring agency head for reasons unconnected to it.",
+      "citation": "p. 324"
+    },
+    {
+      "id": "q4-mca-parties",
+      "prompt": "What relationship does the D.2 Management Control Agreement sample paper, and who appears in its signature block?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "A criminal justice agency and a private vendor, signed by the vendor's security officer and the agency head." },
+        { "id": "b", "text": "A criminal justice agency and a state administrative department, signed by two CIOs named John Smith and Joan Brown." },
+        { "id": "c", "text": "A CJIS Systems Agency and the FBI, signed by the CSO and an FBI Assistant Director." },
+        { "id": "d", "text": "Two criminal justice agencies exchanging records, signed by both agency heads." }
+      ],
+      "correct": ["b"],
+      "explanation": "The sample runs between the criminal justice agency and a state Department of Administration, and the signature lines carry two invented people, John Smith and Joan Brown, both styled CIO. Option a is the reading most readers arrive with, because management control is usually discussed in the context of outsourcing; D.2's counterparty is a government IT provider, and a private vendor signs the Security Addendum instead. Option c is wrong because D.2 is the only sample in Appendix D with no FBI party. Option d describes an agency-to-agency exchange, which is a different instrument; D.2 is about who controls the infrastructure, not who receives the records. The practical point is that both names are placeholders and both get copied through by accident.",
+      "citation": "p. 337"
+    },
+    {
+      "id": "q5-d3-mismatch",
+      "prompt": "A noncriminal justice agency is told to \"use the Appendix D NCJA agreement\" to cover its handling of CHRI. What will it find under the D.3 heading?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "A memorandum of understanding with the FBI about third-party connectivity to the CJIS Division's Wide Area Network." },
+        { "id": "b", "text": "An agreement covering personnel screening, dissemination limits and the handling of criminal history record information." },
+        { "id": "c", "text": "The Compact Council's Security and Management Control Outsourcing Standards." },
+        { "id": "d", "text": "A management control agreement adapted for noncriminal justice agencies." }
+      ],
+      "correct": ["a"],
+      "explanation": "The appendix heading reads Noncriminal Justice Agency Agreement & Memorandum of Understanding, but the document underneath is an MOU between the FBI and a requesting organization for the establishment and accommodation of third-party connectivity to the CJIS WAN, in nine numbered sections about equipment, circuits, patching, monitoring and who pays for the line. Option b is what the heading leads a reader to expect and is the reason this trap works; no clause of that kind appears in D.3. Option c names a real document, but it is only listed in D.1's Part 3 as an incorporated reference, not printed here. Option d describes D.2, which is a different sample with different parties.",
+      "citation": "p. 338"
+    },
+    {
+      "id": "q6-contract-prevails",
+      "prompt": "A requesting organization's contract with the FBI says one thing about an obligation and the D.3 MOU says another. Which governs?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The MOU, because it is reproduced in the CJIS Security Policy and the contract is not." },
+        { "id": "b", "text": "The contract. D.3 states that where its terms conflict with the contract's, the contract will prevail." },
+        { "id": "c", "text": "Whichever was executed later, under ordinary rules of construction." },
+        { "id": "d", "text": "Neither until the FBI resolves the conflict, since only the FBI may modify the MOU." }
+      ],
+      "correct": ["b"],
+      "explanation": "D.3 settles this explicitly: unless otherwise contained in an associated contract the enclosed terms apply, and if there is a conflict between terms in both the contract and the MOU, the contract will prevail. Option a is tempting because printing inside a federal policy feels like seniority, but D.3 subordinates itself by its own words. Option c imports a general rule the document displaces. Option d carries across an assumption from the Security Addendum, where the instrument may be modified only by the FBI and not by the parties to the appended agreement; that is the opposite hierarchy, and mixing the two is a reliable way to get this backwards.",
+      "citation": "p. 339"
+    },
+    {
+      "id": "q7-part6",
+      "prompt": "The designated CSO on a signed User Agreement retires. Which statements about what happens next are correct? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "A new User Agreement must be executed by the appropriate designated official." },
+        { "id": "b", "text": "The existing User Agreement lapses on the day the official vacates the post." },
+        { "id": "c", "text": "The existing User Agreement remains in effect, because the Acknowledgment and Certification is executed in a representative capacity." },
+        { "id": "d", "text": "The FBI designated federal officer is notified, with the acting and incoming officials named." },
+        { "id": "e", "text": "Re-execution is needed only if the agency also changes which Part 2 systems it uses." }
+      ],
+      "correct": ["a", "c", "d"],
+      "explanation": "Part 6 sets out all three: notification to the FBI designated federal officer, execution of a new User Agreement, and continued effect of the existing one because the certification was signed in a representative capacity rather than personally. Options a and c look contradictory, which is why readers routinely pick one and drop the other; they answer different questions, and continuity of the agreement is not a reason to skip the new execution. Option b is the version people assume when they notice the re-execution requirement. Option e takes a second, independent trigger for re-execution, a change in the systems checked in Part 2, and misreads it as the only one. Part 6 also has the FBI CJIS Division review the agreement every three years regardless.",
+      "citation": "p. 334"
+    },
+    {
+      "id": "q8-d4-vintage",
+      "prompt": "Why is D.4 a poor starting point for a general interagency connection agreement drafted today?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "It has no signature block, so it cannot be executed." },
+        { "id": "b", "text": "It is scoped to interim remote latent users with dial-up or CODIS and NIBIN connectivity to IAFIS, and its last modification note is dated 5/27/2004." },
+        { "id": "c", "text": "It carries a Priority 3 marking, so it sits in the zero-cycle and is not yet enforceable." },
+        { "id": "d", "text": "It applies only to noncriminal justice agencies, which the heading does not say." }
+      ],
+      "correct": ["b"],
+      "explanation": "The appendix heading says Interagency Connection Agreement, but the document is the CJIS WAN User Agreement by Interim Remote Latent Users. It describes its own expiry, provides for direct connectivity to IAFIS by dial-up or through CODIS and NIBIN connections, and closes with a modification note dated 5/27/2004 recording the change of the CTO title to CSO. D.1, by contrast, is marked Revised 08/25/2023 and lists NGI. Option a is false: D.4 has signature lines for the interface agency official, a concurring agency head or state CSO, and an FBI Assistant Director. Option c is the most tempting wrong answer, because priority markings govern so much of this policy; no priority marking appears anywhere in Appendix D. Option d invents a scope restriction the text does not state.",
+      "citation": "p. 348"
+    }
+  ]
+}

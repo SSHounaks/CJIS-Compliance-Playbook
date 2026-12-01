@@ -1,0 +1,106 @@
+{
+  "module": "26-appendix-b-acronyms",
+  "title": "Quiz: Appendix B, acronyms",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "An agreement states that \"the AC will not permit an untrained or non-certified Contractor employee to access CJI.\" Which reading of AC does Appendix B support?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Access Control, the §5 control family, so the clause restates an account management requirement." },
+        { "id": "b", "text": "Agency Coordinator, a person appointed by the Contracting Agency." },
+        { "id": "c", "text": "Access Control List, abbreviated." },
+        { "id": "d", "text": "Either, since Appendix B records both expansions and the sentence does not disambiguate." }
+      ],
+      "correct": ["b"],
+      "explanation": "Appendix B expands AC as Agency Coordinator, and nothing else. Option (a) is the trap this module exists for: AC is also the §5 family code for Access Control, so a reader primed on control families reads a person as a family and turns a staffing duty into a technical one. The shape of the token is the tell, because a family reading is nearly always trailed by a hyphen and a number. Option (c) is a separate row in the same table, ACL, which is not abbreviated further. Option (d) is tempting because the ambiguity is real, but it is not an ambiguity inside Appendix B: the table carries exactly one expansion for AC.",
+      "citation": "p. 313"
+    },
+    {
+      "id": "q2",
+      "prompt": "A contract review memo says \"the SA must be signed by every contractor employee with access.\" What is SA here, and where does the competing meaning come from?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Security Addendum in Appendix B; the competing meaning is System and Services Acquisition, a §5 family code." },
+        { "id": "b", "text": "System and Services Acquisition in Appendix B; the competing meaning is Security Addendum, a §5 family code." },
+        { "id": "c", "text": "Security Awareness, with no competing meaning in the policy." },
+        { "id": "d", "text": "Security Addendum in Appendix B; there is no competing meaning, because family codes are always written with a number." }
+      ],
+      "correct": ["a"],
+      "explanation": "Appendix B expands SA as Security Addendum, the contractual instrument reproduced in Appendix H. The §5 family SA is System and Services Acquisition, the home of controls such as SA-4 and SA-9. Option (b) inverts the two, which is easy to do because both expansions are plausible in a procurement sentence. Option (c) borrows the Awareness and Training vocabulary and invents an expansion the table does not carry. Option (d) gets the first half right and then overstates the rule: a family code usually appears with a number, but it also appears bare as a family name, which is exactly why the collision survives.",
+      "citation": "p. 316"
+    },
+    {
+      "id": "q3",
+      "prompt": "You search Appendix B for CA and find no row. What follows?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "CA is not a term of art in this policy, so it can be used loosely." },
+        { "id": "b", "text": "Nothing about CA's status. Appendix B lists CGA but not CA, while CA serves as a §5 family code, as Contracting Agency in §3.2.6, and as Certificate Authority in an Appendix A heading." },
+        { "id": "c", "text": "CA was replaced by CGA, so Contracting Government Agency is now the only correct reading." },
+        { "id": "d", "text": "CA appears only in the control catalogue, so it has exactly one meaning." }
+      ],
+      "correct": ["b"],
+      "explanation": "Appendix B is a list of expansions somebody assembled, not an index of every short form the document uses, so an absence from it proves nothing. Option (a) is the inference most readers draw and it is backwards: CA is the short form that carries the most meanings in this instrument and is the one the table omits. Option (c) treats CGA as a successor, but Contracting Government Agency and Contracting Agency are different parties in different places and neither replaced the other. Option (d) would be a safe answer if Appendix B were complete, and it is not: Appendix A alone introduces eight short forms the table never lists, including CA.",
+      "citation": "pp. 313-316"
+    },
+    {
+      "id": "q4",
+      "prompt": "Which Appendix B entries name a role that a named individual has to hold? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "CSO, CJIS Systems Officer" },
+        { "id": "b", "text": "CSIRC, Computer Security Incident Response Capability" },
+        { "id": "c", "text": "TAC, Terminal Agency Coordinator" },
+        { "id": "d", "text": "SCO, State Compact Officer" },
+        { "id": "e", "text": "CAU, CJIS Audit Unit" }
+      ],
+      "correct": ["a", "c", "d"],
+      "explanation": "CSO, TAC and SCO are posts, and §3 attaches duties, appointment and in one case a restriction on outsourcing to each. CSIRC is tempting because it is the row immediately above CSO and shares the CS opening, but a capability is a thing an agency builds, not a chair somebody sits in. CAU is tempting for the same reason in the other direction: it is an organisational unit, so it has people in it without being a role anyone holds. Appendix B itself makes none of these distinctions, which is the point; it supplies the title and leaves the duty to §3.",
+      "citation": "p. 313"
+    },
+    {
+      "id": "q5",
+      "prompt": "A draft policy cites \"ISO controls\" and footnotes an international standard. What has gone wrong?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Nothing. Appendix B expands ISO as the standards organisation." },
+        { "id": "b", "text": "Appendix B expands ISO as Information Security Officer, so in this document ISO is an individual with duties, not a standards body." },
+        { "id": "c", "text": "Nothing, provided the standard is listed in Appendix I." },
+        { "id": "d", "text": "ISO should have been written LASO, which is the only security officer role the policy recognises." }
+      ],
+      "correct": ["b"],
+      "explanation": "The expansion that governs inside this instrument is the one Appendix B prints: Information Security Officer. Option (a) imports the meaning most readers already hold from outside the policy, which is the whole mechanism of this error. Option (c) is tempting because a references appendix does exist, but citing an outside standard does not change what the letters mean in a sentence that reads \"ISO controls\". Option (d) names a real role and then overreaches: LASO is a separate entry, and the policy recognises several security officer posts rather than one.",
+      "citation": "p. 314"
+    },
+    {
+      "id": "q6",
+      "prompt": "An audit response claims the agency deployed NIPS at the perimeter and HIDS on servers. What did it actually claim?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Network-based prevention at the perimeter and host-based detection on the servers." },
+        { "id": "b", "text": "Network-based detection at the perimeter and host-based prevention on the servers." },
+        { "id": "c", "text": "The same capability stated twice, since the four terms are interchangeable." },
+        { "id": "d", "text": "Host-based prevention at the perimeter and network-based detection on the servers." }
+      ],
+      "correct": ["a"],
+      "explanation": "Appendix B carries six rows in this cluster: IDS and IPS, HIDS and HIPS, NIDS and NIPS. N and H set the placement, network-based or host-based, and D and P set the behaviour, detection which reports or prevention which intervenes. Option (b) swaps the D and the P, which is the single most common misreading because the letter that changes what the thing does is buried in the middle of the acronym. Option (c) is tempting if you treat the cluster as jargon for \"we have monitoring\", and it erases the difference an assessor is asking about. Option (d) swaps N and H instead, which is the mirror error.",
+      "citation": "pp. 314-315"
+    },
+    {
+      "id": "q7",
+      "prompt": "You need to decide whether a particular body meets the policy's test for a Criminal Justice Agency. Appendix B gives you CJA, Criminal Justice Agency. What does that settle?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The question, since the expansion states what the agency is." },
+        { "id": "b", "text": "Only the letters. Appendix B expands and does not define, so the two-part test lives in Appendix A." },
+        { "id": "c", "text": "Nothing, because CJA is not an Appendix B entry." },
+        { "id": "d", "text": "The question, provided the body is governmental, which the expansion implies." }
+      ],
+      "correct": ["b"],
+      "explanation": "Appendix B carries no requirement and no definition. It is a table of expansions, and fewer than half of the 94 even have a matching Appendix A entry. Option (a) mistakes an expansion for a definition, which is the error the whole appendix invites: reading \"Criminal Justice Agency\" feels like having been told what one is. Option (c) is factually wrong, CJA is in the table, and it is tempting only if you have just learned that Appendix B omits things such as CA. Option (d) smuggles in half of the real test and drops the budget element, which is the half that usually decides the answer.",
+      "citation": "p. 313"
+    }
+  ]
+}
