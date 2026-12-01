@@ -97,6 +97,16 @@ export const ENFORCEMENT: Record<
     detail: 'Guidance, not a requirement. Appendix G.',
     tone: 'advisory',
   },
+  definitional: {
+    label: 'Definitional',
+    plain: 'Sets what words mean',
+    short: 'Definitional',
+    // Appendix A states no requirements, but it fixes the meaning of terms the
+    // requirements are written in, so it binds indirectly. Neither "in force"
+    // nor "advisory" is honest about that.
+    detail: 'States no requirement of its own, but fixes the meaning of terms every requirement uses.',
+    tone: 'neutral',
+  },
   mixed: {
     label: 'Mixed',
     plain: 'Some now, some from 2027',

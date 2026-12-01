@@ -22,7 +22,9 @@ export const PARTS = ['shell', 'family', 'policy-area', 'appendix'] as const;
  * that began 2024-10-01 and ends 2027-09-30, and are not yet enforced at audit.
  * `non-normative` covers Appendix G, which is guidance rather than requirement.
  */
-export const ENFORCEMENT = ['existing', 'p1', 'p2', 'p3', 'p4', 'non-normative', 'mixed'] as const;
+export const ENFORCEMENT = [
+  'existing', 'p1', 'p2', 'p3', 'p4', 'non-normative', 'definitional', 'mixed',
+] as const;
 
 const pdfPages = z
   .object({
