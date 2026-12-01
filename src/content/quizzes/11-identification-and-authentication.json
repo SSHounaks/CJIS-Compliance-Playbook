@@ -1,0 +1,119 @@
+{
+  "module": "11-identification-and-authentication",
+  "title": "Quiz: Identification and Authentication",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-in-force-set",
+      "prompt": "Which IA controls are sanctionable today?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "IA-2 and IA-5 only, because they are the family's two Priority 1 rows." },
+        { "id": "b", "text": "IA-2, IA-4, IA-5 and IA-6." },
+        { "id": "c", "text": "All ten, because identification and authentication is a core policy area." },
+        { "id": "d", "text": "None, because every IA control carries a priority marking and so sits in the zero-cycle." }
+      ],
+      "correct": ["b"],
+      "explanation": "In force means Priority 1 or carried over from v5.9. IA-2 and IA-5 qualify on Priority 1; IA-4 (Priority 2) and IA-6 (Priority 3) qualify because both are also marked [Existing]. Option a is the common miss: it counts only the Priority 1 rows and drops the two carryovers, which is exactly the mistake the [Existing] marking exists to prevent. Option d inverts the rule: carrying a priority number does not by itself defer a requirement.",
+      "citation": "p. 159"
+    },
+    {
+      "id": "q2-priority-three",
+      "prompt": "IA-6 Authentication Feedback is marked [Existing] [Priority 3]. What follows for an audit next month?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "It is auditable and sanctionable now, because the [Existing] marking means the requirement came across from v5.9." },
+        { "id": "b", "text": "It is not sanctionable until the zero-cycle ends on 2027-09-30, because Priority 3 is the later wave." },
+        { "id": "c", "text": "It is advisory, because Priority 3 and Priority 4 controls are guidance rather than requirements." },
+        { "id": "d", "text": "It is sanctionable only for privileged accounts." }
+      ],
+      "correct": ["a"],
+      "explanation": "The priority number orders the modernised rollout; it does not postpone a requirement that already applied under v5.9. Option b is the reflex answer and it reads the number in isolation, which is the single most expensive habit in this family. Option c promotes a zero-cycle requirement to advisory, a status the policy reserves for non-normative material, not for Priority 3 or 4.",
+      "citation": "p. 159"
+    },
+    {
+      "id": "q3-ia2-enhancements",
+      "prompt": "Which of these are required by IA-2's Priority 1 enhancements? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Multi-factor authentication for access to privileged accounts." },
+        { "id": "b", "text": "Multi-factor authentication for access to non-privileged accounts." },
+        { "id": "c", "text": "Replay-resistant authentication mechanisms for privileged and non-privileged accounts." },
+        { "id": "d", "text": "Multi-factor authentication for remote access only, with local console sign-in exempt." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Enhancements (1), (2) and (8) are all Priority 1, and (8) names privileged and non-privileged accounts together. Option d is the most common real-world shape, MFA bolted onto the VPN, and it is wrong: the discussion says that regardless of the type of access (local, network or remote), accounts are authenticated using multi-factor options appropriate for the level of risk.",
+      "citation": "pp. 115-116"
+    },
+    {
+      "id": "q4-smartphone-unlock",
+      "prompt": "Your MFA app lives on a phone that staff unlock with a fingerprint. Does that unlock count as an authentication factor?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "No. Unlocking the device shall not be considered one of the authentication factors." },
+        { "id": "b", "text": "Yes. The fingerprint is 'something you are', so the phone plus the fingerprint is two factors." },
+        { "id": "c", "text": "Yes, provided the biometric meets the 1 in 1000 false match rate." },
+        { "id": "d", "text": "Only for non-privileged accounts." }
+      ],
+      "correct": ["a"],
+      "explanation": "IA-5 j (8) rules the unlock out explicitly, and the supplemental guidance gives the reason: devices sit unlocked for a period afterwards, and the verifier cannot tell whether the device was locked or how it was unlocked. Options b and c are tempting because the biometric genuinely is a factor in other settings; what fails here is the binding between the unlock and the authentication event, not the biometric itself.",
+      "citation": "p. 120"
+    },
+    {
+      "id": "q5-failed-attempts",
+      "prompt": "How many consecutive failed authentication attempts may a verifier allow on an account protected by a memorized secret?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "No more than five." },
+        { "id": "b", "text": "No more than 100." },
+        { "id": "c", "text": "No more than 10, or 20 with presentation attack detection." },
+        { "id": "d", "text": "The policy sets no numeric limit and leaves it to the agency's risk assessment." }
+      ],
+      "correct": ["a"],
+      "explanation": "IA-5 (1) (a) 14 sets five for memorized secrets. Option b is drawn from IA-5 l (4), which is real but is the default for authenticator types whose description does not specify otherwise; memorized secrets do specify, so five governs. Option c borrows the biometric limits from IA-5 m (5), which apply to biometric match failures, not passwords.",
+      "citation": "p. 141"
+    },
+    {
+      "id": "q6-biometrics",
+      "prompt": "How may biometrics be used for authentication at AAL2?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Only as part of multi-factor authentication with a physical authenticator." },
+        { "id": "b", "text": "As a standalone authenticator, provided the false match rate is 1 in 1000 or better." },
+        { "id": "c", "text": "Not at all; biometrics are reserved for identity proofing." },
+        { "id": "d", "text": "As a standalone authenticator for non-privileged accounts only." }
+      ],
+      "correct": ["a"],
+      "explanation": "The policy states the restriction and then explains it: a biometric is probabilistic rather than deterministic, its false match rate does not account for spoofing, and biometric characteristics are not secrets, so the risk is mitigated by binding the biometric to a specific physical authenticator. Option b is tempting because the 1 in 1000 figure is real, but it is a performance floor for a biometric used inside multi-factor authentication, not a licence to use one alone.",
+      "citation": "p. 126"
+    },
+    {
+      "id": "q7-identity-evidence",
+      "prompt": "Under IA-12 (3) y, which of these satisfies the identity evidence requirement?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Two pieces of STRONG evidence." },
+        { "id": "b", "text": "One piece of STRONG evidence plus one piece of FAIR evidence." },
+        { "id": "c", "text": "A US Social Security card together with a certified copy of a birth certificate." },
+        { "id": "d", "text": "Three pieces of FAIR evidence." }
+      ],
+      "correct": ["a"],
+      "explanation": "The three accepted combinations are one SUPERIOR or STRONG piece validated directly with an issuing source that itself confirmed the identity with two or more such pieces, or two STRONG, or one STRONG plus two FAIR. Option b is a near miss on that third combination, which needs two FAIR pieces, not one. Option c feels like the strongest answer in the room and is the weakest: the notional strength table ranks both of those documents as WEAK.",
+      "citation": "p. 173"
+    },
+    {
+      "id": "q8-enrollment-codes",
+      "prompt": "For IAL2 remote identity proofing, how long may an enrollment code sent by SMS remain valid?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "10 minutes." },
+        { "id": "b", "text": "24 hours." },
+        { "id": "c", "text": "7 days." },
+        { "id": "d", "text": "10 days." }
+      ],
+      "correct": ["a"],
+      "explanation": "The validity period depends on the channel, and every distractor here is a real figure from the same list: 24 hours is the email limit, 7 days is the in-person code handed to an applicant for later authenticator binding, and 10 days is a postal address within the contiguous United States (30 days outside it). Learning the list as one number is the error; it is five numbers keyed to the delivery channel.",
+      "citation": "p. 187"
+    }
+  ]
+}

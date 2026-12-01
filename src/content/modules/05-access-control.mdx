@@ -1,0 +1,230 @@
+---
+title: 'Access Control (AC)'
+shortTitle: 'Access Control'
+order: 5
+part: 'family'
+family: 'AC'
+outlineRef: 'AC'
+summary: >-
+  Seventeen controls covering accounts, privilege, lockout, remote and wireless access, and
+  external systems. Thirteen of them are sanctionable today, and the priority number alone
+  will not tell you which.
+pdfPages: { start: 37, end: 57 }
+covers: ['AC-1', 'AC-2', 'AC-3', 'AC-4', 'AC-5', 'AC-6', 'AC-7', 'AC-8', 'AC-11', 'AC-12', 'AC-14', 'AC-17', 'AC-18', 'AC-19', 'AC-20', 'AC-21', 'AC-22']
+enforcement: 'mixed'
+readingMinutes: 12
+objectives:
+  - Name the thirteen AC controls that are sanctionable today and the four that are not.
+  - Explain why a Priority 3 or Priority 4 marking in this family often still binds you now.
+  - State each of AC-2's five deadlines and the trigger that starts it.
+  - Tell AC-7, AC-11, AC-2(5) and AC-12 apart, and place the 30-minute figure in the right one.
+  - Draw the line between AC-19 and AC-20 for mobile devices and say what AC-20 does about BYOD.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+The most expensive mistake in this family is reading the priority number as a due date.
+Six AC controls are marked `[Priority 2]`, `[Priority 3]` or `[Priority 4]` and are
+enforceable right now, because they also carry `[Existing]`. An agency that sorted this
+family by priority and deferred everything below Priority 1 would be deferring its account
+lockout, its device lock, its wireless rules and its mobile device rules, all of which are
+already sanctionable.
+
+The family itself is defined broadly: access control covers mechanisms restricting the
+reading, writing, processing and transmission of CJI, and the modification of the systems,
+applications, services and communication configurations that allow access to it.
+<Cite page={37} section="AC" /> The opening paragraph also points outside the family, to
+§5.20.6, for additional access control requirements covering mobile devices.
+<Cite page={37} />
+
+## What binds you today
+
+Apply the rule from §1.4: a control is in force if it is a v5.9 carryover or `[Priority 1]`.
+Of the 17 controls in AC, **13 are in force and 4 sit in the zero-cycle**. Seven of the 13
+are Priority 1 (<ControlId id="AC-2" />, <ControlId id="AC-3" />, <ControlId id="AC-4" />,
+<ControlId id="AC-5" />, <ControlId id="AC-6" />, <ControlId id="AC-17" />,
+<ControlId id="AC-20" />). The other six are in force on the strength of the `[Existing]`
+flag alone, and their priority numbers are low enough to be misleading.
+
+| Control | Name | Marking in the text | Page |
+| --- | --- | --- | --- |
+| <ControlId id="AC-7" /> | Unsuccessful logon attempts | `[Existing] [Priority 3]` | <Cite page={47} /> |
+| <ControlId id="AC-8" /> | System use notification | `[Existing] [Priority 2]` | <Cite page={48} /> |
+| <ControlId id="AC-11" /> | Device lock | `[Existing] [Priority 4]` | <Cite page={48} /> |
+| <ControlId id="AC-18" /> | Wireless access | `[Existing] [Priority 2]` | <Cite page={52} /> |
+| <ControlId id="AC-19" /> | Access control for mobile devices | `[Existing] [Priority 2]` | <Cite page={53} /> |
+| <ControlId id="AC-21" /> | Information sharing | `[Existing] [Priority 3]` | <Cite page={56} /> |
+
+<Callout type="trap" title="Priority 4 does not mean 2027">
+<ControlId id="AC-11" /> Device Lock is the lowest priority in the family and is in force
+today, because it is a carryover requirement that modernisation re-expressed rather than
+introduced. <ControlId id="AC-1" /> Policy and Procedures is a higher priority, Priority 2,
+and is **not** sanctionable until the zero-cycle ends. The two markings answer different
+questions: `[Existing]` answers "does this bind now", the priority number answers "how
+urgently was this ranked for the agencies it is new to". Only the first one is about you.
+</Callout>
+
+## AC-2 is five clocks, not one
+
+Account Management is the heaviest control in the family: twelve lettered requirements plus
+six enhancements, all in force. <Cite page={38} to={42} /> Its deadlines are the most
+commonly misquoted numbers in AC, usually because readers remember one of them and apply it
+to every situation.
+
+| Trigger | Requirement | Where |
+| --- | --- | --- |
+| Account no longer required; user terminated or transferred; usage or need-to-know changes | Notify account managers and system/network administrators **within one day** | <ControlId id="AC-2(h)" /> <Cite page={39} /> |
+| Routine compliance review | Review accounts **at least annually** | <ControlId id="AC-2(j)" /> <Cite page={40} /> |
+| Temporary and emergency accounts | **Automatically remove within 72 hours** | <ControlId id="AC-2(2)" /> <Cite page={41} /> |
+| Expired, no longer associated with a user, in violation of policy, or **inactive for 90 calendar days** | **Disable within one (1) week** | <ControlId id="AC-2(3)" /> <Cite page={41} /> |
+| Discovery of a direct threat to the confidentiality, integrity or availability of CJI | Disable that individual's accounts **within 30 minutes** | <ControlId id="AC-2(13)" /> <Cite page={42} /> |
+
+<Callout type="trap" title="The 90 days and the one week are two different numbers">
+<ControlId id="AC-2(3)" /> lists four triggers and attaches one deadline to all of them.
+Inactivity for 90 calendar days is only the fourth trigger; expiry, orphaned accounts and
+policy violations are the other three, and each must result in a disable within one week of
+the condition arising. A quarterly script that disables accounts idle for 90 days satisfies
+none of the first three triggers and misses the one-week deadline on the fourth.
+Separately, <ControlId id="AC-2(h)" /> runs a one-day notification clock that is not
+satisfied by disabling the account later. <Cite page={39} />
+</Callout>
+
+<ControlId id="AC-2" /> also carries a named attribute table at (d)(3), listing the
+specific attributes an account's access authorisations are described with: Unique Subject
+Id, Employer ORI, NCIC Certification Indicator, the three assurance levels (Identity,
+Authenticator and Federation), the Self Search Home Privilege Indicators for each data
+category, and more. <Cite page={38} to={39} /> That table is not decorative. Authorisation
+decisions under (i)(3) must use those attributes, and <ControlId id="AC-21" /> points back
+to the same list when it calls for attribute-based access control.
+<Cite page={56} section="AC-21" />
+
+## Least privilege is six enhancements, not a slogan
+
+<ControlId id="AC-6" /> and all six of its enhancements are `[Existing] [Priority 1]`, so
+this is the densest block of currently-sanctionable obligation in the family.
+<Cite page={44} to={47} /> The base control is the familiar principle; the enhancements are
+where the auditable behaviour lives:
+
+- **(1)** authorise named privileged roles to security functions and security-relevant
+  information. <Cite page={45} />
+- **(2)** require privileged users to use **non-privileged** accounts or roles when doing
+  non-security work. <Cite page={45} />
+- **(5)** restrict privileged accounts to privileged users. <Cite page={46} />
+- **(7)** review privileges **annually** and reassign or remove them where the need no
+  longer holds. <Cite page={46} />
+- **(9)** log the execution of privileged functions. <Cite page={46} />
+- **(10)** prevent non-privileged users from executing privileged functions, which the
+  policy says is enforced by <ControlId id="AC-3" />. <Cite page={47} />
+
+<ControlId id="AC-5" /> Separation of Duties sits alongside this and names one division
+explicitly: security personnel who administer access control functions do not also
+administer audit functions. <Cite page={44} section="AC-5" />
+
+## Four controls that all look like "session timeout"
+
+This is where most implementations cite the wrong control.
+
+**<ControlId id="AC-7" />** is the failed-logon limit: five consecutive invalid attempts in
+a 15-minute period, then automatically lock the account or node **until released by an
+administrator**. <Cite page={47} section="AC-7" />
+
+<Callout type="source" title="AC-7, on automatic release">
+The Discussion notes that system-initiated lockouts are usually temporary, and then states
+plainly: "Automatically unlocking an account after a specified period of time is generally
+not permitted. However, exceptions may be required based on operational mission or need."
+<Cite page={47} />
+</Callout>
+
+**<ControlId id="AC-11" />** is the device lock: initiate it after a **maximum of 30 minutes
+of inactivity**, require the user to lock before leaving the system unattended, and hold the
+lock until the user re-authenticates. <Cite page={49} section="AC-11" /> Enhancement (1)
+requires the lock to conceal what was on screen behind a publicly viewable image.
+<Cite page={49} /> Three categories are exempt from (a) in the interest of safety: devices
+that are part of a criminal justice conveyance, devices used for dispatch functions and
+located within a physically secure location, and receive-only terminals in physically secure
+facilities that remain staffed when in operation. <Cite page={49} />
+
+**<ControlId id="AC-2(5)" />** is the human half: users are required to log out when a work
+period is completed. The policy itself routes automatic enforcement of inactivity to
+<ControlId id="AC-11" />. <Cite page={42} section="AC-2(5)" />
+
+**<ControlId id="AC-12" />** is narrower than its name suggests: "Automatically terminate a
+user session after a user has been logged out." It is about ending the processes attached to
+a logical session, in contrast to <ControlId id="SC-10" />, which handles network
+disconnect. <Cite page={49} to={50} section="AC-12" />
+
+<Callout type="trap" title="Where the 30 minutes belongs">
+The 30-minute inactivity figure is <ControlId id="AC-11" />, in force today. It is not in
+<ControlId id="AC-12" />, which is Priority 3 with no `[Existing]` flag and therefore not
+yet sanctionable, and it is not in <ControlId id="AC-7" />, whose only numbers are five
+attempts and 15 minutes. A device lock is also not a substitute for logging out: the policy
+says so directly. <Cite page={49} />
+</Callout>
+
+## Remote, wireless, mobile, external
+
+<ControlId id="AC-17" /> Remote Access and its four enhancements are all in force. Beyond
+documenting and authorising each type of remote access, (1) requires automated monitoring
+and control of remote access methods, (2) requires cryptographic protection of remote
+sessions, and (3) requires routing through managed access control points.
+<Cite page={50} to={52} /> Enhancement (4) is the one that bites: privileged commands and
+access to security-relevant information over remote access are authorised only in a format
+that provides **assessable evidence**, only for compelling operational needs, and the
+rationale goes in the system security plan. <Cite page={52} section="AC-17(4)" />
+
+<ControlId id="AC-18" /> Wireless Access is `[Existing] [Priority 2]`, so it binds today,
+including (1) authentication of authorised users and agency-controlled devices plus
+encryption, and (3) disabling embedded wireless capability **before issuance and
+deployment** when it is not intended for use. <Cite page={52} to={53} />
+
+<ControlId id="AC-19" /> covers **organization-controlled** mobile devices, including when
+they are outside controlled areas, and (5) requires full-device encryption on full- and
+limited-feature operating system mobile devices authorised for CJI.
+<Cite page={53} to={54} /> The policy is explicit that this is not the whole story:
+"Adequate security for mobile devices goes beyond the requirements specified in AC-19", and
+devices that are not organization-controlled fall to <ControlId id="AC-20" />.
+<Cite page={54} />
+
+<Callout type="trap" title="AC-20 and the BYOD question">
+<ControlId id="AC-20" /> is written as two alternatives joined by "or": (a) establish
+agency-level policies governing use of external systems consistent with established trust
+relationships, **or** (b) "Prohibit the use of personally-owned information systems
+including mobile devices (i.e., bring your own device [BYOD]) and publicly accessible
+systems for accessing, processing, storing, or transmitting CJI." <Cite page={54} />
+
+Both common readings of that are wrong. It is not a blanket federal BYOD ban sitting on its
+own, and (b) is not optional colour that an agency can ignore while writing a permissive
+policy under (a). If you take route (a), the two Priority 1 enhancements come with it:
+(1) permits external-system use only after verifying the controls implemented there or
+retaining approved connection or processing agreements, and (2) restricts the use of
+organization-controlled portable storage devices on external systems.
+<Cite page={55} to={56} /> Note also that (b) carries a footnote reference in the policy
+text, which is worth reading before relying on the disjunction.
+</Callout>
+
+## The four that do not bind yet
+
+| Control | Name | Marking | Core requirement |
+| --- | --- | --- | --- |
+| <ControlId id="AC-1" /> | Policy and procedures | `[Priority 2]` | Agency-level access control policy and procedures, reviewed annually **and after any security incident involving unauthorized access to CJI** <Cite page={37} /> |
+| <ControlId id="AC-12" /> | Session termination | `[Priority 3]` | Automatically terminate a user session after the user has logged out <Cite page={49} /> |
+| <ControlId id="AC-14" /> | Permitted actions without identification or authentication | `[Priority 4]` | Identify and document, with rationale in the security plan, any actions allowed without I&A; the answer may legitimately be "none" <Cite page={50} /> |
+| <ControlId id="AC-22" /> | Publicly accessible content | `[Priority 4]` | Designate and train the people who publish, review content before posting, and re-review the published system **quarterly** <Cite page={57} /> |
+
+<Callout type="enforcement" title="What zero-cycle status means for these four">
+These are approved requirements with a commencement date, not optional practices. The
+zero-cycle began 2024-10-01 and ends 2027-09-30 (§1.4); from 1 October 2027 these four are
+assessed like everything else. <ControlId id="AC-1" /> is the one to start early, because
+the annual review cycle it requires has to have been running before an auditor can see
+evidence of it, and because the `XX-1` policy control recurs in all 18 families.
+</Callout>
+
+## Where this leaves you
+
+Three questions will resolve most AC arguments. Is the control marked `[Existing]`, whatever
+its priority number? Which of the five <ControlId id="AC-2" /> clocks does this situation
+start? Is the device organization-controlled, which puts it under
+<ControlId id="AC-19" />, or not, which puts it under <ControlId id="AC-20" />? Everything
+else in this family is detail hanging off those three.

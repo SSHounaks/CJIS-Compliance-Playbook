@@ -1,0 +1,119 @@
+{
+  "module": "16-planning",
+  "title": "Quiz: Planning",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-pl-enforcement",
+      "prompt": "How many of the seven Planning controls are sanctionable today?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "None. All seven carry a Priority 2, 3 or 4 marking and sit in the zero-cycle." },
+        { "id": "b", "text": "Three. The Priority 2 controls (PL-1, PL-2 and PL-8) are in force; the rest are not." },
+        { "id": "c", "text": "One. PL-1 is in force because every family's policy-and-procedures control is an existing requirement." },
+        { "id": "d", "text": "All seven. Planning obligations predate modernisation and were carried over from v5.9." }
+      ],
+      "correct": ["a"],
+      "explanation": "Not one PL control is marked [Existing] or [Priority 1], so the whole family sits in the zero-cycle that ends 2027-09-30. Option b is the most tempting because Priority 2 sounds like the highest of the numbered priorities and people assume it must bind; it does not, the numbered priorities are precisely the ones that are deferred. Option c generalises from families where the XX-1 control is a carryover, and option d assumes planning paperwork is old enough to be pre-modernisation. Deferred sanctions are not an exemption: the requirements exist and systems built now are assessed against them from 2027-10-01.",
+      "citation": "pp. 217-224"
+    },
+    {
+      "id": "q2-pl9-central-management",
+      "prompt": "What does the control text of PL-9, Central Management, actually require?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "That the CJISSECPOL is centrally managed by the FBI CJIS ISO." },
+        { "id": "b", "text": "That the agency centrally manage the controls and enhancements listed in the discussion, from AC-2(1) through SI-8." },
+        { "id": "c", "text": "That the agency centrally manage any control it has designated as a common control." },
+        { "id": "d", "text": "That the CSA centrally manage security monitoring on behalf of its member agencies." }
+      ],
+      "correct": ["a"],
+      "explanation": "PL-9's control text is a single sentence assigning central management of the CJISSECPOL to the FBI CJIS ISO. Options b and c are tempting because the discussion underneath is several paragraphs of general material about central management and ends with a long list of candidate controls, which reads like an instruction. It is not the control. Everything after 'Control:' and before 'Discussion:' is the requirement, and here that is one sentence. PL-9 is also marked [Priority 4], the lowest in the scheme.",
+      "citation": "p. 222"
+    },
+    {
+      "id": "q3-pl2-approval",
+      "prompt": "Under PL-2, who reviews and approves the system security and privacy plans, and at what point?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The authorizing official or designated representative, prior to plan implementation." },
+        { "id": "b", "text": "The authorizing official, at the annual review following implementation." },
+        { "id": "c", "text": "The senior agency official for privacy, before the plan is distributed." },
+        { "id": "d", "text": "The CSA or State Identification Bureau, as part of the triennial audit." }
+      ],
+      "correct": ["a"],
+      "explanation": "PL-2 clause (a)(15) puts approval by the authorizing official or designated representative ahead of implementation, so a plan written up after a system is live has the sequence backwards. Option b inverts the timing and is the common real-world practice. Option c borrows a role that PL-8's discussion does name, but for coordinating architecture development, not for approving plans. Option d imports an external audit step the control does not mention. Note that 'or designated representative' is in the text, so the approval may be delegated.",
+      "citation": "p. 218"
+    },
+    {
+      "id": "q4-pl4-reacknowledgment",
+      "prompt": "A user signed the rules of behavior when their account was created. The rules have not changed since. What does PL-4 require?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "They must read and re-acknowledge annually, independently of whether the rules changed." },
+        { "id": "b", "text": "Nothing further until the rules are revised or updated." },
+        { "id": "c", "text": "Nothing further; the acknowledgment before access was the whole obligation." },
+        { "id": "d", "text": "They must re-acknowledge only if their role changes from general user to privileged user." }
+      ],
+      "correct": ["a"],
+      "explanation": "PL-4 clause (d) requires individuals who acknowledged a previous version to read and re-acknowledge annually, or when the rules are revised or updated. The conjunction is 'or', so the yearly cadence stands on its own. Option b is the single most common misreading and produces a file of valid-looking onboarding paperwork that fails in year two. Option c stops at clause (b). Option d is drawn from the discussion's point that rules should differentiate privileged from general users, which is about the content of the rules, not about when they are re-signed. The acknowledgment can be satisfied by role-based or awareness training if that training includes the rules of behavior.",
+      "citation": "p. 220"
+    },
+    {
+      "id": "q5-pl4-social-media",
+      "prompt": "PL-4(1) requires the rules of behavior to include restrictions on which of the following? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Use of social media, social networking sites, and external sites/applications." },
+        { "id": "b", "text": "Posting organizational information on public websites." },
+        { "id": "c", "text": "Use of organization-provided identifiers such as email addresses, and authentication secrets such as passwords, to create accounts on external sites/applications." },
+        { "id": "d", "text": "Technical blocking of social media domains at the network boundary." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "The enhancement lists exactly three restrictions and they are all content requirements for the rules of behavior document. Option d is wrong in kind rather than in topic: PL-4(1) governs what the rules say, not what the firewall does, so an agency that blocks the sites and never writes the restriction down has not met it. Option c is the one people forget and the one with real consequences, because it is a credential reuse rule: the work email address and the work password registering an account somewhere else is how an unrelated breach becomes your incident.",
+      "citation": "p. 220"
+    },
+    {
+      "id": "q6-pl8-reflect",
+      "prompt": "PL-8 clause (c) says planned architecture changes must be reflected in a named set of artefacts. Which of these are on that list? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Security and privacy plans." },
+        { "id": "b", "text": "Procurements and acquisitions." },
+        { "id": "c", "text": "The Concept of Operations (CONOPS) and criticality analysis." },
+        { "id": "d", "text": "The agency's contingency plan test schedule." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Clause (c) names security and privacy plans, CONOPS, criticality analysis, organizational procedures, and procurements and acquisitions. Procurement is the item most often dropped, and it is the one that makes this clause bite: an architecture decision that never reaches the next contract is not implemented by the control's own measure. Option d is plausible because contingency plan testing does appear in PL-2's discussion as an activity requiring coordination, but it is not in PL-8's list.",
+      "citation": "p. 221"
+    },
+    {
+      "id": "q7-pl11-tailoring",
+      "prompt": "PL-11 requires tailoring of the selected baseline 'by applying specified tailoring actions'. What are those actions?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Identifying and designating common controls, applying scoping considerations, selecting compensating controls, assigning values to control parameters, supplementing the baseline with additional controls, and providing information for control implementation." },
+        { "id": "b", "text": "Removing from the baseline any control the agency assesses as low risk for its environment." },
+        { "id": "c", "text": "Replacing the selected baseline with the agency's own control set once a risk assessment is documented." },
+        { "id": "d", "text": "Deferring controls marked Priority 2 through 4 until the end of the zero-cycle." }
+      ],
+      "correct": ["a"],
+      "explanation": "The discussion enumerates the actions, and five of the six either keep a control or add one; only scoping narrows applicability, and it is a documented judgement about whether a control's conditions obtain. Options b and c are the way tailoring is most often described informally, as a licence to drop controls, which inverts the mechanism. Option d confuses tailoring with the priority scheme, which is a separate axis entirely. Whatever you tailor also has to appear in the plan with a rationale under PL-2 clause (a)(12), so an undocumented tailoring decision fails two controls.",
+      "citation": "p. 224"
+    },
+    {
+      "id": "q8-pl1-review-trigger",
+      "prompt": "When must the planning policy and procedures be reviewed and updated under PL-1?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Annually, and following any security incidents involving unauthorized access to CJI or to systems used to process, store, or transmit CJI." },
+        { "id": "b", "text": "Annually." },
+        { "id": "c", "text": "Annually, and following any incident involving unauthorized access to CJI itself." },
+        { "id": "d", "text": "Whenever the CJISSECPOL is revised, and otherwise every three years." }
+      ],
+      "correct": ["a"],
+      "explanation": "There are two triggers, and they apply separately to the policy and to the procedures. Option b is what a calendar reminder actually implements and covers only half the clause. Option c is the narrow reading and is the one that matters most in practice: the trigger fires on unauthorised access to the systems used to process, store or transmit CJI, not only on exposure of CJI records, so an intrusion into a server that holds no CJI at the time can still start the clock. Option d imports an audit cycle the control does not mention. The discussion adds assessment or audit findings and changes in law as further events that may precipitate an update.",
+      "citation": "p. 217"
+    }
+  ]
+}

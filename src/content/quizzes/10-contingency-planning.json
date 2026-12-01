@@ -1,0 +1,119 @@
+{
+  "module": "10-contingency-planning",
+  "title": "Quiz: Contingency Planning",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-cp-enforcement-count",
+      "prompt": "How many of the nine CP controls are sanctionable today?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "None. All nine sit in the zero-cycle until 2027-09-30." },
+        { "id": "b", "text": "Seven. The [Priority 2] controls are in force; only the two [Priority 3] ones are deferred." },
+        { "id": "c", "text": "Two. CP-1 and CP-2 are in force because every family's policy and plan controls are." },
+        { "id": "d", "text": "All nine. Contingency planning is a long-standing audit area." }
+      ],
+      "correct": ["a"],
+      "explanation": "No CP row is a version 5.9 carryover and none is marked [Priority 1], so the in-force count for the family is zero: seven rows are [Priority 2] and CP-3 and CP-4 are [Priority 3]. Option b is the most common error, reading [Priority 2] as 'second most important, therefore enforced' when the sanctionable set is carryovers plus Priority 1 only. Option c assumes the XX-1 control is always in force, which is not true here.",
+      "citation": "pp. 101-112"
+    },
+    {
+      "id": "q2-24-hours",
+      "prompt": "CP-2 enhancement (3) names twenty-four (24) hours. Twenty-four hours from what, and for what?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "From contingency plan activation, for the resumption of essential mission and business functions." },
+        { "id": "b", "text": "From the start of the disruption, for the restoration of all systems that process CJI." },
+        { "id": "c", "text": "From detection of an incident, for notification of the CSA." },
+        { "id": "d", "text": "It is not a fixed figure; the agency sets it in its own contingency plan." }
+      ],
+      "correct": ["a"],
+      "explanation": "The enhancement requires planning for resumption of essential mission and business functions within twenty-four hours of contingency plan activation. Option b drops two qualifiers at once: the clock starts at activation rather than at the outage, and the scope is essential functions rather than every system. Option d is right about most of this family, where timeframes are deferred to the plan, which is exactly why the two places that do state a number are worth memorising.",
+      "citation": "p. 103"
+    },
+    {
+      "id": "q3-training-timing",
+      "prompt": "Under CP-3, when must contingency training be provided to system users?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Within thirty (30) days of assuming a contingency role or responsibility, when required by system changes, and annually thereafter." },
+        { "id": "b", "text": "Within thirty (30) days of hire, then annually." },
+        { "id": "c", "text": "Annually, with no event-based trigger." },
+        { "id": "d", "text": "Before the user is granted access to CJI, then every two years." }
+      ],
+      "correct": ["a"],
+      "explanation": "The trigger is assuming the contingency role, not being hired, so option b catches an existing employee who picks up a recovery duty three years in and gives them no deadline at all. Option c drops the system-change trigger. Note also that participation in a contingency plan test or exercise, including the lessons-learned session, may satisfy this requirement at the organisation's discretion.",
+      "citation": "p. 104"
+    },
+    {
+      "id": "q4-review-triggers",
+      "prompt": "CP-1 requires the contingency planning policy and procedures to be reviewed and updated. Which events trigger that? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "The annual cycle." },
+        { "id": "b", "text": "A security incident involving unauthorized access to CJI or to a system that processes, stores or transmits it." },
+        { "id": "c", "text": "A training simulation or exercise." },
+        { "id": "d", "text": "Replacing the vendor that hosts the alternate storage site." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "CP-1 names all three of the first set, and applies them separately to the policy and to the procedures. Option c is the one that gets missed: a tabletop exercise that went well still starts the review obligation. Option d is tempting because CP-2(e) does require the contingency plan to be updated for changes to the organization, system or environment of operation, but that is the plan, not the CP-1 policy and procedures trigger list.",
+      "citation": "p. 101"
+    },
+    {
+      "id": "q5-deferred-timeframes",
+      "prompt": "Which of these controls state no timeframe of their own and instead defer to the agency's contingency plan? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "CP-7, for transfer and resumption of operations at the alternate processing site." },
+        { "id": "b", "text": "CP-9, for the frequency of backups." },
+        { "id": "c", "text": "CP-10, for recovery and reconstitution to a known state." },
+        { "id": "d", "text": "CP-2 enhancement (3), for resumption of essential mission and business functions." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "CP-7 says 'within the time period defined in the system contingency plan(s)', CP-9 says backups are conducted 'as required by the contingency plans', and CP-10 says 'within the timeframe as required by the contingency plans'. The practical consequence is that an assessor measures you against the numbers you wrote. Option d is the exception that makes the pattern visible: it states twenty-four hours outright, which is why it works as an outer bound on the other three.",
+      "citation": "pp. 107-111"
+    },
+    {
+      "id": "q6-backup-media-today",
+      "prompt": "CP-9 is in the zero-cycle. A backup tape holding CJI is being transported to your alternate storage site this week. What applies to it today?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The in-force media protection and transmission controls that CP-9's own discussion points to, MP-5 and SC-8, both of which are version 5.9 carryovers." },
+        { "id": "b", "text": "Nothing, until the zero-cycle ends on 2027-09-30." },
+        { "id": "c", "text": "Only the parts of CP-9 that the agency has voluntarily adopted in its contingency plan." },
+        { "id": "d", "text": "CP-9 enhancement (8) only, because cryptographic protection of CJI is always Priority 1." }
+      ],
+      "correct": ["a"],
+      "explanation": "CP-9's discussion states that protection of backup information in transit is addressed by MP-5 and SC-8, and both of those are carried over from version 5.9, so they are sanctionable now. Option b is the headline error this module exists to prevent: the zero-cycle defers the obligation to plan for backups, not the obligation to protect the CJI inside them. Option d invents a priority marking; every enhancement in the CP family carries the same marking as its parent control, and none of them is Priority 1.",
+      "citation": "p. 110"
+    },
+    {
+      "id": "q7-alternate-sites",
+      "prompt": "Which statements about the alternate storage site (CP-6) and alternate processing site (CP-7) are supported by the policy? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "The alternate site must provide controls equivalent to those at the primary site." },
+        { "id": "b", "text": "Alternate processing capability may be addressed by failover to a cloud-based service provider." },
+        { "id": "c", "text": "A geographically distributed architecture that supports contingency requirements may be considered an alternate storage site." },
+        { "id": "d", "text": "An alternate site may run reduced physical and environmental protection because it is only used during an outage." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Both site controls require equivalent controls at the alternate, and the discussions explicitly allow cloud failover and geographically distributed architectures, so a second region can satisfy CP-7 without a second building. Option d is the trap, and it is the reason the first three matter: equivalence means the alternate inherits the physical, environmental and access requirements of the primary, so a cheaper standby facility is not an available trade.",
+      "citation": "pp. 106-107"
+    },
+    {
+      "id": "q8-tsp",
+      "prompt": "CP-8 enhancement (1) requires requesting Telecommunications Service Priority in certain circumstances. Which description of the TSP programme is correct?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "An FCC programme managed by the Department of Homeland Security, always in effect, requiring federal sponsorship to enroll." },
+        { "id": "b", "text": "An FBI CJIS programme that a CSA activates for its agencies after a declared disaster." },
+        { "id": "c", "text": "A service tier an agency purchases directly from its carrier as part of a circuit contract." },
+        { "id": "d", "text": "An automatic entitlement for any criminal justice agency with a CJIS connection." }
+      ],
+      "correct": ["a"],
+      "explanation": "TSP directs carriers to give preferential treatment to enrolled users when adding or restoring lines, regardless of the cause of the disruption. Options b and d both assume the priority attaches to the agency's status rather than to an enrolment, and the policy is explicit that the programme is always in effect and not contingent on a major disaster or attack. Option c misses the sponsorship requirement, which is the part that puts lead time on the control.",
+      "citation": "p. 109"
+    }
+  ]
+}

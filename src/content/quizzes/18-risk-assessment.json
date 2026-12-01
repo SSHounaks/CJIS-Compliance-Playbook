@@ -1,0 +1,119 @@
+{
+  "module": "18-risk-assessment",
+  "title": "Quiz: Risk Assessment",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-in-force",
+      "prompt": "Which RA control is sanctionable at audit today?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "RA-3 Risk Assessment, because risk assessment is the foundation of the family." },
+        { "id": "b", "text": "RA-5 Vulnerability Monitoring and Scanning, which is marked [Priority 1]." },
+        { "id": "c", "text": "RA-1 Policy and Procedures, because every family's -1 control is in force." },
+        { "id": "d", "text": "None of them. The whole family is in the zero-cycle until 2027-09-30." }
+      ],
+      "correct": ["b"],
+      "explanation": "RA-5 is the only control in the family marked [Priority 1]; RA-1, RA-2, RA-3, RA-7 and RA-9 are all [Priority 2], and none of the six carries an [Existing] marking. RA-3 is tempting because it shares the family's name, and RA-1 is tempting because the -1 controls feel foundational, but a marking is per control and neither one is in force. Option d describes families such as MA, not this one.",
+      "citation": "pp. 234-239"
+    },
+    {
+      "id": "q2-remediation-days",
+      "prompt": "RA-5(d) sets remediation deadlines for legitimate vulnerabilities. What are they?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Critical 15 days, High 30 days, Medium 60 days, Low 90 days." },
+        { "id": "b", "text": "Critical 7 days, High 30 days, Medium 90 days, Low 180 days." },
+        { "id": "c", "text": "Critical 30 days, High 60 days, Medium 90 days, Low at the agency's discretion." },
+        { "id": "d", "text": "Agency-defined, based on the risk tolerance set under RA-7." }
+      ],
+      "correct": ["a"],
+      "explanation": "The control enumerates all four: Critical 15, High 30, Medium 60, Low 90. The other numeric sets are common vendor SLAs and federal directive timelines, which is exactly why they feel right. Option d is the subtler trap: RA-7 does defer risk response to organizational risk tolerance, but RA-5(d) fixes these deadlines and is Priority 1, so tolerance does not move them.",
+      "citation": "pp. 236-237"
+    },
+    {
+      "id": "q3-scan-frequency",
+      "prompt": "How often does RA-5(a) require you to monitor and scan for vulnerabilities?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "At least monthly, and also when new vulnerabilities potentially affecting the system are identified and reported." },
+        { "id": "b", "text": "At least monthly." },
+        { "id": "c", "text": "At least quarterly, matching the RA-3 assessment cadence." },
+        { "id": "d", "text": "Continuously, using instrumentation-based tooling." }
+      ],
+      "correct": ["a"],
+      "explanation": "The control states both triggers, joined: a monthly floor plus an event trigger on new vulnerabilities being identified and reported. Option b is the half most scanning programmes implement and is incomplete. Option c borrows RA-3's quarterly cadence, which governs risk assessment results rather than scanning. Option d comes from the discussion, which mentions continuous instrumentation-based tools as an option, not a requirement.",
+      "citation": "p. 236"
+    },
+    {
+      "id": "q4-enh-2-window",
+      "prompt": "RA-5 enhancement (2) sets a window for updating the system vulnerabilities to be scanned. What is it?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Within 24 hours prior to running a new scan, or when new vulnerabilities are identified and reported." },
+        { "id": "b", "text": "Within 24 hours after a scan completes." },
+        { "id": "c", "text": "Monthly, aligned to the RA-5(a) scan cycle." },
+        { "id": "d", "text": "Within 15 days, matching the critical remediation deadline." }
+      ],
+      "correct": ["a"],
+      "explanation": "Enhancement (2) is forward-looking: the vulnerability list is refreshed within 24 hours before a new scan runs, and again whenever new vulnerabilities are identified and reported. Option b reverses the direction and would let a scan run against a stale signature set. Option c is the frequency of the scan itself, not of the update. This enhancement is marked [Priority 1], so a weekly feed refresh is a current finding, not a 2027 one.",
+      "citation": "p. 238"
+    },
+    {
+      "id": "q5-public-channel",
+      "prompt": "Which statements about RA-5 enhancement (11), the public disclosure program, are correct? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Establishing a public reporting channel for vulnerability reports is a requirement, and it is marked [Priority 1]." },
+        { "id": "b", "text": "The channel must be publicly discoverable and carry clear language authorizing good-faith research." },
+        { "id": "c", "text": "The organization may request a specific time period to properly remediate before disclosure." },
+        { "id": "d", "text": "The organization may condition its authorization on the reporter never disclosing publicly." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "The enhancement requires the channel and is marked [Priority 1]; its discussion requires public discoverability and good-faith research language, and permits requesting a remediation window. Option d is the one to reject: the discussion says the organization does not condition its authorization on an expectation of indefinite non-disclosure. The common error is treating this whole topic as optional because RA-5's main discussion describes bug bounties, which are written with 'may' and are genuinely optional. The channel is not.",
+      "citation": "p. 239"
+    },
+    {
+      "id": "q6-ra3-cadence",
+      "prompt": "Your agency performs a full risk assessment every year and refreshes it after major system changes. Does that satisfy RA-3?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "No. RA-3 requires results to be reviewed at least quarterly and the assessment updated at least quarterly, with significant change as an additional trigger." },
+        { "id": "b", "text": "Yes. Annual plus significant change is exactly what RA-3 (d) and (f) require." },
+        { "id": "c", "text": "Yes, provided the assessment is approved by the authorizing official." },
+        { "id": "d", "text": "No, because RA-3 requires a continuous assessment rather than a periodic one." }
+      ],
+      "correct": ["a"],
+      "explanation": "RA-3 (d) and (f) both say at least quarterly, and significant change is an alternative trigger for the update, not a replacement for the cadence. Annual feels right because it is the industry habit and the cadence RA-1 sets for policy and procedures, which is a different control. Option c imports the authorizing official from RA-2, where the AO approves the security categorization. Option d overstates: the control sets a quarterly floor, not continuous assessment.",
+      "citation": "p. 236"
+    },
+    {
+      "id": "q7-categorization",
+      "prompt": "The APB has already assigned a security categorization of 'moderate' for CJI and the systems that handle it. What does RA-2 still require of the agency?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Categorize the system and its information, document the results with supporting rationale in the security plan, and verify that the authorizing official or designated representative reviews and approves the decision." },
+        { "id": "b", "text": "Nothing further. The APB assignment satisfies RA-2 on the agency's behalf." },
+        { "id": "c", "text": "Categorize each system independently, which may yield a low impact result for systems with limited CJI." },
+        { "id": "d", "text": "Submit the categorization to the CSA for approval before it takes effect." }
+      ],
+      "correct": ["a"],
+      "explanation": "The APB assignment settles the answer, not the control. RA-2 still has three clauses, and two of them are documentation and approval steps an assessor can inspect. Option b confuses a decided input with a discharged obligation. Option c is the dangerous one: the categorization of moderate is stated in the policy, so an agency conclusion of low contradicts it. Option d invents an approval route; the control names the authorizing official or their designated representative.",
+      "citation": "p. 235"
+    },
+    {
+      "id": "q8-poam",
+      "prompt": "Under RA-7, when is a plan of action and milestones (POA&M) entry generated?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Only when the response is to mitigate and the mitigation cannot be completed immediately." },
+        { "id": "b", "text": "For every finding from a security or privacy assessment, monitoring activity or audit." },
+        { "id": "c", "text": "Whenever risk is accepted, so that the acceptance is tracked to closure." },
+        { "id": "d", "text": "Whenever a vulnerability misses an RA-5(d) remediation deadline." }
+      ],
+      "correct": ["a"],
+      "explanation": "RA-7's discussion puts the response decision first: accepting or rejecting risk, or mitigating it immediately, means no POA&M entry is needed, and the entry is generated only where mitigation is chosen and cannot be completed immediately. Option b is how most programmes actually run, which is why it is tempting, but it inverts the stated order. Option c reverses the sense of the passage, which lists acceptance among the responses that lead away from a POA&M entry; the only case the policy says generates one is mitigation that cannot be completed immediately. Option d is a reasonable internal practice that the policy does not state.",
+      "citation": "p. 239"
+    }
+  ]
+}

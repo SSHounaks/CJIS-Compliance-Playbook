@@ -1,0 +1,251 @@
+---
+title: 'Physical and Environmental Protection'
+shortTitle: 'Physical and Environmental'
+order: 15
+part: 'family'
+family: 'PE'
+outlineRef: 'PE'
+summary: >-
+  Sixteen controls in two halves. The access half is where this family actually binds today;
+  the environmental half is entirely zero-cycle and the policy limits every one of those
+  controls to data centers by an explicit Note. Most agencies work the wrong half first.
+pdfPages: { start: 207, end: 216 }
+covers: ['PE-1', 'PE-2', 'PE-3', 'PE-4', 'PE-5', 'PE-6', 'PE-8', 'PE-9', 'PE-10', 'PE-11', 'PE-12', 'PE-13', 'PE-14', 'PE-15', 'PE-16', 'PE-17']
+enforcement: 'mixed'
+readingMinutes: 12
+objectives:
+  - State how many PE controls are sanctionable today, and why none of them is in force on priority grounds.
+  - Name the seven controls the policy limits to data centers, and quote the Note that does it.
+  - Explain what PE-3 clause h does when a location cannot meet the physical access requirements.
+  - Separate this family's annual review obligations from its quarterly ones without looking them up.
+  - List the four site controls PE-17 requires at an alternate work site, including the encryption cross-reference.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Two things in this family get inverted almost every time. The first is which half is
+enforceable: agencies budget for the uninterruptible power supply and the fire panel, both
+deferred and both scoped to data centers only, then skip the escorting, the device
+inventory and the quarterly log review, which bind now. The second is
+<ControlId id="PE-17" />, which reads like a work-from-home convenience and is in fact the
+fallback the policy sends you to whenever a location cannot meet the physical access
+control requirements.
+
+## What binds today
+
+Nothing in this family is `[Priority 1]`. <Cite page={207} to={216} /> Every PE control
+that is sanctionable today is sanctionable because it carried over from version 5.9, not
+because it was prioritised.
+
+<Callout type="enforcement" title="6 of 16 in force, 10 in the zero-cycle">
+Sanctionable today, each marked `[Existing]` in the text:
+
+- <ControlId id="PE-2" /> Physical Access Authorizations, `[Priority 2]` <Cite page={208} />
+- <ControlId id="PE-3" /> Physical Access Control, `[Priority 2]` <Cite page={208} />
+- <ControlId id="PE-4" /> Access Control for Transmission, `[Priority 2]` <Cite page={209} />
+- <ControlId id="PE-5" /> Access Control for Output Devices, `[Priority 3]` <Cite page={209} />
+- <ControlId id="PE-6" /> Monitoring Physical Access, `[Priority 2]`, and its enhancement
+  (1) is marked `[Existing]` as well <Cite page={210} />
+- <ControlId id="PE-17" /> Alternate Work Site, `[Priority 3]` <Cite page={215} />
+
+In the zero-cycle until 2027-09-30: <ControlId id="PE-1" /> <Cite page={207} />,
+<ControlId id="PE-8" /> <Cite page={211} />, <ControlId id="PE-9" /> and
+<ControlId id="PE-10" /> <Cite page={212} />, <ControlId id="PE-11" /> <Cite page={212} />,
+<ControlId id="PE-12" /> and <ControlId id="PE-13" /> <Cite page={213} />,
+<ControlId id="PE-14" /> <Cite page={214} />, <ControlId id="PE-15" /> <Cite page={214} />,
+<ControlId id="PE-16" /> <Cite page={215} />.
+
+The priority spread across the family is 12 at `[Priority 2]`, 3 at `[Priority 3]`, and a
+single `[Priority 4]`, which is <ControlId id="PE-8" />.
+</Callout>
+
+<Callout type="trap" title="The two sources disagree about PE-16">
+The control text printed above <ControlId id="PE-16" /> Delivery and Removal carries
+`[Existing] [Priority 3]`. <Cite page={215} /> The policy's own List of Priorities, which
+this site's priority table is built from, does not record it as a version 5.9 carryover,
+which is why the count above says 6 and not 7.
+
+This is the only control in the family where the two disagree. Take the stricter reading:
+authorising and recording system components entering and leaving the facility is an
+obligation you already have, and the question is worth putting to your CSA rather than
+resolving in your own favour.
+</Callout>
+
+## The Note that scopes half the family out
+
+Seven consecutive controls carry the same single-line Note, and it is easy to read past
+because it sits between the control text and the discussion rather than next to the
+priority marking.
+
+<Callout type="source" title="PE-9 through PE-15, Note">
+"This control only applies to data centers as defined in Appendix A Terms and Definitions."
+<Cite page={212} />
+</Callout>
+
+It appears under <ControlId id="PE-9" /> power equipment and cabling and
+<ControlId id="PE-10" /> emergency shutoff <Cite page={212} />, <ControlId id="PE-11" />
+emergency power and <ControlId id="PE-12" /> emergency lighting <Cite page={213} />,
+<ControlId id="PE-13" /> fire protection and its enhancement (1) <Cite page={213} to={214} />,
+<ControlId id="PE-14" /> environmental controls <Cite page={214} />, and
+<ControlId id="PE-15" /> water damage protection <Cite page={215} />.
+
+So the whole environmental half of PE is both deferred to the zero-cycle and limited by
+scope. An agency with no data center has nothing to implement there. An agency that does
+run one owes all seven from 2027-10-01: protected power equipment and cabling, an
+emergency power shutoff that is accessible and protected from unauthorized activation, a
+UPS sufficient for an orderly shutdown or transition to alternate power, automatic
+emergency lighting covering exits and evacuation routes, fire detection and suppression on
+an independent energy source, HVAC at manufacturer-recommended levels monitored
+continuously, and master shutoff or isolation valves for water that are accessible, working
+and known to key personnel. <Cite page={212} to={215} />
+
+<Callout type="trap" title="Do not decide for yourself what a data center is">
+The Note does not define the term. It defers to Appendix A, and the scoping decision for
+every one of those seven controls rests on that definition. A server room, a wiring closet
+and a rack in a records office are exactly the cases where agencies guess, and guessing in
+the generous direction costs money while guessing in the other direction is the one that
+shows up at audit after 2027.
+
+The Note is also specific to those seven. It is not a general data-center exemption for the
+family. <ControlId id="PE-2" />, <ControlId id="PE-3" />, <ControlId id="PE-4" />,
+<ControlId id="PE-5" />, <ControlId id="PE-6" />, <ControlId id="PE-8" />,
+<ControlId id="PE-16" /> and <ControlId id="PE-17" /> carry no such Note and apply wherever
+the system resides.
+</Callout>
+
+## What counts as a physically secure location
+
+<ControlId id="PE-1" />'s discussion carries the definition the rest of the family runs on,
+and it is wider than a building.
+
+<Callout type="source" title="PE-1, discussion">
+Physical and environmental protection policy and procedures address the controls in the PE
+family implemented "for protection of physically secure locations which are a facility, a
+criminal justice conveyance, or an area, a room, or a group of rooms, within a facility
+with both the physical and personnel security controls sufficient to protect CJI and
+associated information systems." <Cite page={208} />
+</Callout>
+
+A criminal justice conveyance is named alongside a facility, not as a lesser case of one.
+And the qualifier at the end is doing work: a room is a physically secure location only
+where both the physical **and the personnel** security controls are sufficient. A locked
+door around staff who have not been screened does not produce one.
+
+<ControlId id="PE-1" /> itself is zero-cycle, and its own discussion disposes of the usual
+response to it: "Simply restating controls does not constitute an organizational policy or
+procedure." <Cite page={207} /> Its review clause fires on two triggers, annually and
+following any physical, environmental, or security related incidents involving CJI or
+systems used to process, store, or transmit CJI, and it applies to the policy and to the
+procedures separately. <Cite page={207} />
+
+## PE-3, and the clause that sends you to PE-17
+
+<ControlId id="PE-3" /> is the longest control in the family and the one most often
+summarised as "lock the door". It has eight clauses: verify authorizations before granting
+access and control ingress using agency-implemented procedures; maintain physical access
+audit logs for the physically secure location and agency-defined sensitive areas; control
+access to non-publicly accessible areas with physical access devices such as keys, locks,
+combinations, biometric readers, placards and card readers <Cite page={208} />; escort
+visitors and control visitor activity in all physically secure locations; secure keys,
+combinations and other physical access devices; inventory all agency-issued physical access
+devices annually; and change combinations and keys when keys are lost, combinations are
+compromised, or the individuals holding them are transferred or terminated. <Cite page={209} />
+
+Then clause h, one sentence long: "If the above conditions cannot be met refer to the
+requirements listed in PE-17." <Cite page={209} />
+
+<Callout type="trap" title="PE-17 is the fallback, not a remote-work perk">
+That clause is the only route the family gives you for a location that cannot be made a
+physically secure location. It means <ControlId id="PE-17" /> is load-bearing for ordinary
+operations, not just for contingency, and <ControlId id="PE-17" /> is marked `[Existing]`,
+so it binds today. <Cite page={215} />
+
+Its discussion says alternate work sites "include government facilities or the private
+residences of employees." <Cite page={216} /> A detective working a case file at the
+kitchen table is inside this control, and the agency owes four things at that site: limit
+access to the area during CJI processing times to personnel authorized by the agency; lock
+the area, room or storage container when unattended; position devices and documents so
+unauthorized individuals cannot access or view them; and follow the encryption requirements
+in SC-13 and SC-28 for data in transit and at rest. <Cite page={215} />
+
+The agency also has to assess the effectiveness of those controls and give employees a means
+to reach information security and privacy personnel in case of incidents. <Cite page={215} to={216} />
+Determining and documenting every alternate facility or location allowed for use is clause
+a, which means an undocumented home office is already a finding.
+</Callout>
+
+## Annual, quarterly, and one year
+
+The cadences in this family are not uniform, and mixing them up is the most common PE
+finding that has nothing to do with locks.
+
+| Obligation | Cadence | Where |
+| --- | --- | --- |
+| Review and update PE policy and procedures | Annually, and after any physical, environmental or security related incident | <ControlId id="PE-1" /> <Cite page={207} /> |
+| Review the facility access list | Annually **and when personnel changes occur** | <ControlId id="PE-2" /> <Cite page={208} /> |
+| Inventory agency-issued physical access devices | Annually | <ControlId id="PE-3" /> <Cite page={209} /> |
+| Change combinations and keys | On loss, compromise, transfer or termination | <ControlId id="PE-3" /> <Cite page={209} /> |
+| Review physical access logs | Quarterly, and upon any such incident | <ControlId id="PE-6" /> <Cite page={210} /> |
+| Retain visitor access records | One (1) year | <ControlId id="PE-8" /> <Cite page={211} /> |
+| Review visitor access records | Quarterly | <ControlId id="PE-8" /> <Cite page={211} /> |
+| Monitor environmental control levels | Continuously | <ControlId id="PE-14" /> <Cite page={214} /> |
+
+<Callout type="trap" title="Zero-cycle visitor records do not excuse the access log">
+<ControlId id="PE-8" /> is the family's only `[Priority 4]` control, so visitor access
+records, their quarterly review and the anomaly report to personnel with physical and
+environmental protection responsibilities are not sanctionable until 2027-10-01.
+<Cite page={211} />
+
+Two in-force obligations survive that. Escorting visitors and controlling visitor activity
+in all physically secure locations is <ControlId id="PE-3" /> clause d. <Cite page={209} />
+Maintaining physical access audit logs for the physically secure location and
+agency-defined sensitive areas is <ControlId id="PE-3" /> clause b. <Cite page={208} /> The
+discussion is clear that those logs can be procedural, automated, or a combination, so a
+paper register satisfies it. <Cite page={209} />
+
+"We are not doing visitor logs yet" is a defensible reading of PE-8. It is not a defensible
+reading of PE-3.
+</Callout>
+
+When <ControlId id="PE-8" /> does commence, its enhancement (3) limits personally
+identifiable information in visitor access records to the minimum PII necessary for the
+purpose it is collected for, pointing at Section 4.3, with a Note that access to those
+records is restricted to authorized agency personnel. <Cite page={211} /> Its discussion
+adds the one piece of relief in the control: access records are not required for publicly
+accessible areas. <Cite page={211} />
+
+## The two access controls people under-scope
+
+<ControlId id="PE-5" /> is about output, not printers. The devices it names are monitors,
+printers, scanners, audio devices, facsimile machines and copiers, and the obligation is to
+prevent unauthorized individuals from obtaining the output. <Cite page={210} /> The
+discussion lists monitor and screen filters and headphones alongside locked rooms and card
+readers. <Cite page={210} /> A screen angled at a public counter and an interview recording
+playing aloud in an open office are both within this control, and it is in force today.
+
+<ControlId id="PE-4" /> covers physical access to information system distribution and
+transmission lines and devices within organizational facilities. <Cite page={209} /> The
+measures named are disconnected or locked spare jacks, locked wiring closets, cabling in
+conduit or cable trays, and wiretapping sensors. An unlocked riser closet in a shared
+building is the standard failure here, and this control is in force too.
+
+<ControlId id="PE-6" /> adds the detection layer: monitor physical access to detect and
+respond to physical security incidents, review the logs quarterly, and coordinate the
+results of reviews and investigations with the organizational incident response capability.
+<Cite page={210} /> Its enhancement (1) requires physical intrusion alarms and surveillance
+equipment, and it is marked `[Existing]` like the base control. <Cite page={210} to={211} />
+The discussion names the four patterns a review is looking for: accesses outside normal
+work hours, repeated accesses to areas not normally accessed, accesses for unusual lengths
+of time, and out-of-sequence accesses. <Cite page={210} />
+
+## Where this leaves you
+
+Three things to carry out of this family. Physical access, output, transmission lines,
+monitoring and alternate work sites bind at audit now, and none of them needs a data center
+to apply. Everything environmental is both deferred to 2027-10-01 and scoped by the
+Appendix A definition of a data center, so the first question there is a definitional one
+rather than a procurement one. And clause h of <ControlId id="PE-3" /> is the hinge:
+whenever a location cannot meet the physical access requirements, the policy does not
+excuse it, it routes you to <ControlId id="PE-17" />.

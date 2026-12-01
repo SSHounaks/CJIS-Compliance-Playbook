@@ -1,0 +1,237 @@
+---
+title: 'Risk Assessment'
+shortTitle: 'Risk Assessment'
+order: 18
+part: 'family'
+family: 'RA'
+outlineRef: 'RA'
+summary: >-
+  Six controls, one of which is sanctionable today: RA-5, which carries Priority 1, three
+  Priority 1 enhancements, and remediation deadlines measured in days. The other five are
+  real requirements waiting on a 2027 commencement date.
+pdfPages: { start: 234, end: 240 }
+covers: ['RA-1', 'RA-2', 'RA-3', 'RA-5', 'RA-7', 'RA-9']
+enforcement: 'mixed'
+readingMinutes: 9
+objectives:
+  - Name the one RA control that binds at audit today and the five that sit in the zero-cycle.
+  - Recite the four RA-5 remediation deadlines and the scanning frequency that starts the clock.
+  - Explain why a public vulnerability reporting channel is required while a bug bounty is not.
+  - State the cadence RA-3 sets for reviewing and updating risk assessment results.
+  - Say what security categorization has already been assigned to CJI, and what RA-2 still asks of the agency.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+The mistake that costs agencies money in this family is reading its name. "Risk Assessment"
+sounds like a planning exercise, and five of the six controls here are in fact deferred.
+The sixth, <ControlId id="RA-5" />, is vulnerability monitoring and scanning, it is marked
+`[Priority 1]`, and it imposes a monthly scan cadence and fixed remediation deadlines
+counted in days. <Cite page={236} /> It is sanctionable now. Everything else in this module
+is secondary to getting that one right.
+
+## What binds today
+
+Each control prints its marking directly under the control id, so the arithmetic comes
+straight from the page.
+
+<Callout type="enforcement" title="One in force, five in the zero-cycle">
+**1 of 6 RA controls is sanctionable today. The other 5 sit in the zero-cycle, which ends
+2027-09-30.**
+
+- <ControlId id="RA-1" /> Policy and Procedures, `[Priority 2]` <Cite page={234} />
+- <ControlId id="RA-2" /> Security Categorization, `[Priority 2]` <Cite page={235} />
+- <ControlId id="RA-3" /> Risk Assessment, `[Priority 2]` <Cite page={235} />
+- <ControlId id="RA-5" /> Vulnerability Monitoring and Scanning, **`[Priority 1]`**, and its
+  three enhancements (2), (5) and (11) are each marked `[Priority 1]` as well
+  <Cite page={236} to={238} />
+- <ControlId id="RA-7" /> Risk Response, `[Priority 2]` <Cite page={239} />
+- <ControlId id="RA-9" /> Criticality Analysis, `[Priority 2]` <Cite page={239} />
+
+Not one RA control carries an `[Existing]` marking. RA-5 is in force on the strength of its
+Priority 1 designation alone, which makes this family unusual: there is no cushion of
+carried-over v5.9 practice underneath it.
+</Callout>
+
+<Callout type="trap" title="The family name hides where the enforcement is">
+Agencies read "Risk Assessment", find `[Priority 2]` on <ControlId id="RA-3" />, and
+conclude the family can wait. The scanning programme is the part that binds, and it binds
+with the tightest numbers in the family: a monthly floor on scanning, a 15-day clock on
+critical findings, and a 24-hour window for updating what the scanner looks for.
+<Cite page={236} to={238} />
+</Callout>
+
+## RA-5 is an operational control, not a report
+
+Clause (a) sets two triggers, and the second one is the one that gets dropped. Monitor and
+scan for vulnerabilities in the system **and hosted applications** at least monthly, **and**
+when new vulnerabilities potentially affecting the system are identified and reported.
+<Cite page={236} /> A disclosure that lands on day three of a monthly cycle starts work on
+day three. Hosted applications are named in the control text, so a scope limited to
+infrastructure does not satisfy it.
+
+Clause (d) is the part with no room for interpretation. Remediate legitimate vulnerabilities
+within the number of days listed. <Cite page={236} to={237} />
+
+| Severity | Remediation deadline |
+| --- | --- |
+| Critical | 15 days |
+| High | 30 days |
+| Medium | 60 days |
+| Low | 90 days |
+
+The remaining clauses are easy to under-build. Clause (b) requires tools that automate parts
+of the process using standards for enumerating platforms, software flaws and improper
+configurations, formatting checklists and test procedures, and measuring vulnerability
+impact. <Cite page={236} /> The discussion names what satisfies that: SCAP-validated
+tooling, CVE naming, OVAL, and CVSS for impact, with CWE and the National Vulnerability
+Database as sources. <Cite page={237} /> Clause (c) requires analysis of the results, clause
+(e) requires sharing what you learn with personnel holding risk assessment, control
+assessment and vulnerability scanning responsibilities, and clause (f) requires tooling that
+can readily update the vulnerabilities to be scanned. <Cite page={237} />
+
+<Callout type="trap" title="Two things the text does not say">
+It does not say the remediation clock starts at discovery, at scan completion, or at
+report. Clause (d) gives the deadlines and leaves the start point to the agency, so write
+yours down and apply it consistently rather than assuming an auditor shares your reading.
+<Cite page={236} to={237} />
+
+It also does not grade severity for you. CVSS appears in the discussion as a recommended
+expression of vulnerability impact, not as a mandated mapping from score to the four
+labels in clause (d). <Cite page={237} />
+</Callout>
+
+## The three enhancements, all Priority 1
+
+Enhancement (2) sets a window most scanning programmes fail on a technicality: update the
+system vulnerabilities to be scanned **within 24 hours prior to running a new scan**, or
+when new vulnerabilities are identified and reported. <Cite page={238} /> A scanner pulling
+feed updates weekly, or on a schedule that happens to land after the scan kicks off, is out
+of compliance with a Priority 1 requirement regardless of how good the scan is.
+
+Enhancement (5) requires privileged access authorization to information system components
+containing or processing CJI for scanning activities that require privileged access.
+<Cite page={238} /> This is the credentialed-scanning clause: the scan gets the access it
+needs, and that access is authorized rather than ambient.
+
+Enhancement (11) is the one agencies do not expect to find in CJIS at all: establish a
+public reporting channel for receiving reports of vulnerabilities in organizational systems
+and system components. <Cite page={238} to={239} />
+
+<Callout type="source" title="RA-5(11), discussion">
+"The reporting channel is publicly discoverable and contains clear language authorizing
+good-faith research and the disclosure of vulnerabilities to the organization. The
+organization does not condition its authorization on an expectation of indefinite
+non-disclosure to the public by the reporting entity but may request a specific time period
+to properly remediate the vulnerability." <Cite page={239} />
+</Callout>
+
+<Callout type="trap" title="The bounty is optional, the channel is not">
+RA-5's discussion spends two paragraphs on bug bounties: they can run indefinitely or for a
+defined period, be public or curated, and offer partially credentialed access.
+<Cite page={238} /> All of that is discussion written with "may", and none of it is
+required.
+
+Enhancement (11) is a different thing, and it is `[Priority 1]`. A published, monitored
+address or web form, discoverable by the public, with language authorizing good-faith
+research, is a control in force today. <Cite page={238} to={239} /> Agencies that dismiss
+the whole topic as "we are not running a bounty programme" are dismissing the required half
+along with the optional half. Note also what the discussion forecloses: you may ask for time
+to remediate, but you may not make your authorization conditional on the finder never going
+public.
+</Callout>
+
+## RA-3: quarterly, not annually
+
+<ControlId id="RA-3" /> conducts the assessment itself: identify threats and
+vulnerabilities, determine likelihood and magnitude of harm from unauthorized access, use,
+disclosure, disruption, modification or destruction, and determine the likelihood and impact
+of adverse effects **on individuals** arising from the processing of personally identifiable
+information. <Cite page={235} /> That third limb is a privacy risk determination, distinct
+from the system harm analysis above it.
+
+Then the cadence, which is the part people get wrong. Review risk assessment results **at
+least quarterly**, and update the risk assessment **at least quarterly** or when there are
+significant changes to the system, its environment of operation, or other conditions that
+may impact the security or privacy state of the system. <Cite page={236} />
+
+<Callout type="trap" title="An annual risk assessment does not meet RA-3">
+The industry habit, and the cadence in most agency policy templates, is annual. RA-3 says
+quarterly for both the review of results and the update, with significant change as an
+additional trigger rather than a substitute. <Cite page={236} /> The results also have to be
+documented in a risk assessment report and disseminated to personnel with risk assessment
+responsibilities and personnel with security and privacy responsibilities, so an assessment
+that lives in one analyst's folder fails clauses (c) and (e) even when the analysis is good.
+</Callout>
+
+## RA-2: the categorization is already decided, the work is not
+
+The categorization answer is given to you.
+
+<Callout type="source" title="RA-2, discussion">
+"The FBI CJIS Advisory Policy Board (APB) has assigned a security categorization of
+'moderate' for CJI and systems that process, store, and transmit CJI." <Cite page={235} />
+</Callout>
+
+That removes the argument, not the control. <ControlId id="RA-2" /> still requires the
+agency to categorize the system and the information it processes, stores or transmits,
+document the results **including supporting rationale** in the security plan for the system,
+and verify that the authorizing official or their designated representative reviews and
+approves the categorization decision. <Cite page={235} /> Two of those three are paperwork,
+and they are what an assessor can inspect.
+
+<Callout type="trap" title="You cannot categorize your way down to low">
+The APB has fixed the categorization at moderate for CJI and the systems that handle it.
+An agency-run categorization exercise that concludes "low impact" for a CJI system is not a
+risk-based judgement the policy permits, it is a contradiction of the categorization the
+policy states. <Cite page={235} /> RA-2 asks you to document and approve the decision, not
+to reopen it.
+</Callout>
+
+## RA-7 and RA-9
+
+<ControlId id="RA-7" /> is a single sentence: respond to findings from security and privacy
+assessments, monitoring and audits in accordance with organizational risk tolerance.
+<Cite page={239} /> The options named in the discussion are mitigate, accept with
+justification, share or transfer, or avoid.
+
+The useful part is the sequencing. Risk response addresses the need to determine an
+appropriate response **before** generating a plan of action and milestones entry, and a
+POA&M entry is generated only if the response is to mitigate and the mitigation cannot be
+completed immediately. <Cite page={239} /> Teams that open a POA&M item for every finding
+are inverting that order and burying the decisions that mattered.
+
+<ControlId id="RA-9" /> requires a criticality analysis for information system components
+containing or processing CJI, performed at the planning, design, development, testing,
+implementation **and maintenance** stages of the system development life cycle.
+<Cite page={239} /> Six stages, not one gate at design time. The discussion adds that
+components allowing unmediated access to critical components are themselves critical, and
+that criticality analysis of information is conducted as part of security categorization in
+RA-2. <Cite page={240} />
+
+## RA-1, and the sentence that disqualifies most policies
+
+<ControlId id="RA-1" /> follows the pattern every family's `-1` control follows: develop,
+document and disseminate an Agency Level risk assessment policy plus implementing
+procedures, designate personnel with information security and privacy responsibilities to
+manage them, and review and update both **annually and following any security incidents
+involving unauthorized access to CJI or systems used to process, store, or transmit CJI**.
+<Cite page={234} /> The incident trigger fires on unauthorized access to the systems as well
+as to CJI itself, and applies separately to the policy and to the procedures.
+
+<Callout type="source" title="RA-1, discussion">
+"Simply restating controls does not constitute an organizational policy or procedure."
+<Cite page={234} />
+</Callout>
+
+## Where this leaves you
+
+Treat RA as two families. RA-5 and its three enhancements are a live operational programme
+with numbers attached: monthly scanning, 15/30/60/90 day remediation, a 24-hour feed update
+window, authorized privileged scanning, and a public reporting channel. Those are
+sanctionable today. The other five become sanctionable on 2027-10-01, and the cheapest
+parts to fix early are the documentation clauses: the categorization rationale in the
+security plan, the risk assessment report and its distribution list, and a policy that does
+more than restate the controls.

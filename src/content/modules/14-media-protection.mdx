@@ -1,0 +1,239 @@
+---
+title: 'Media Protection'
+shortTitle: 'Media Protection'
+order: 14
+part: 'family'
+family: 'MP'
+outlineRef: 'MP'
+summary: >-
+  Seven controls covering access, marking, storage, transport, sanitisation and use of media,
+  digital and paper alike. This is the only family in the policy where every control is in
+  force today, and the disposal methods are named in the control text rather than left to you.
+pdfPages: { start: 201, end: 206 }
+covers: ['MP-1', 'MP-2', 'MP-3', 'MP-4', 'MP-5', 'MP-6', 'MP-7']
+enforcement: 'existing'
+readingMinutes: 10
+objectives:
+  - State how many MP controls bind at audit today, and explain why the printed priority markings make that easy to get wrong.
+  - Distinguish MP-2 from MP-7 using the policy's own contrast between access to media and use of media on systems.
+  - Say when marking is required under MP-3 and when CJI media is exempt from it.
+  - Name the sanitisation and destruction methods MP-6 specifies for digital and for non-digital media.
+  - Explain the difference between MP-4's conditional encryption clause and MP-5's unconditional one.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Two things make this family unlike the ones around it, and both cut against the habit of
+skimming a priority marking and moving on. Every MP control is already sanctionable. And MP is
+one of the few places where the policy stops describing outcomes and names methods: overwrite
+at least three times, degauss, crosscut shred, incinerate. A control that names the method is a
+control an auditor can fail you on without an argument about risk appetite.
+
+The family's stated object: media protection policies and procedures ensure that access to
+digital and non-digital media **in all forms** is restricted to authorized individuals using
+authorized methods and processes. <Cite page={201} /> Paper and microfilm are inside that
+sentence, not an afterthought to it.
+
+## What binds today
+
+<Callout type="enforcement" title="Seven in force, none in the zero-cycle">
+**All 7 MP controls are sanctionable today. None sits in the zero-cycle.**
+
+Of the 182 rows in the policy's List of Priorities, 75 are in force. Media Protection is the
+only family of the eighteen where that is true of every row. (Contrast CP, MA, PL and SR,
+where it is true of none.) See the [Reference](/reference) page for the full table.
+
+Six of the seven carry `[Existing]` printed directly above the control text:
+<ControlId id="MP-1" /> <Cite page={201} />, <ControlId id="MP-2" /> <Cite page={202} />,
+<ControlId id="MP-4" /> <Cite page={203} />, <ControlId id="MP-5" /> and
+<ControlId id="MP-6" /> <Cite page={204} />, and <ControlId id="MP-7" /> <Cite page={205} />.
+</Callout>
+
+<Callout type="trap" title="MP-3 is the exception that looks like a loophole">
+<ControlId id="MP-3" /> Media Marking is printed with `[Priority 3]` and **no** `[Existing]`
+tag, the only control in the family without one. <Cite page={202} /> Read the marking alone
+and you would file media marking under "not until October 2027".
+
+The List of Priorities, the table this site's enforcement data is built from, records MP-3 as an
+existing requirement, and under the §1.4 rule (existing **or** Priority 1 means sanctionable
+now) that puts it in force despite the Priority 3 number. The two sources disagree on the
+inline tag. Treating MP-3 as binding is the reading that leaves you compliant either way; if
+your audit posture turns on it, put the question to your CSA rather than to the marking.
+</Callout>
+
+## MP-1: the review trigger is the media
+
+<ControlId id="MP-1" /> requires an agency-level media protection policy addressing purpose,
+scope, roles, responsibilities, management commitment, coordination among agency entities and
+compliance, procedures to implement it, and designated organizational personnel with
+information security responsibilities to manage both. <Cite page={201} />
+
+The review clause is where this control is actually failed. Policy and procedures are each
+reviewed and updated at least annually **and following any security incidents involving digital
+and/or non-digital media.** <Cite page={201} /> The trigger is phrased around the media, not
+around proven exposure of CJI, so a box of case files left in an unlocked car, an
+unaccounted-for backup tape, or a stolen laptop obliges you to revisit the policy and the
+procedures as two separate artefacts, whether or not anyone can show a record was read.
+
+<Callout type="source" title="MP-1, discussion">
+"Simply restating controls does not constitute an agency policy or procedure."
+<Cite page={201} />
+</Callout>
+
+## MP-2 and MP-7: access to media, versus use of media on systems
+
+<ControlId id="MP-2" /> is one sentence: restrict access to digital and non-digital media to
+authorized individuals. <Cite page={202} /> Its two worked examples are deliberately mundane,
+a locked filing cabinet holding hard copies of case file information, and compact discs in a
+media library limited to the system development team.
+
+<ControlId id="MP-7" /> is a different question about the same objects. It restricts the use of
+media on agency owned systems approved for storing, processing or transmitting CJI, using
+technical, physical or administrative controls; prohibits personally owned digital media
+devices on all agency owned or controlled systems that store, process or transmit CJI; and
+prohibits digital media devices that have no identifiable owner. <Cite page={205} />
+
+<Callout type="source" title="MP-7, discussion">
+"In contrast to MP-2, which restricts user access to media, MP-7 restricts the use of certain
+types of media on systems, for example, restricting or prohibiting the use of flash drives or
+external hard disk drives." <Cite page={206} />
+</Callout>
+
+<Callout type="trap" title="Clauses b and c are prohibitions, not risk decisions">
+MP-7a offers you a choice of control type, and the policy supplies examples: port disabling,
+access control lists, security groups, group policy objects and mobile device management as
+technical controls; a locked server cage, a disconnected CD-ROM drive or a removed USB port as
+physical ones; the agency's electronic media policy defining how flash drives are used within
+the rules of behavior as an administrative one. <Cite page={205} />
+
+MP-7b and MP-7c offer no such choice. "Prohibit" is the verb in both, with no feasibility
+escape and no agency-defined parameter. A bring-your-own thumb drive allowance does not become
+compliant by being documented. The no-identifiable-owner rule has a stated purpose that
+explains its breadth: identifiable owners let the agency assign responsibility for addressing
+known vulnerabilities in the device. <Cite page={206} /> A drive found in a car park fails on
+that ground alone.
+
+Note also that media use protections apply to mobile devices with information storage
+capabilities, so phones are in scope here. <Cite page={206} />
+</Callout>
+
+## MP-3: marking is the obligation that follows media out of the building
+
+MP-3 has two clauses, and the second one does most of the work: mark system media indicating
+distribution limitations, handling caveats and applicable security markings; and exempt digital
+and non-digital media containing CJI from marking **if the media remain within physically
+secure locations or controlled areas.** <Cite page={202} />
+
+The marking duty therefore activates at the boundary: media that never leaves a physically
+secure location is exempt, and the exemption lapses the moment it is prepared for transport,
+which is why MP-3 and <ControlId id="MP-5" /> cross-reference each other.
+
+When you do mark, the policy maps CJI onto NARA's CUI categories rather than letting you invent
+a scheme. Executive Order 13556 mandates the marking of CUI, and the categories are codified in
+32 CFR 2002. <Cite page={202} />
+
+| CJI category | NARA CUI category | Banner marking |
+| --- | --- | --- |
+| Biometric Data | Sensitive Personally Identifiable Information | `CUI` |
+| Identity History Data | Criminal History Records Information | `CUI//SP-CHRI` |
+| Biographic Data | General Law Enforcement | `CUI` |
+| Property Data | General Law Enforcement | `CUI` |
+| Case/Incident History | General Law Enforcement | `CUI` |
+
+<Cite page={202} to={203} />
+
+Identity History Data is the only one of the five that takes a category-specific banner. The
+CUI Program also prohibits markings or practices not included in 32 CFR 2002 or the CUI
+Registry, and it disposes of your legacy stamps in one line: "If legacy markings remain on
+information, the legacy markings are void and no longer indicate that the information is
+protected or that it is or qualifies as CUI." <Cite page={203} />
+
+## MP-4 and MP-5: storage and transport, and one conditional word
+
+<ControlId id="MP-4" /> requires you to physically control and securely store media within
+physically secure locations or controlled areas, and to encrypt CJI on digital media **when
+physical and personnel restrictions are not feasible**; then to protect that media until it is
+destroyed or sanitized using approved equipment, techniques and procedures. <Cite page={203} />
+Physical control is defined by example: inventories, check-out and return procedures, and
+accountability for stored media. Secure storage can be a locked drawer, desk or cabinet, or a
+controlled media library. <Cite page={203} />
+
+<ControlId id="MP-5" /> covers the same media in motion. Protect and control it to help prevent
+compromise during transport outside physically secure locations or controlled areas using
+encryption as defined in SC-13 and SC-28; maintain accountability during transport; document
+the activities; and restrict them to authorized personnel. <Cite page={204} />
+
+<Callout type="trap" title="The encryption clauses are not the same clause">
+MP-4's encryption requirement is conditional. It applies where physical and personnel
+restrictions are not feasible, which is why a locked media library with controlled access can
+hold unencrypted media compliantly. <Cite page={203} />
+
+MP-5's is not conditional. Media leaving the physically secure location or controlled area is
+protected using encryption as defined in SC-13 and SC-28, and the text adds a benchmark that
+closes the argument: "Physical media will be protected at the same level as the information
+would be protected in electronic form." <Cite page={204} /> Carrying the feasibility exception
+across from MP-4 to MP-5 is the single most common misreading of this pair.
+
+One more detail people miss: authorized transport and courier personnel **may include
+individuals external to the agency**, so a commercial courier is contemplated rather than
+forbidden, provided accountability and documentation hold. <Cite page={204} />
+</Callout>
+
+## MP-6: the methods are named
+
+Most of this policy tells you what to achieve. <ControlId id="MP-6" /> tells you what to do.
+
+<Callout type="source" title="MP-6a">
+"Sanitize or destroy digital media prior to disposal, release out of agency control, or release
+for reuse using overwrite technology at least three times or degaussing. Inoperable digital
+media will be destroyed. Non-digital media will be securely disposed of when no longer needed
+for investigative or security purposes, whichever is later. Non-digital media will be destroyed
+by crosscut shredding or incineration." <Cite page={204} />
+</Callout>
+
+Clause b adds that sanitization mechanisms must have strength and integrity commensurate with
+the security category or classification of the information. <Cite page={205} />
+
+<Callout type="trap" title="The discussion is wider than the control">
+The MP-6 discussion lists sanitization techniques generally: clearing, purging, cryptographic
+erase, de-identification of personally identifiable information, and destruction.
+<Cite page={205} /> Those sentences describe the field. They are not the control text, and the
+control text names overwrite at least three times or degaussing for digital media, and crosscut
+shredding or incineration for non-digital.
+
+Three consequences agencies trip over. A single-pass wipe is not three passes. A strip-cut
+shredder is not a crosscut shredder. And a drive that will not power on cannot be overwritten,
+which is exactly why the control says inoperable digital media will be destroyed rather than
+leaving you to attempt sanitisation.
+
+The retention trigger for paper has its own trap: securely dispose of it when it is no longer
+needed for investigative **or** security purposes, **whichever is later**. The later date
+governs, so a case closing does not by itself authorise the shredder.
+</Callout>
+
+MP-6's scope is broader than removable media. It applies to all media subject to disposal or
+reuse, whether or not the media is considered removable, and the examples name digital media in
+scanners, copiers, printers, notebook computers, workstations, network components and mobile
+devices. <Cite page={205} /> The leased multifunction printer going back to the vendor is the
+canonical miss. For paper, sanitisation also covers redaction, judged by effect: obscuring the
+redacted words in a manner equivalent in effectiveness to removing them from the document.
+<Cite page={205} />
+
+## The worked example the policy supplies
+
+Figure 12 is a local police department whose replacement CAD system is authorized to process
+CJI. It contracts an off-site media manager to hold backups in the contractor's vaults, and
+**the contractor is not authorized to process or store CJI.** The department encrypts
+everything going to the contractor with a FIPS 140-2 certified product, reuses the media on
+rotation, and incinerates it when destruction is required. <Cite page={206} /> The encryption
+is what lets an unauthorised custodian hold the media at all.
+
+## Where this leaves you
+
+Every MP control binds now, so there is no deferral argument available in this family. MP-2 and
+MP-7 ask different questions, access to the media versus use of the media on a system, and a
+control matrix that answers only one of them has a gap. Audit yourself against MP-6 first,
+because it is specific enough that compliance is a matter of fact: how many passes, which
+shredder, and what happened to the printer.

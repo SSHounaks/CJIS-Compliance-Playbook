@@ -1,0 +1,143 @@
+{
+  "module": "06-awareness-and-training",
+  "title": "Quiz: Awareness and Training",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-in-force-rows",
+      "prompt": "Which AT controls are sanctionable today rather than sitting in the zero-cycle?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "AT-1 and AT-2, because they carry the lowest priority numbers." },
+        { "id": "b", "text": "AT-2, AT-3 and AT-4." },
+        { "id": "c", "text": "All five AT rows, because the family is non-modernized." },
+        { "id": "d", "text": "None of them. The whole family waits until 2027-09-30." }
+      ],
+      "correct": ["b"],
+      "explanation": "AT-2, AT-3 and AT-4 are each marked [Existing], so they are v5.9 carryovers and remain sanctionable. AT-1 and the AT-3(5) enhancement carry [Priority 2] with no [Existing] marking, which puts them in the zero-cycle. Option a is the common trap: every row in this family is Priority 2 except AT-4, so the priority digit cannot be what separates them. There is no Priority 1 control in AT at all, and the family is modernized, which rules out option c.",
+      "citation": "pp. 58-64"
+    },
+    {
+      "id": "q2-priority-four",
+      "prompt": "AT-4 Training Records is marked [Existing] [Priority 4]. What follows from that pair of markings?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "It is the last AT control to take effect, in the final year of the zero-cycle." },
+        { "id": "b", "text": "Priority 4 overrides [Existing], so it is deferred in the same way as AT-1." },
+        {
+          "id": "c",
+          "text": "It is in force and sanctionable now; the priority digit only sequences zero-cycle work."
+        },
+        { "id": "d", "text": "It is advisory, because Priority 4 is the lowest rank in the scheme." }
+      ],
+      "correct": ["c"],
+      "explanation": "[Existing] means the requirement was carried over from v5.9 and never stopped being enforceable, so AT-4 binds today despite holding the family's lowest priority number. Options a and b are what you get by reading the markings left to right: agencies triage by the digit, defer record keeping, and leave in place the one gap an auditor can act on immediately. Nothing in this family is marked advisory, so option d has no basis in the text.",
+      "citation": "p. 64"
+    },
+    {
+      "id": "q3-thirty-days",
+      "prompt": "A security incident occurs. What does AT-2 require for the individuals involved in it?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Nothing extra; the annual cycle already covers them." },
+        { "id": "b", "text": "Retraining within 72 hours, matching the incident reporting clock." },
+        { "id": "c", "text": "Literacy training within 30 days of the incident." },
+        { "id": "d", "text": "Retraining of the entire workforce before any further CJI access." }
+      ],
+      "correct": ["c"],
+      "explanation": "AT-2 a.2 sets two triggers beyond the annual cycle: when required by system changes, and within 30 days of any security incident for the individuals involved in that incident. Option a is how most training programmes actually run, which is exactly why this clause gets missed. Option d over-reads the scope, which is the individuals involved rather than everyone, and 30 days is the only interval the control states.",
+      "citation": "p. 59"
+    },
+    {
+      "id": "q4-techniques-vs-topics",
+      "prompt": "Which of these does AT-2 require of an agency? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "Initial literacy training for new users prior to accessing CJI, and annually thereafter."
+        },
+        {
+          "id": "b",
+          "text": "Employing all five awareness techniques: posters, inscribed supplies, logon screen messages, email advisories and awareness events."
+        },
+        {
+          "id": "c",
+          "text": "Updating literacy training content annually and after incidents or policy changes."
+        },
+        {
+          "id": "d",
+          "text": "Incorporating lessons learned from internal or external security incidents or breaches."
+        }
+      ],
+      "correct": ["a", "c", "d"],
+      "explanation": "AT-2 a, c and d give the training timing, the annual content update and the lessons-learned obligation. Option b is the trap: clause b of AT-2 says employ one or more of the five techniques, so a single poster programme satisfies it. Readers who treat that clause as a checklist tend to make the opposite error with AT-3 d, whose topic lists really are a minimum to be covered in full.",
+      "citation": "p. 59"
+    },
+    {
+      "id": "q5-cumulative-topics",
+      "prompt": "A state police network administrator has privileged access to CJI systems. Which AT-3 d topic set do they need?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "d 3 only, since that is the Privileged User list." },
+        { "id": "b", "text": "d 1 and d 3, skipping the General User material." },
+        { "id": "c", "text": "All four lists, d 1 through d 4." },
+        { "id": "d", "text": "d 1, d 2 and d 3 together." }
+      ],
+      "correct": ["d"],
+      "explanation": "Each list says 'in addition to' the ones above it, and Figure 4's fifth use case puts system and network administrators on the topics in AT-3 d 1, 2, and 3. Options a and b read the lists as role-specific alternatives, which is the misreading that produces undertrained privileged users. Option c adds d 4, which belongs to organizational personnel with security responsibilities, including the audit findings topics.",
+      "citation": "pp. 62-65"
+    },
+    {
+      "id": "q6-unescorted-access",
+      "prompt": "A police department hires custodial staff who clean the facility unescorted after hours. They never handle CJI. What does AT-3 require?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "Nothing, because they have no access to CJI and no system account." },
+        {
+          "id": "b",
+          "text": "Training on all the topics in AT-3 d 1, because they have unescorted access to a physically secure location."
+        },
+        { "id": "c", "text": "The General User topics in AT-3 d 2, since they are inside the facility." },
+        { "id": "d", "text": "Literacy training under AT-2 only, with no role-based component." }
+      ],
+      "correct": ["b"],
+      "explanation": "The first role category in AT-3 is all individuals with unescorted access to a physically secure location, and Figure 4's second use case applies it to exactly this scenario. Option a is the instinctive answer because the staff never see a record, but the trigger in this family is unescorted access, not use of CJI. Option c over-trains: d 2 is the General User addition, reached only once someone is authorized to use an information system.",
+      "citation": "p. 64"
+    },
+    {
+      "id": "q7-reciprocity",
+      "prompt": "The CSO or SIB Chief accepts documentation of role-based training completed at another agency. What does the policy say that means?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The originating agency remains answerable for any gap in its course." },
+        { "id": "b", "text": "The CSA carries the risk, since the CSO made the acceptance decision." },
+        {
+          "id": "c",
+          "text": "The accepting agency assumes the risk that the training may not meet a requirement or process required by federal, state or local law."
+        },
+        { "id": "d", "text": "Training completed elsewhere may not be accepted in any circumstances." }
+      ],
+      "correct": ["c"],
+      "explanation": "The NOTE under AT-3 a grants the acceptance and attaches the consequence in the same sentence: the accepting agency assumes the risk that the training may not meet a particular requirement or process. Options a and b assume reciprocity moves liability backward to the originating agency or upward to the CSA, which is how agencies often describe it informally. Option d is wrong in the other direction, since the acceptance is expressly permitted.",
+      "citation": "p. 61"
+    },
+    {
+      "id": "q8-retention",
+      "prompt": "How long must individual training records be retained, and on what reasoning?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "A minimum of one year, matching the annual training cycle." },
+        {
+          "id": "b",
+          "text": "A minimum of three years, which accounts for a triennial audit cycle."
+        },
+        { "id": "c", "text": "Three years, because NARA sets that schedule for all agencies." },
+        { "id": "d", "text": "For as long as the individual has access, then destroyed on separation." }
+      ],
+      "correct": ["b"],
+      "explanation": "AT-4 b sets a three year minimum and the discussion gives the reason: retention of records for three years accounts for a triennial audit cycle. Option a mistakes the training interval for the retention period. Option c is tempting because the same discussion notes that the National Archives and Records Administration provides records retention guidance for federal agencies, but the three year figure here is tied to the audit cycle, not to a NARA schedule.",
+      "citation": "p. 64"
+    }
+  ]
+}

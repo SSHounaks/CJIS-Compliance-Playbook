@@ -1,0 +1,298 @@
+---
+title: 'System and Services Acquisition'
+shortTitle: 'Systems acquisition'
+order: 19
+part: 'family'
+family: 'SA'
+outlineRef: 'SA'
+summary: >-
+  Eleven controls covering how a CJI system is funded, specified, bought, built and handed to
+  somebody else to run. Exactly one of them is sanctionable today, and it is the one carrying
+  the Security Addendum, the management control agreement and the triennial audit of every
+  external provider.
+pdfPages: { start: 241, end: 255 }
+covers: ['SA-1', 'SA-2', 'SA-3', 'SA-4', 'SA-5', 'SA-8', 'SA-9', 'SA-10', 'SA-11', 'SA-15', 'SA-22']
+enforcement: 'mixed'
+readingMinutes: 11
+objectives:
+  - Say how many SA controls bind at audit today, which one it is, and what makes it bind.
+  - Name the four agreement instruments SA-9 requires and the party each one covers.
+  - State the inspection and audit duties SA-9 puts on the agency itself, and the minimum frequency.
+  - List what SA-4 requires to appear in an acquisition contract, and say when the chance to put it there closes.
+  - Tell the two support options named in SA-22's control text apart from the wider set in its discussion.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Ten of this family's eleven controls describe how to specify, buy and build a system. One
+describes what happens when somebody else runs it, and that one is the only control here an
+auditor can sanction you on today. <ControlId id="SA-9" /> carries the management control
+agreement, the CJIS Security Addendum, both Compact Council outsourcing standards, and a
+standing audit duty over every external provider with access to your system. Filing SA under
+"procurement, revisit in 2027" mislays your entire vendor oversight obligation.
+
+## What binds today
+
+<Callout type="enforcement" title="1 of 11 in force, 10 in the zero-cycle">
+**In force and sanctionable now:** <ControlId id="SA-9" /> External System Services, printed
+in the body text as `[Existing] [Priority 2]`. <Cite page={248} section="SA-9" />
+
+**Zero-cycle, not yet sanctionable:** <ControlId id="SA-1" /> policy and procedures, P2
+<Cite page={241} />; <ControlId id="SA-2" /> allocation of resources, P2 <Cite page={242} />;
+<ControlId id="SA-3" /> system development life cycle, P2 <Cite page={242} />;
+<ControlId id="SA-4" /> acquisition process, P2 <Cite page={243} />;
+<ControlId id="SA-5" /> system documentation, P3 <Cite page={246} />;
+<ControlId id="SA-8" /> security and privacy engineering principles, P2 <Cite page={247} />;
+<ControlId id="SA-10" /> developer configuration management, P2 <Cite page={251} />;
+<ControlId id="SA-11" /> developer testing and evaluation, P2 <Cite page={252} />;
+<ControlId id="SA-15" /> development process, standards, and tools, P3 <Cite page={253} />;
+<ControlId id="SA-22" /> unsupported system components, P2 <Cite page={255} />.
+
+No SA control is `[Priority 1]`. SA-9 binds on the strength of its `[Existing]` tag alone,
+which marks it a v5.9 carryover rather than a prioritised modernisation requirement. The
+zero-cycle ends 2027-09-30, as §1.4 sets out.
+</Callout>
+
+<Callout type="trap" title="The [Existing] tag sits on the control, not on its enhancement">
+SA-9 prints `[Existing] [Priority 2]`. <Cite page={248} /> Its single enhancement, SA-9(2),
+prints `[Priority 2]` and no `[Existing]`. <Cite page={251} />
+
+Two things follow. The pair of markings on the base control is not a contradiction:
+`[Existing]` is what keeps it sanctionable now, and the priority marking records where it
+would have sat had it been a new requirement. And an enhancement does not inherit the tag
+printed over the control above it. When you triage what can be held against you this year,
+read the marking printed over each block of text, not the one over the nearest heading.
+</Callout>
+
+## SA-9: four agreements, then four audit duties
+
+Clause a requires providers of external system services to comply with the agency's security
+and privacy requirements and to employ system and services acquisition controls in accordance
+with the CJISSECPOL, and names four instruments to use when applicable. <Cite page={249} />
+
+1. **Management control agreement.** An NCJA (government) designated to perform criminal
+   justice functions for a CJA is eligible for CJI access where that designation is authorized
+   by executive order, statute, regulation or interagency agreement. It signs and executes an
+   MCA with the CJA stipulating that management control of the criminal justice function
+   remains solely with the CJA. The policy's own example of such an NCJA is a city information
+   technology department, and a specimen MCA sits in Appendix D.2. <Cite page={249} />
+2. **CJIS Security Addendum.** A uniform addendum between a government agency and a private
+   contractor, approved by the Director of the FBI acting for the U.S. Attorney General, as
+   referenced in Title 28 CFR 20.33(a)(7). It authorizes access to CHRI, limits use to the
+   purposes for which the information is provided, and provides for sanctions. Contractors
+   performing criminal justice functions for a CJA, or criminal justice dispatching or data
+   processing and information services for an NCJA (government), are eligible for CJI access
+   under an agreement that identifies the contractor's purpose and scope, and that agreement
+   shall incorporate the CJISSECPOL. <Cite page={249} />
+3. **Outsourcing Standards for Channeling.** Channelers requesting civil fingerprint-based
+   background checks on behalf of an NCJA (public or private) are subject to the Compact
+   Council Security and Management Control Outsourcing Standard, and each Channeler that
+   directly accesses CJI shall also allow the FBI to conduct periodic penetration testing.
+   <Cite page={250} />
+4. **Outsourcing Standards for Non-Channeling.** Contractors performing noncriminal justice
+   ancillary functions for an NCJA are subject to the Compact Council Outsourcing Standard for
+   Non-Channeling. <Cite page={250} />
+
+<Callout type="trap" title="Your contractors inherit your training and audit exposure, and the Addendum is not negotiable">
+The same rider is attached to all three contractor routes: they shall meet **the same training
+and certification criteria** required by governmental agencies performing a similar function,
+and shall be **subject to the same extent of audit review** as local user agencies.
+<Cite page={249} to={250} /> Vendor staff are not a lighter-touch population.
+
+Signature is individual, not corporate. Every private contractor who performs criminal justice
+functions acknowledges compliance by signing the CJIS Security Addendum Certification page
+(page H-8); the Addendum itself is Appendix H, pages H-6 and H-7. <Cite page={249} />
+
+And the line that ends most procurement arguments: "Modifications to the CJIS Security Addendum
+shall be enacted only by the FBI." <Cite page={249} /> A vendor redlining the Addendum is not
+negotiating. There is no counterparty on the other side of that edit.
+</Callout>
+
+Clause b is one line and easy to skip: define and document organizational oversight and user
+roles and responsibilities with regard to external system services. Clause c is the monitoring
+machinery, four obligations, all of them on the agency. <Cite page={250} />
+
+- All agencies having access to CJI **shall permit an inspection team** to conduct an
+  appropriate inquiry and audit of any alleged security violations.
+- **At a minimum, triennially audit** all external service providers which have access to the
+  information system.
+- Have the authority to conduct **unannounced** security inspections and scheduled audits of
+  external service provider facilities.
+- Have the authority, on behalf of another CSA, to conduct a CJISSECPOL compliance audit of
+  contractor facilities and provide the results to the requesting CSA. Where a later CSA asks
+  for an audit of the same facility, the earlier results may be supplied unless that CSA asks
+  for a new audit.
+
+<Callout type="trap" title="Three years is a floor, and two of these clauses are really contract clauses">
+"At a minimum, triennially" sets the longest acceptable gap, not the target, and the clause
+assigns the audit to the agency rather than to the provider. <Cite page={250} />
+
+The unannounced-inspection and cross-CSA clauses are phrased as authority the agency must
+*have*. Authority over premises you do not own comes from the agreement signed before the
+service started, which is why SA-9 clause c is satisfied or lost at contract drafting time,
+and why the zero-cycle control that looks most deferrable, <ControlId id="SA-4" />, is the
+mechanism for an obligation that binds today.
+
+The first clause is not about your vendor at all. It binds **all agencies having access to
+CJI**, which includes you.
+</Callout>
+
+SA-9(2) fills in its scoping parameter as widely as the wording allows: providers of any system
+with a local, network, or remote connection to an agency information system must identify the
+functions, ports, protocols and other services required for the use of the service.
+<Cite page={251} />
+
+<Callout type="source" title="SA-9, discussion">
+"External system services are provided by an external provider, and the organization has no
+direct control over the implementation of the required controls or the assessment of control
+effectiveness." The responsibility for managing risks from their use "remains with authorizing
+officials." Service-level agreements "define the expectations of performance for implemented
+controls, describe measurable outcomes, and identify remedies and response requirements for
+identified instances of noncompliance." <Cite page={251} />
+</Callout>
+
+## SA-4: nine things that go in the contract
+
+<ControlId id="SA-4" /> is a drafting control. The nine items go into the acquisition contract
+for the system, component or service, explicitly or by reference, using agency defined contract
+language: security and privacy functional requirements; strength of mechanism requirements;
+assurance requirements; the controls needed to satisfy the requirements; documentation
+requirements; requirements for protecting that documentation; a description of the development
+environment and of the environment the system is intended to operate in; allocation of
+responsibility for information security, privacy and supply chain risk management; and
+acceptance criteria. <Cite page={243} />
+
+The functional requirements are derived from the high-level requirements described in
+<ControlId id="SA-2" />, so the two controls run in sequence rather than in parallel, and
+requirements here can include mandated configuration settings specifying allowed functions,
+ports, protocols and services. <Cite page={244} />
+
+Four enhancements are adopted, numbered (1), (2), (9) and (10). Enhancement (1) requires the
+developer to describe the functional properties of the controls, meaning what is visible at
+the interfaces of those controls, specifically excluding functionality and data structures
+internal to their operation. <Cite page={244} /> Enhancement (2) requires design and
+implementation information: security-relevant external system interfaces, a high-level design,
+and a project plan detailed enough to permit analysis and testing. Its discussion is unusually
+concrete about what such documentation can contain, including manufacturer, version, serial
+number, verification hash signature, software libraries used, date of purchase or download, and
+the vendor or download source. <Cite page={245} /> Enhancement (9) makes the developer identify
+the functions, ports, protocols and services intended for organizational use, early enough to
+avoid costly retrofitting. <Cite page={245} to={246} />
+
+<Callout type="trap" title="SA-4(10) is an absolute, and the gap in the numbering is not an error">
+Enhancement (10): "Employ only information technology products on the FIPS 201-approved
+products list for Personal Identity Verification (PIV) capability implemented within
+organizational systems." <Cite page={246} /> There is no risk-based tailoring inside that
+sentence. It is zero-cycle, but a PIV reader bought in 2026 is still on the wall in 2027, so
+this is a purchasing constraint to apply now rather than a 2027 remediation project.
+
+The enhancement numbers jump from (2) to (9) to (10) because CJIS adopted four of the available
+SA-4 enhancements and kept their original numbers. Nothing is missing from your copy. The same
+pattern explains the gaps in the control numbering across the family.
+</Callout>
+
+## The program controls: SA-1, SA-2, SA-3 and SA-8
+
+<ControlId id="SA-1" /> names three dissemination audiences, and the third is the one agencies
+forget: personnel with system and services acquisition responsibilities, personnel with
+information security and privacy responsibilities, and personnel with **supply chain risk
+management** responsibilities. <Cite page={241} /> Its review clause is event-driven only.
+Policy and procedures are each reviewed and updated following any security incidents involving
+unauthorized access to CJI **or** to systems used to process, store, or transmit CJI, which
+fires on a compromise of the system even where no record was reached. <Cite page={241} />
+
+<Callout type="source" title="SA-1, discussion">
+"Simply restating controls does not constitute an organizational policy or procedure."
+<Cite page={242} />
+</Callout>
+
+<ControlId id="SA-2" /> has two clauses: determine the high-level security and privacy
+requirements during mission and business process planning, then determine, document and
+allocate the resources as part of the capital planning and investment control process. The
+funding in scope covers acquisition, sustainment, and supply chain-related risks across the
+whole life cycle, not the purchase price. <Cite page={242} />
+
+<ControlId id="SA-3" /> requires an agency documented life cycle process that incorporates
+security and privacy, roles defined and documented across that life cycle, the individuals
+holding those roles identified by name, and the agency's risk management process integrated
+into life cycle activities. <Cite page={242} /> <ControlId id="SA-8" /> requires agency
+documented engineering principles applied in specification, design, development, implementation
+and modification; for existing systems they apply to upgrades and modifications to the extent
+feasible. <Cite page={247} /> Its examples include delineating physical and logical security
+boundaries, ensuring developers are trained on how to build secure software, and threat
+modeling. <Cite page={248} />
+
+<Callout type="trap" title="SA-8(33) is about your engineering, not your production data">
+Enhancement (33) applies the privacy principle of minimization "using only the Personally
+Identifiable Information necessary to perform system engineering." <Cite page={248} /> The
+object is the engineering work itself. The practice it rules out is the routine one: a copy of
+production data loaded into a development or test environment because it is the convenient
+fixture. Read as a general data-retention rule, this enhancement sounds redundant against the
+rest of the policy, which is exactly why it gets skipped.
+</Callout>
+
+## What you require of the developer
+
+<ControlId id="SA-5" /> (P3) splits documentation into administrator and user sets, and adds the
+clause nobody writes down: document the steps taken to obtain documentation that is unavailable
+or nonexistent, by contacting manufacturers, suppliers or developers and conducting web-based
+searches, then distribute what you have. <Cite page={246} to={247} /> "The vendor never shipped
+a manual" satisfies this control only if the attempt is on file, and the discussion goes further,
+noting that organizations may need to recreate documentation where it is essential to
+implementing or operating the controls. <Cite page={247} />
+
+<ControlId id="SA-10" /> puts configuration management on the developer through design,
+development, implementation, operation and disposal, controls the integrity of changes to
+security configuration, network diagrams and components by access restrictions such as least
+privilege, allows only organization-approved changes, and requires security flaws and their
+resolution to be tracked and reported to **two** audiences: personnel with information security
+responsibilities and personnel with system and services acquisition responsibilities.
+<Cite page={252} /> The second audience is the contract owner, who is the only person able to
+act on a developer who stops fixing things.
+
+<ControlId id="SA-11" /> covers all post-design stages: a plan for ongoing security and privacy
+control assessments, system and regression testing and evaluation, evidence of the plan's
+execution and of the results, a verifiable flaw remediation process, and correction of the flaws
+found. <Cite page={252} to={253} /> <ControlId id="SA-15" /> (P3) requires a documented
+development process that addresses security and privacy requirements, identifies standards and
+tools, documents the specific tool options and tool configurations, and manages the integrity of
+changes to the process and tools, plus an agency review of all of it. <Cite page={253} to={254} />
+Its enhancement (3) makes the developer perform a criticality analysis at four decision points:
+design, development, implementation and operational. <Cite page={254} />
+
+Both SA-11 clause b and SA-15 enhancement (3) set their depth with an identical pre-filled
+phrase rather than leaving the parameter to the agency, and the phrase is defined nowhere in
+this family. <Cite page={253} /> <Cite page={254} /> Where the policy fills in a parameter for
+you, your contract language should repeat the policy's wording rather than substitute your own.
+
+## SA-22: unsupported components
+
+<ControlId id="SA-22" /> is two clauses joined by "or": replace components when support is no
+longer available from the developer, vendor or manufacturer, or provide alternative sources for
+continued support, and the control names exactly two of those: original manufacturer support, or
+original contracted vendor support. <Cite page={255} />
+
+<Callout type="trap" title="The wider menu is in the discussion, not in the control">
+In-house customized patches, external providers under contract, and open-source value-added
+vendors all appear in SA-22's discussion as ways organizations obtain continued support, along
+with the exceptions for systems providing critical capabilities where newer technology is not
+available or the system is too isolated to re-component. <Cite page={255} />
+
+None of that is in clause b, which lists two options. Discussion text explains a control, it does
+not enlarge it, so an agency relying on an option that appears only in the discussion should
+record why. The discussion does supply the mitigation worth copying into that record: prohibit
+the connection of unsupported components to public or uncontrolled networks, or isolate them by
+other means.
+</Callout>
+
+## Where this leaves you
+
+Three things to carry out of this family. First, SA-9 is the only control here that is
+sanctionable today, and it is wide: four agreement instruments, a triennial audit floor, a
+permit-the-inspection-team duty on your own agency, and contractors held to your training and
+audit standards. Second, nearly every obligation in SA lands in a document signed before a
+service starts, so the zero-cycle controls are the instrument for satisfying the one that binds,
+not a separate workstream for 2027. Third, the two sentences to memorise are both short: only the
+FBI may modify the Security Addendum, and SA-22 gives you two named support options, not four.

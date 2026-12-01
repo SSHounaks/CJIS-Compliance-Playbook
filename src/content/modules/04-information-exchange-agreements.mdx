@@ -1,0 +1,185 @@
+---
+title: 'Information Exchange Agreements'
+shortTitle: 'Exchange agreements'
+order: 4
+part: 'shell'
+outlineRef: '5.1'
+summary: >-
+  Policy Area 1, and the opening of §5. The agreement is a precondition for exchanging CJI,
+  not paperwork produced afterwards, and "exchange" reaches fax and hard copy as well as
+  system interfaces. Two pages, no control ids, all of it in force.
+pdfPages: { start: 35, end: 36 }
+covers: ['5', '5.1', '5.1.1', '5.1.2', '5.1.2.1']
+enforcement: 'existing'
+readingMinutes: 7
+objectives:
+  - Say at what point an information exchange agreement has to exist, and what happens to an exchange that starts before one does.
+  - List the six forms of exchange §5.1.1 names, and explain why an inventory of system interfaces covers only two of them.
+  - State the three things an information exchange agreement must do, and the one obligation that attaches specifically to the FBI CJIS leg.
+  - Name who keeps overall control and visibility when services are outsourced, and whose incident response specifications the provider must conform to.
+  - Explain why §5.1.2.1 is wider than its own title, and what three inputs the risk evaluation takes.
+  - Say whether any part of Policy Area 1 sits in the zero-cycle.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Policy Area 1 is two pages long, carries no control ids, and contains a requirement that is
+ordered in time. <ControlId id="§5.1.1" /> opens with three words that do most of the work:
+*before exchanging CJI*. An agreement signed after the data started moving is not a late
+deliverable, it is a failed requirement, because the sentence makes the agreement a
+precondition rather than an artefact. The second thing readers get wrong is narrower and
+more common: they take "exchange" to mean a system interface, and the policy enumerates it
+far more widely than that.
+
+## Policy Area 1 has no family code
+
+§5 opens the operative half of the document. Each policy area provides "both strategic
+reasoning and tactical implementation requirements and standards", and the listing that
+closes the section has twenty entries: Information Exchange Agreements first, the eighteen
+lettered control families in the middle (AC through SR), and Mobile Devices last.
+<Cite page={35} section="§5" />
+
+The first and last entries carry no family code. That changes how you find things here.
+There is no `IEA-1` to look up and no control row to tick off. Every requirement in Policy
+Area 1 is a "shall" sentence in running prose, which is precisely the kind of requirement
+that a team working from a control spreadsheet never sees.
+
+§5 also sets the applicability rule for everything that follows it. Not every consumer of
+FBI CJIS services will encounter all of the policy areas, and the circumstances of
+applicability are based on individual agency or entity configurations and usage.
+<Cite page={35} section="§5" />
+
+<Callout type="trap" title="Applicability follows your configuration, not your preference">
+That sentence describes which policy areas your deployment puts you in contact with. It is
+not a selection menu. The same paragraph states that regardless of its form, use, or method
+of dissemination, CJI requires protection throughout its life, and that further
+dissemination of CJI to Authorized Recipients by various means (hard copy, e-mail, web
+posting) is a significant portion of CJI exchanges. <Cite page={35} section="§5" /> Your
+configuration and usage decide which areas apply. You do not.
+</Callout>
+
+## The agreement comes before the exchange
+
+<Callout type="source" title="§5.1.1, first sentence">
+"Before exchanging CJI, agencies shall put formal agreements in place that specify security
+controls."
+</Callout>
+
+The forms of exchange are then enumerated: electronic mail, instant messages, web services,
+facsimile, hard copy, and information systems sending, receiving and storing CJI.
+<Cite page={36} section="§5.1.1" />
+
+<Callout type="trap" title="Four of the six named forms are not a system interface">
+Only web services and information systems are the kind of connection an agency normally
+inventories. A fax, a printed packet handed across a counter, an e-mail to a prosecutor's
+office and an instant message between two analysts are also named exchanges, and each is
+subject to the same precondition. The list is introduced with "including", so it is
+illustrative rather than closed. Agencies that inventory their interfaces and stop there
+have covered two of six named routes.
+</Callout>
+
+## What the agreement has to do
+
+<ControlId id="§5.1.1" /> imposes three distinct obligations, and they are easier to audit
+when kept apart. <Cite page={36} section="§5.1.1" />
+
+1. **Outline roles, responsibilities and data ownership** between agencies and any external
+   parties. Data ownership is named as something the agreement settles, so an agreement that
+   is silent on it is incomplete on the face of the text.
+2. **Specify the security controls and conditions described in this document.** The text
+   attaches this to information exchange agreements for agencies sharing CJI data that is
+   sent to and/or received from the FBI CJIS.
+3. **Be supported by documentation committing both parties** to the terms of information
+   exchange. Both parties, not just the one being audited.
+
+Which instrument you need depends on who is across the table: different agreements and
+policies apply depending on whether the parties involved are CJAs or NCJAs, and Appendix D
+carries examples of information exchange agreements. <Cite page={36} section="§5.1.1" />
+
+<Callout type="trap" title="The FBI CJIS leg is a second obligation, not the only one">
+Obligation 2 is written for exchanges sent to or received from the FBI CJIS. Obligation 1
+is not: the opening sentence requires a formal agreement specifying security controls
+before exchanging CJI, full stop. An agency-to-agency exchange that never touches an FBI
+CJIS system still needs the agreement. Reading the FBI CJIS clause as the whole rule is the
+easiest way to leave local and regional exchanges unpapered.
+</Callout>
+
+## Outsourcing moves the work, not the obligation
+
+<ControlId id="§5.1.2" /> covers monitoring, review and delivery of services. As specified
+in the interagency agreements, MCAs, and contractual agreements with private contractors,
+the services, reports and records provided by the service provider shall be regularly
+monitored and reviewed. The CJA, authorized agency, or FBI shall maintain sufficient
+overall control and visibility into all security aspects, to include but not limited to
+identification of vulnerabilities and information security incident reporting/response.
+<Cite page={36} section="§5.1.2" />
+
+Then the clause that catches people: the incident reporting/response process used by the
+service provider shall conform to the incident reporting/response specifications provided
+in this Policy. <Cite page={36} section="§5.1.2" /> A provider with a mature incident
+process of its own does not satisfy that by having one. Conformance is measured against
+this Policy's specifications, which is a contract term you have to write, and a capability
+you have to confirm before the provider is handling your CJI.
+
+Note who the named holders of control and visibility are: the CJA, the authorized agency,
+or the FBI. The provider operates the service. It does not hold the obligation, and there
+is no wording here that lets it.
+
+## "Changes" is wider than changing vendor
+
+<ControlId id="§5.1.2.1" /> is titled Managing Changes to Service Providers, and the body
+is broader than the title. Any changes to services provided by a service provider shall be
+managed by the CJA, authorized agency, or FBI, and this includes provision of services,
+changes to existing services, and new services. Evaluation of the risks to the agency shall
+be undertaken based on the criticality of the data, the system, and the impact of the
+change. <Cite page={36} section="§5.1.2.1" />
+
+Read by its title, this looks like a clause about replacing a vendor. Read by its body, a
+new service from the provider you already use is in scope, and so is the initial provision
+of services. The risk evaluation also has three named inputs rather than one, so "the
+change is low impact" is an answer to a third of the question.
+
+## Figure 3 is a chain, and every hop carries its own instrument
+
+The worked example on the same page follows CJI down three links from a local police
+department: <Cite page={36} section="§5.1" />
+
+- an **MOU** with their state CSA, for the interface;
+- an **MOU with an MCA inside it**, with the county IT department, for day-to-day
+  operations of their criminal-justice infrastructure;
+- the county IT department in turn outsourced operations to a local vendor, who signed the
+  **CJIS Security Addendum**.
+
+<Callout type="trap" title="Two things this example is showing you">
+**The vendor is two hops away and is still papered.** It has no direct relationship with
+the police department, and it signs a different instrument from the two above it. Depth in
+the chain does not dilute the requirement.
+
+**An MCA can live inside an MOU.** So "we have an MOU with county IT" tells you nothing
+about whether management control is addressed. You have to read what the MOU contains, not
+confirm that one exists.
+</Callout>
+
+## None of this is in the zero-cycle
+
+<Callout type="enforcement" title="Policy Area 1 is sanctionable today">
+No priority marking appears anywhere in §5 or §5.1. <Cite page={35} to={36} /> Under the
+marking rule set out in §1.4 and covered in
+[module 1](/modules/01-how-to-read-the-policy), a section with no marking is a
+non-modernized section, treated as an existing requirement, and it continues to be
+auditable and sanctionable. Nothing in Policy Area 1 sits in the zero-cycle that ends
+2027-09-30. Every "shall" quoted above binds now.
+</Callout>
+
+## Three checks to leave with
+
+1. For every route CJI leaves your agency by, including fax and paper, name the agreement
+   that covers it and confirm the agreement predates the first exchange.
+2. For every service provider, name who regularly monitors and reviews the services,
+   reports and records, and confirm the provider's incident reporting and response process
+   conforms to this Policy rather than to its own house standard.
+3. For every new service from an existing provider, point to the risk evaluation, and check
+   it addresses criticality of the data, criticality of the system, and the impact of the
+   change.

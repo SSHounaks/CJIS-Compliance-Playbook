@@ -1,0 +1,232 @@
+---
+title: 'Contingency Planning'
+shortTitle: 'Contingency Planning'
+order: 10
+part: 'family'
+family: 'CP'
+outlineRef: 'CP'
+summary: >-
+  Nine controls covering the contingency plan, training, testing, alternate sites,
+  telecommunications, backup and recovery. Not one of them is sanctionable today, and that
+  single fact is misread in both directions.
+pdfPages: { start: 101, end: 112 }
+covers: ['CP-1', 'CP-2', 'CP-3', 'CP-4', 'CP-6', 'CP-7', 'CP-8', 'CP-9', 'CP-10']
+enforcement: 'p2'
+readingMinutes: 11
+objectives:
+  - State how many CP controls bind today, how many sit in the zero-cycle, and when that changes.
+  - Name the only two fixed deadlines the family states, and say what each clock starts on.
+  - Explain why backup data is already protected even though CP-9 is not yet sanctionable.
+  - Tell CP-6, CP-7 and CP-8 apart, and say what "equivalent controls" obliges at an alternate site.
+  - Describe what triggers a review of contingency policy, procedures and training content.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Contingency Planning is the family where the enforcement calendar does the most damage to
+clear thinking, because none of it is sanctionable yet and almost all of it is expensive.
+Two opposite errors follow. The first is filing the whole family under "2027 problem",
+which ignores that the controls <ControlId id="CP-9" /> points at for protecting backup
+information are already in force in their own families. The second is reading fixed
+recovery times into controls that state none. With two exceptions, every clock in this
+family is a clock your own contingency plan sets, and an assessor will hold you to the
+number you wrote.
+
+## Nothing in this family binds today
+
+<Callout type="enforcement" title="Nine rows, zero in force">
+The policy's List of Priorities carries nine CP rows. <Cite page={17} to={21} /> None of
+them is a version 5.9 carryover and none is marked `[Priority 1]`, so the in-force count
+for the family is **zero**.
+
+Seven rows are `[Priority 2]`: <ControlId id="CP-1" />, <ControlId id="CP-2" />,
+<ControlId id="CP-6" />, <ControlId id="CP-7" />, <ControlId id="CP-8" />,
+<ControlId id="CP-9" /> and <ControlId id="CP-10" />. <Cite page={101} to={112} /> Two are
+`[Priority 3]`: <ControlId id="CP-3" /> (contingency training)
+<Cite page={104} section="CP-3" /> and <ControlId id="CP-4" /> (contingency plan testing).
+<Cite page={105} section="CP-4" /> Every control enhancement in the family carries the same
+priority marking as its parent control, so there is no enhancement you can reach earlier
+than the control above it.
+
+All nine sit in the zero-cycle running to **2027-09-30**. CP is one of only four families
+(with MA, PL and SR) where no control is in force at all.
+</Callout>
+
+Zero-cycle status governs when non-compliance becomes sanctionable, not whether the
+requirement exists. These are approved requirements with a commencement date, and a system
+designed now will be assessed against them from October 2027.
+
+## The plan is the spine, and four controls borrow its numbers
+
+<ControlId id="CP-2" /> is the only control here that produces a document, and its contents
+are enumerated rather than left to judgement. The plan identifies essential mission and
+business functions and their contingency requirements, provides recovery objectives,
+restoration priorities and metrics, assigns contingency roles to named individuals with
+contact information, addresses maintaining essential functions through a disruption,
+compromise or failure, addresses eventual full system restoration without deterioration of
+the controls originally planned and implemented, addresses the sharing of contingency
+information, and is reviewed and approved by the agency head or their designee.
+<Cite page={102} section="CP-2" />
+
+Around that sit the operational clauses: distribute the plan to personnel with contingency
+planning **or incident response** duties, coordinate contingency planning with incident
+handling, review the plan annually, update it after organisational or system changes and
+after problems encountered in implementation, execution or testing, communicate those
+changes, feed lessons learned back into testing and training, and protect the plan itself
+from unauthorized disclosure and modification. <Cite page={102} section="CP-2" />
+
+The last clause is easy to skim. The plan names individuals, contact details, restoration
+priorities and critical assets, which makes it a useful document to an attacker, so it
+carries its own confidentiality and integrity requirement.
+
+<Callout type="trap" title="Your own plan becomes the standard you are measured against">
+Four controls do not state a timeframe at all. They defer to the one you wrote.
+
+- <ControlId id="CP-7" /> requires transfer and resumption of essential functions "within
+  the time period defined in the system contingency plan(s)". <Cite page={107} section="CP-7" />
+- <ControlId id="CP-8" /> requires resumption of system operations within the time period
+  "defined in the system contingency plan(s)". <Cite page={108} section="CP-8" />
+- <ControlId id="CP-9" /> requires backups of user-level information, system-level
+  information and system documentation "as required by the contingency plans".
+  <Cite page={110} section="CP-9" />
+- <ControlId id="CP-10" /> requires recovery and reconstitution to a known state "within the
+  timeframe as required by the contingency plans". <Cite page={111} section="CP-10" />
+
+So the family states no backup frequency and no universal recovery time. A vague
+<ControlId id="CP-2" /> makes all four unmeasurable, and an ambitious one makes you
+non-compliant against your own document. The number in your plan is the requirement.
+</Callout>
+
+## The only two hard deadlines in the family
+
+<ControlId id="CP-2" /> enhancement (3) requires planning for the resumption of essential
+mission and business functions within **twenty-four (24) hours of contingency plan
+activation**. <Cite page={103} section="CP-2(3)" /> <ControlId id="CP-3" /> requires
+contingency training within **thirty (30) days** of assuming a contingency role, again when
+system changes require it, and annually thereafter. <Cite page={104} section="CP-3" />
+
+<Callout type="trap" title="The 24 hours is not a recovery time objective for your systems">
+Three qualifiers in that one sentence get dropped. The clock starts at **contingency plan
+activation**, not at the moment of the outage. It covers **essential** mission and business
+functions, not every system. And it is a **planning** requirement: the obligation is that
+the plan provides for resumption inside that window, which is what makes it an outer bound
+on the self-defined times above. Recovery time and recovery point objectives themselves are
+established as part of contingency planning. <Cite page={111} section="CP-10" />
+</Callout>
+
+## Review triggers are events, not just the calendar
+
+<ControlId id="CP-1" /> requires the contingency planning policy and, separately, the
+procedures to be reviewed and updated annually **and** following any security incidents
+involving unauthorized access to CJI or to systems used to process, store or transmit CJI,
+**or training simulations or exercises**. <Cite page={101} section="CP-1" />
+<ControlId id="CP-3" /> repeats that same trigger for training content.
+<Cite page={104} section="CP-3" />
+
+<Callout type="source" title="CP-1 discussion, p. 102">
+"Simply restating controls does not constitute an organizational policy or procedure."
+<Cite page={102} section="CP-1" />
+</Callout>
+
+A tabletop exercise therefore starts a review obligation exactly as a real incident does.
+That is the clause agencies most often fail against after an otherwise successful exercise:
+the exercise ran, the lessons were captured, and the policy document was never reopened.
+<ControlId id="CP-4" /> closes the same loop by requiring that test results be reviewed and
+corrective actions initiated if needed, with discretion over their breadth, depth and
+timing. <Cite page={105} section="CP-4" />
+
+Testing happens annually, using named methods that run from checklists through walk-through
+and tabletop exercises up to simulations, which may be parallel or full interrupt.
+<Cite page={105} section="CP-4" /> One concession is worth knowing: participation in a
+contingency plan test or exercise, including the lessons-learned session afterwards, **may**
+satisfy the <ControlId id="CP-3" /> training requirement, at the organisation's discretion.
+<Cite page={104} to={105} section="CP-3" />
+
+## Three different sites, three different controls
+
+Collapsing these into "we have a DR site" loses most of the requirement.
+
+| Control | What it covers | Enhancements adopted |
+| --- | --- | --- |
+| <ControlId id="CP-6" /> | Alternate **storage** site, with agreements permitting storage and retrieval of backup information | (1) separation, (3) accessibility |
+| <ControlId id="CP-7" /> | Alternate **processing** site, with equipment and supplies on site or contracted for delivery | (1) separation, (2) accessibility, (3) priority of service |
+| <ControlId id="CP-8" /> | Alternate **telecommunications** services, for data and voice | (1) priority of service, (2) single points of failure |
+
+Both site controls require that the alternate provide controls **equivalent** to the primary
+site. <Cite page={106} section="CP-6" /> <Cite page={107} section="CP-7" /> Equivalence is
+the expensive word: an alternate site inherits the physical, environmental and access
+requirements of the primary, so a cheaper standby facility is not a lawful trade.
+
+Two helpful readings appear in the discussions rather than the control text. A
+geographically distributed architecture may be considered an alternate storage site.
+<Cite page={106} section="CP-6" /> And alternate processing capability may be addressed by
+failover to a cloud-based service provider or another externally provided processing
+service, so a second region can satisfy <ControlId id="CP-7" /> without a second building.
+<Cite page={107} section="CP-7" />
+
+<ControlId id="CP-8" /> is the one that gets dropped. It applies when primary
+telecommunications capabilities are unavailable **at either the primary or the alternate
+processing or storage sites**. <Cite page={108} section="CP-8" /> A failover region with one
+circuit is a single point of failure that enhancement (2) exists to catch.
+<Cite page={109} section="CP-8(2)" /> Note also that Telecommunications Service Priority,
+requested under enhancement (1), is an FCC programme managed by the Department of Homeland
+Security and **requires federal sponsorship to enroll**, so it is not something an agency
+simply turns on. <Cite page={109} section="CP-8(1)" />
+
+## The backups are zero-cycle; the data inside them is not
+
+<Callout type="trap" title="CP-9 being unenforceable does not make backup media unregulated">
+<ControlId id="CP-9" /> requires protecting the confidentiality, integrity and availability
+of backup information, and its discussion states that protection of backup information
+while in transit is addressed by MP-5 and SC-8. <Cite page={110} section="CP-9" /> Those two
+controls, along with MP-4, SC-12, SC-13 and SC-28, are version 5.9 carryovers and are
+**in force today**. <Cite page={17} to={21} />
+
+The consequence is practical. Whether or not you have a contingency plan, a tape or snapshot
+holding CJI is media holding CJI, and the in-force media protection and cryptography
+controls reach it now. The zero-cycle defers the obligation to *have a plan for* backups,
+not the obligation to protect what the backups contain.
+</Callout>
+
+Two enhancements sharpen <ControlId id="CP-9" />. Enhancement (1) requires testing backup
+information to verify media reliability and information integrity, with the suggested method
+being to decrypt and transport a random sample from the alternate site and compare it
+against the primary. <Cite page={110} section="CP-9(1)" /> Enhancement (8) requires
+cryptographic mechanisms to prevent unauthorized disclosure and modification of CJI, and
+applies to backup information in storage **at both primary and alternate locations**.
+<Cite page={111} section="CP-9(8)" />
+
+<ControlId id="CP-10" /> then covers the return journey. Reconstitution follows recovery and
+includes deactivating interim capabilities used during the outage, assessing fully restored
+capability, re-establishing continuous monitoring, and system reauthorization if required.
+<Cite page={111} section="CP-10" /> Its single enhancement, (2), requires transaction
+recovery for transaction-based systems such as database management systems, via rollback or
+journaling. <Cite page={112} section="CP-10(2)" />
+
+## The gaps in the numbering are deliberate
+
+The family runs CP-1, CP-2, CP-3, CP-4, then jumps to CP-6. Enhancement numbers are
+non-contiguous too: <ControlId id="CP-2" /> adopts (1), (3) and (8),
+<ControlId id="CP-9" /> adopts (1) and (8), and <ControlId id="CP-6" /> adopts (1) and (3).
+
+<Callout type="trap" title="An absent number is not an implied requirement">
+The gaps are not omissions in this text. The family's section runs continuously from page
+101 to page 112 with no control between CP-4 and <ControlId id="CP-6" />
+<Cite page={105} to={106} />, and the requirement set is exactly the nine rows in the List
+of Priorities and the enhancements listed against them. <Cite page={17} to={21} /> A control
+or enhancement number that appears in some other catalogue, but not here, is not a CJIS
+requirement. An agency that accepts findings written against those numbers is being measured
+against a standard this policy never imposed.
+</Callout>
+
+## What to do before October 2027
+
+Two of the nine controls produce artefacts that take a year of lead time to make credible:
+<ControlId id="CP-7" />, because site agreements and priority-of-service provisions are
+negotiated, and <ControlId id="CP-4" />, because an annual test cadence needs at least one
+completed cycle with corrective actions closed out before it demonstrates anything. The rest
+follow from <ControlId id="CP-2" />, which is also the control that fixes the numbers the
+other four are judged by. Writing it late, and writing it loosely, are different failures
+with the same cause.

@@ -44,6 +44,10 @@ jobs:
           fi
           echo "No em dashes."
 
+      # Catches fabricated citations and control ids, which the schema cannot.
+      - name: Verify content claims
+        run: bun run verify
+
       - name: Type-check
         run: bun run check
 

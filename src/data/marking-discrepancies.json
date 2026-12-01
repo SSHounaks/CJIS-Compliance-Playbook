@@ -1,0 +1,152 @@
+[
+ {
+  "id": "AC-2",
+  "name": "ACCOUNT MANAGEMENT",
+  "priority": "P1",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": false,
+  "inForceByTable": true,
+  "inForceByText": true
+ },
+ {
+  "id": "AC-17",
+  "name": "REMOTE ACCESS",
+  "priority": "P1",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": false,
+  "inForceByTable": true,
+  "inForceByText": true
+ },
+ {
+  "id": "AC-20",
+  "name": "USE OF EXTERNAL SYSTEMS",
+  "priority": "P1",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": false,
+  "inForceByTable": true,
+  "inForceByText": true
+ },
+ {
+  "id": "AU-2",
+  "name": "EVENT LOGGING",
+  "priority": "P2",
+  "tableExisting": true,
+  "textExisting": false,
+  "verdictDiffers": true,
+  "inForceByTable": true,
+  "inForceByText": false
+ },
+ {
+  "id": "CM-2",
+  "name": "BASELINE CONFIGURATION",
+  "priority": "P1",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": false,
+  "inForceByTable": true,
+  "inForceByText": true
+ },
+ {
+  "id": "CM-5",
+  "name": "ACCESS RESTRICTIONS FOR CHANGE",
+  "priority": "P1",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": false,
+  "inForceByTable": true,
+  "inForceByText": true
+ },
+ {
+  "id": "CM-7",
+  "name": "LEAST FUNCTIONALITY",
+  "priority": "P1",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": false,
+  "inForceByTable": true,
+  "inForceByText": true
+ },
+ {
+  "id": "IR-6",
+  "name": "INCIDENT REPORTING",
+  "priority": "P2",
+  "tableExisting": true,
+  "textExisting": false,
+  "verdictDiffers": true,
+  "inForceByTable": true,
+  "inForceByText": false
+ },
+ {
+  "id": "MP-3",
+  "name": "MEDIA MARKING",
+  "priority": "P3",
+  "tableExisting": true,
+  "textExisting": false,
+  "verdictDiffers": true,
+  "inForceByTable": true,
+  "inForceByText": false
+ },
+ {
+  "id": "PE-16",
+  "name": "DELIVERY AND REMOVAL",
+  "priority": "P3",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": true,
+  "inForceByTable": false,
+  "inForceByText": true
+ },
+ {
+  "id": "PS-5",
+  "name": "PERSONNEL TRANSFER",
+  "priority": "P3",
+  "tableExisting": true,
+  "textExisting": false,
+  "verdictDiffers": true,
+  "inForceByTable": true,
+  "inForceByText": false
+ },
+ {
+  "id": "SC-7",
+  "name": "BOUNDARY PROTECTION",
+  "priority": "P1",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": false,
+  "inForceByTable": true,
+  "inForceByText": true
+ },
+ {
+  "id": "SI-2",
+  "name": "FLAW REMEDIATION",
+  "priority": "P1",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": false,
+  "inForceByTable": true,
+  "inForceByText": true
+ },
+ {
+  "id": "SI-3",
+  "name": "MALICIOUS CODE PROTECTION",
+  "priority": "P1",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": false,
+  "inForceByTable": true,
+  "inForceByText": true
+ },
+ {
+  "id": "SI-12",
+  "name": "INFORMATION MANAGEMENT AND RETENTION",
+  "priority": "P3",
+  "tableExisting": false,
+  "textExisting": true,
+  "verdictDiffers": true,
+  "inForceByTable": false,
+  "inForceByText": true
+ }
+]

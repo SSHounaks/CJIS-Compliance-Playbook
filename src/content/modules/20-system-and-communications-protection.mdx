@@ -1,0 +1,271 @@
+---
+title: 'System and Communications Protection'
+shortTitle: 'System and Comms Protection'
+order: 20
+part: 'family'
+family: 'SC'
+outlineRef: 'SC'
+summary: >-
+  The largest family in the policy, eighteen controls split exactly down the middle between
+  what binds at audit today and what does not. Boundary protection is the only Priority 1
+  row; the encryption, key, residency and metadata rules bind because they are carried over
+  from v5.9, not because they were prioritised.
+pdfPages: { start: 256, end: 270 }
+covers:
+  [
+    'SC-1',
+    'SC-2',
+    'SC-4',
+    'SC-5',
+    'SC-7',
+    'SC-8',
+    'SC-10',
+    'SC-12',
+    'SC-13',
+    'SC-15',
+    'SC-17',
+    'SC-18',
+    'SC-20',
+    'SC-21',
+    'SC-22',
+    'SC-23',
+    'SC-28',
+    'SC-39',
+  ]
+enforcement: 'mixed'
+readingMinutes: 12
+objectives:
+  - Name the nine SC controls that are sanctionable today and explain why the priority number alone gives the wrong answer for eight of them.
+  - List the six SC-7 enhancements and say why every one of them binds now.
+  - State the key strength and FIPS requirements SC-13 and SC-28 set for CJI in transit and at rest, including the FIPS 140-2 cut-off date.
+  - Apply the SC-28 cloud storage restriction, including why encryption does not relax it and what the stated exception covers.
+  - Say what the metadata clause forbids a cloud service provider from doing, and the single route to permitted use.
+  - Distinguish the annual review in SC-1 from the annual review in SC-7(4) and say which one an assessor can act on today.
+---
+
+import Callout from '@/components/Callout.astro';
+import Cite from '@/components/Cite.astro';
+import ControlId from '@/components/ControlId.astro';
+
+Two numbers set up everything else here. SC is the largest family in the policy, 18 control
+rows against Access Control's 17, and exactly nine of those 18 bind at audit today. The
+split is not where intuition puts it. Encryption, key management, certificates, data
+residency and boundary protection are all live. The family's own policy control, its
+denial-of-service control, its three name resolution controls and its session authenticity
+control are not.
+
+The family's stated range is wider than "network security": boundary and transmission
+protection through to securing an agency's virtualized environment, plus the capability to
+detect and protect against unauthorized changes to software and information.
+<Cite page={256} />
+
+## What binds today
+
+<Callout type="enforcement" title="Nine in force, nine in the zero-cycle">
+**In force now:** <ControlId id="SC-2" />, <ControlId id="SC-4" />, <ControlId id="SC-7" />,
+<ControlId id="SC-8" />, <ControlId id="SC-12" />, <ControlId id="SC-13" />,
+<ControlId id="SC-17" />, <ControlId id="SC-28" />, <ControlId id="SC-39" />.
+
+**Zero-cycle:** <ControlId id="SC-1" />, <ControlId id="SC-5" />, <ControlId id="SC-10" />,
+<ControlId id="SC-15" />, <ControlId id="SC-18" />, <ControlId id="SC-20" />,
+<ControlId id="SC-21" />, <ControlId id="SC-22" />, <ControlId id="SC-23" />.
+
+<ControlId id="SC-7" /> is the family's only Priority 1 row, one of 22 in the whole 182-row
+List of Priorities. Every other in-force control here qualifies through the `[Existing]`
+tag, not through its priority. Only two rows are Priority 3 (<ControlId id="SC-10" /> and
+<ControlId id="SC-18" />) and none is Priority 4. See the [Reference](/reference) page for
+the full table.
+</Callout>
+
+<Callout type="trap" title="The priority number is the wrong thing to read first">
+Eight of the nine controls that bind today are printed `[Existing] [Priority 2]`:
+<ControlId id="SC-2" /> and <ControlId id="SC-4" /> <Cite page={257} />,
+<ControlId id="SC-8" /> <Cite page={261} />, <ControlId id="SC-12" /> <Cite page={263} />,
+<ControlId id="SC-13" /> <Cite page={264} />, <ControlId id="SC-17" /> <Cite page={265} />,
+<ControlId id="SC-28" /> <Cite page={267} /> and <ControlId id="SC-39" /> <Cite page={269} />.
+
+Read the number and stop, and you conclude that the entire cryptographic spine of this
+family is deferred to October 2027. It is not. Under the §1.4 rule, `[Existing]` decides
+whether a requirement binds now; the priority only schedules the ones that do not.
+
+The inverse error costs less but is still wrong. <ControlId id="SC-1" /> carries
+`[Priority 2]` and no `[Existing]` tag <Cite page={256} />, so the system and communications
+protection policy document itself, and its annual review, really are in the zero-cycle. The
+family's technical controls are ahead of its paperwork control.
+</Callout>
+
+The numbering is sparse: SC-3, SC-6, SC-9, SC-11 and many others simply do not appear
+between <ControlId id="SC-1" /> and <ControlId id="SC-39" /> <Cite page={256} to={269} />.
+The ids are inherited from the underlying catalogue, so a gap means the policy did not adopt
+that control, not that your copy is missing a page.
+
+## SC-7 carries the family's enforcement weight
+
+<ControlId id="SC-7" /> itself is three clauses: monitor and control communications at
+external managed interfaces and at key internal managed interfaces; implement subnetworks for
+publicly accessible components, physically or logically separated from internal networks; and
+connect to external networks only through managed interfaces made of boundary protection
+devices arranged per an organizational security and privacy architecture. <Cite page={258} />
+
+What makes this the control to audit first is that **all six of its enhancements are also
+Priority 1**, so each is sanctionable in its own right.
+
+| Enhancement | Requirement | Page |
+| --- | --- | --- |
+| `SC-7(3)` | Limit the number of external network connections to the system. | <Cite page={259} /> |
+| `SC-7(4)` | A managed interface per external telecommunication service, a traffic flow policy per interface, confidentiality and integrity in transit, each exception documented with mission need and duration, exceptions reviewed annually, plus control plane traffic prevented, published and filtered. | <Cite page={259} to={260} /> |
+| `SC-7(5)` | Deny network traffic by default and allow by exception at boundary devices, for systems used to process, store, or transmit CJI. | <Cite page={260} /> |
+| `SC-7(7)` | Prevent split tunneling for remote devices connecting to organizational systems. | <Cite page={260} /> |
+| `SC-7(8)` | Route all internal traffic that may be proxied to untrusted networks through authenticated proxy servers at managed interfaces, except traffic specifically exempted by personnel with information security responsibilities. | <Cite page={261} /> |
+| `SC-7(24)` | For systems processing personally identifiable information: apply processing rules, monitor for permitted processing at external interfaces and key internal boundaries, document each processing exception, and review and remove exceptions no longer supported. | <Cite page={261} /> |
+
+<Callout type="trap" title="Two things SC-7's enhancements do that readers miss">
+**`SC-7(24)` changes the protected object.** Every other control in this family is written
+about CJI or about the system. This one applies "for systems that process personally
+identifiable information" and governs PII data elements. <Cite page={261} /> A system that
+holds PII which is not CJI is inside this enhancement, and it binds at Priority 1.
+
+**"We use a VPN" is not an answer to `SC-7(7)`.** The control is to *prevent* split
+tunneling. The discussion accepts that a VPN can securely provision a split tunnel, but only
+one that locks connectivity to exclusive, managed, and named environments, or to a specific
+set of pre-approved addresses, **without user control**. <Cite page={260} /> It also expects
+the configuration setting to be non-configurable by users, or split tunneling to be detected
+and the connection refused. A client where the user can tick a box is the failure case.
+</Callout>
+
+## Encryption: the numbers are in the control text
+
+<ControlId id="SC-13" /> has two clauses. Determine the use of encryption for CJI in transit
+when outside a physically secure location; and implement FIPS 140-3 certified cryptographic
+modules, or a FIPS validated algorithm for symmetric encryption and decryption (FIPS 197,
+AES), **with a symmetric cipher key of at least 256-bit strength for CJI in transit**.
+<Cite page={264} />
+
+<ControlId id="SC-28" /> sets the matching floor at rest: protect CJI outside physically
+secure locations using cryptographic modules certified FIPS 140-3 with a symmetric cipher key
+of at least 256-bit strength, or FIPS 197 with a symmetric cipher key of at least 256-bit
+strength. <Cite page={267} /> Its enhancement `SC-28(1)`, also `[Existing]`, requires
+cryptographic mechanisms against unauthorized disclosure and modification of CJI at rest on
+systems and digital media outside physically secure locations. <Cite page={268} />
+
+Two supporting controls are easy to skip and both bind today. <ControlId id="SC-12" /> states
+that encryption key generation, distribution, storage, access, and destruction **is controlled
+by the agency** <Cite page={263} />, which is a procurement question before it is a technical
+one. <ControlId id="SC-17" /> requires certificates issued under an agency-level certificate
+authority or obtained from an approved service provider, and only approved trust anchors in
+the stores you manage. <Cite page={265} />
+
+<Callout type="trap" title="The use cases contradict the control, and the control wins">
+<ControlId id="SC-13" /> carries a dated note: subsequent versions of approved modules under
+current review for FIPS 140-3 compliancy may be used in the interim until certification is
+complete, but **FIPS 140-2 certificates will not be acceptable after September 21, 2026.**
+<Cite page={264} />
+
+Figure 14, printed at the end of the same section, has not been brought into line with that.
+Use Case 1 describes a FIPS 140-2 encrypted VPN tunnel <Cite page={269} />, and Use Case 3
+states that faxing CJI over a network requires "encryption in transit using FIPS 140-2
+certified 128 bit symmetric encryption." <Cite page={270} /> That is both a retired
+certification and half the key strength <ControlId id="SC-13" /> demands.
+
+Build against the control text, not the illustration: FIPS 140-3 certified modules, or FIPS
+197 with at least a 256-bit symmetric key. If a vendor cites the use case back at you, the
+date in the note is the shorter argument.
+</Callout>
+
+Use Case 2 is still worth keeping. A result printed and faxed to an adjoining county over a
+traditional telephone line, device to device, does not require encryption of the document.
+<Cite page={270} /> The moment the same multifunction device converts the page to a digital
+file and routes it over the agency network and the Internet, encryption in transit is
+required. <Cite page={270} /> The medium decides, not the content.
+
+## Where CJI is allowed to live
+
+<ControlId id="SC-28" /> contains the policy's cloud storage restriction, and it is two tests,
+not one. Storage of CJI, **regardless of encryption status**, is permitted only in cloud
+environments that reside within the physical boundaries of an APB-member country (the United
+States, U.S. territories, Indian Tribes, and Canada) **and** are under the legal authority of
+an APB-member agency (United States federal, state or territory, Indian Tribe, or the Royal
+Canadian Mounted Police). <Cite page={268} />
+
+<Callout type="trap" title="Encryption does not buy you a region">
+"The data is encrypted and we hold the keys, so the storage location does not matter" is the
+argument this clause was written to close. The words "regardless of encryption status" are in
+the control text. <Cite page={268} />
+
+The stated exception is narrow and is about *exchange*, not storage: the restriction does not
+apply to exchanges of CJI with foreign government agencies under international exchange
+agreements, such as Preventing and Combating Serious Crime agreements, fugitive extracts, and
+exchanges for humanitarian and criminal investigatory purposes in particular circumstances.
+<Cite page={268} /> Sending a record abroad under such an agreement is contemplated. Parking
+a replica of your database there is not.
+</Callout>
+
+## The metadata clause, printed twice
+
+The same two sentences appear under <ControlId id="SC-8" /> <Cite page={262} /> and under
+<ControlId id="SC-28" /> <Cite page={268} />, which is the policy's way of saying it applies
+in transit and at rest alike.
+
+<Callout type="source" title="SC-8 and SC-28">
+"Metadata derived from unencrypted CJI shall be protected in the same manner as CJI and shall
+not be used for any advertising or other commercial purposes by any cloud service provider or
+other associated entity." <Cite page={262} />
+</Callout>
+
+There is one route to permitted use and it runs through the contract. The agency may permit
+limited use of that metadata when it is **specifically approved by the agency** and its
+intended use is **detailed within the service agreement**. The policy's own examples of
+authorized uses are spam and spyware filtering, data loss prevention, spillage reporting,
+transaction logs, data usage and indexing metrics, and diagnostic or syslog data.
+<Cite page={268} /> Nothing in that list is marketing, and an email thread with a sales
+engineer is not a service agreement.
+
+## What is not sanctionable yet
+
+These are real requirements with a commencement date, and several of them are the ones
+agencies assume they are already being audited on.
+
+- <ControlId id="SC-1" /> `[P2]`: the policy and procedures, each reviewed annually and
+  following any changes and security incidents involving unauthorized access to CJI or to
+  systems used to process, store, or transmit CJI. <Cite page={256} />
+- <ControlId id="SC-5" /> `[P2]`: protect against or limit the effects of denial-of-service
+  events, using boundary protection devices and intrusion detection or prevention devices.
+  <Cite page={258} />
+- <ControlId id="SC-10" /> `[P3]`: terminate the network connection at the end of the session
+  or after one (1) hour of inactivity. <Cite page={263} />
+- <ControlId id="SC-15" /> `[P2]`: prohibit remote activation of collaborative computing
+  devices, and give an explicit indication of use to users physically present at them.
+  <Cite page={264} />
+- <ControlId id="SC-18" /> `[P3]`: define acceptable and unacceptable mobile code, then
+  authorize, monitor and control its use. <Cite page={265} />
+- <ControlId id="SC-20" />, <ControlId id="SC-21" />, <ControlId id="SC-22" /> `[P2]`: the
+  name and address resolution set, covering authoritative sources, recursive or caching
+  resolvers, and fault-tolerant provisioning with internal and external role separation.
+  <Cite page={266} to={267} />
+- <ControlId id="SC-23" /> `[P2]`: protect the authenticity of communications sessions,
+  against session hijacking and the insertion of false information. <Cite page={267} />
+
+<Callout type="trap" title="Two annual reviews, only one of them actionable today">
+<ControlId id="SC-1" /> asks for an annual review of the SC policy and procedures and sits in
+the zero-cycle. <Cite page={256} /> `SC-7(4)` asks you to review exceptions to the traffic
+flow policy annually, after any incident, and after any major change to the system, removing
+exceptions no longer supported by an explicit mission or business need, and it is Priority 1.
+<Cite page={259} /> A firewall exception list with undocumented entries and no review record
+is a finding now. A stale SC policy document is not, yet.
+
+The companion trap is <ControlId id="SC-10" />. Its one hour inactivity timer is the most
+quoted line in this family and it is `[Priority 3]`. <Cite page={263} /> It also carries three
+safety exemptions that survive whenever it does start to bite: devices that are part of a
+criminal justice conveyance; devices used for dispatch functions inside a physically secure
+location; and receive only terminals for alert notifications in physically secure facilities
+that remain staffed when in operation. <Cite page={263} />
+</Callout>
+
+## Where this leaves you
+
+Three questions will resolve most SC arguments. Does the control carry `[Existing]`, because
+in this family that is what puts eight of the nine live controls in force. Is the system in
+question inside a physically secure location, because that single fact switches the
+<ControlId id="SC-13" /> and <ControlId id="SC-28" /> encryption duties on and off. And can
+you produce the documented exception, with its mission need, its duration and its review date,
+because `SC-7(4)` and `SC-7(24)` both turn on paperwork that an assessor can ask for today.

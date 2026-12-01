@@ -1,0 +1,119 @@
+{
+  "module": "14-media-protection",
+  "title": "Quiz: Media Protection",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-in-force-count",
+      "prompt": "How many of the seven Media Protection controls are sanctionable today, and how many sit in the zero-cycle?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "All 7 are in force; none sits in the zero-cycle." },
+        { "id": "b", "text": "6 are in force; MP-3 sits in the zero-cycle until 2027-09-30." },
+        { "id": "c", "text": "None is in force; every MP control is marked Priority 2 or Priority 3." },
+        { "id": "d", "text": "Only MP-1 is in force, because policy-and-procedures controls always are." }
+      ],
+      "correct": ["a"],
+      "explanation": "The priority table carries all seven MP rows as existing v5.9 requirements, and §1.4 makes existing requirements sanctionable regardless of the priority number attached to them. Media Protection is the only family of the eighteen where that is true of every row. Option c is tempting because every MP control does carry a Priority 2 or Priority 3 marking, and reading the number alone gets the whole family wrong. Option b is the trap discussed in the module: MP-3 is the one control printed without an [Existing] tag.",
+      "citation": "pp. 201-206"
+    },
+    {
+      "id": "q2-mp3-marking",
+      "prompt": "What is unusual about how MP-3 Media Marking is marked in the section text?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "It is the only MP control printed with no [Existing] tag, showing just [Priority 3]." },
+        { "id": "b", "text": "It is the only MP control marked [Priority 1]." },
+        { "id": "c", "text": "It carries no marking at all, which makes it non-modernized." },
+        { "id": "d", "text": "It is marked [Existing] [Priority 4], the only Priority 4 row in the family." }
+      ],
+      "correct": ["a"],
+      "explanation": "MP-3 is printed as [Priority 3] with no [Existing] tag, while the other six read [Existing] [Priority 2]. Option c is the near-miss worth separating out: an absent marking entirely would mean a non-modernized section, which §1.4 treats as existing and sanctionable, but MP-3 does carry a priority marking. There is no Priority 1 or Priority 4 row anywhere in this family, which rules out b and d.",
+      "citation": "p. 202"
+    },
+    {
+      "id": "q3-mp2-vs-mp7",
+      "prompt": "The policy draws an explicit contrast between MP-2 and MP-7. What is it?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "MP-2 restricts user access to media; MP-7 restricts the use of certain types of media on systems." },
+        { "id": "b", "text": "MP-2 covers digital media; MP-7 covers non-digital media." },
+        { "id": "c", "text": "MP-2 applies inside physically secure locations; MP-7 applies outside them." },
+        { "id": "d", "text": "MP-2 is the requirement; MP-7 is the list of approved products that satisfy it." }
+      ],
+      "correct": ["a"],
+      "explanation": "The MP-7 discussion states the contrast in those terms, giving flash drives and external hard disk drives as the example of media whose use on a system is restricted. Option b is the most tempting wrong answer because the two controls sound like a digital/non-digital split, but both MP-2 and MP-7 are written to cover digital and non-digital media alike. The inside/outside distinction in option c belongs to MP-3 and MP-5, not here.",
+      "citation": "p. 206"
+    },
+    {
+      "id": "q4-mp3-exemption",
+      "prompt": "Under MP-3, when is media containing CJI exempt from marking?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "When the media remain within physically secure locations or controlled areas." },
+        { "id": "b", "text": "When the media are encrypted to SC-13 and SC-28." },
+        { "id": "c", "text": "When the agency has documented a risk-based decision not to mark." },
+        { "id": "d", "text": "Never. All media containing CJI must carry a CUI banner marking." }
+      ],
+      "correct": ["a"],
+      "explanation": "MP-3b exempts digital and non-digital media containing CJI from marking while the media remain within physically secure locations or controlled areas, which means the marking duty effectively activates when media is prepared to leave. Option b borrows the encryption condition from MP-4 and MP-5, which govern storage and transport rather than marking. Option d overstates the control and would make MP-3b meaningless.",
+      "citation": "p. 202"
+    },
+    {
+      "id": "q5-mp6-methods",
+      "prompt": "Which of these satisfy a method named in the text of MP-6a? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Overwriting digital media with overwrite technology at least three times." },
+        { "id": "b", "text": "Degaussing digital media before release for reuse." },
+        { "id": "c", "text": "Destroying non-digital media by crosscut shredding or incineration." },
+        { "id": "d", "text": "Deleting the files and reformatting the volume once before resale." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "MP-6a names overwrite technology at least three times or degaussing for digital media, and crosscut shredding or incineration for non-digital. Option d is the everyday practice this control exists to rule out: a format is not three passes of overwrite, and nothing in the control text treats it as equivalent. Note that the MP-6 discussion separately lists broader techniques such as clearing, purging and cryptographic erase, which is discussion of the field rather than the methods the control itself specifies.",
+      "citation": "p. 204"
+    },
+    {
+      "id": "q6-nondigital-retention",
+      "prompt": "MP-6a says non-digital media will be securely disposed of when it is no longer needed for investigative or security purposes, whichever is later. What follows?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "The later of the two dates governs, so closing the case does not by itself authorise destruction." },
+        { "id": "b", "text": "The earlier of the two dates governs, so paper can go as soon as either purpose ends." },
+        { "id": "c", "text": "The agency chooses whichever purpose it considers primary." },
+        { "id": "d", "text": "Non-digital media is retained indefinitely, because a security purpose never ends." }
+      ],
+      "correct": ["a"],
+      "explanation": "'Whichever is later' sets the disposal point at the later of the investigative need and the security need. Option b reads the clause as a permission to dispose early, which inverts it, and is the reading most likely to show up in a records-retention procedure written from memory. Option d over-corrects: the clause sets a trigger, not a prohibition on ever destroying the media.",
+      "citation": "p. 204"
+    },
+    {
+      "id": "q7-encryption-clauses",
+      "prompt": "Backup tapes holding CJI are couriered weekly from your evidence room to an off-site vault. Which statement reflects the control text?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "MP-5 requires encryption as defined in SC-13 and SC-28 for the transport, with no feasibility exception, and authorized courier personnel may be external to the agency." },
+        { "id": "b", "text": "Encryption is required only if physical and personnel restrictions are not feasible, which is MP-4's condition applied to transport." },
+        { "id": "c", "text": "A locked container alone satisfies MP-5, since the discussion names locked containers as a protection during transport." },
+        { "id": "d", "text": "Transport must be performed by agency employees only, so a commercial courier is not permitted." }
+      ],
+      "correct": ["a"],
+      "explanation": "MP-5a requires protection during transport outside physically secure locations or controlled areas using encryption as defined in SC-13 and SC-28, and adds that physical media will be protected at the same level as the information would be protected in electronic form. Option b is the common error of carrying MP-4's 'when physical and personnel restrictions are not feasible' qualifier across to MP-5, where it does not appear. Option c quotes the discussion accurately but treats an example of a protection as a substitute for the control's encryption requirement. Option d contradicts the discussion, which says authorized transport and courier personnel may include individuals external to the agency.",
+      "citation": "p. 204"
+    },
+    {
+      "id": "q8-mp7-prohibitions",
+      "prompt": "Which of these does MP-7 state? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Prohibit the use of personally owned digital media devices on agency owned or controlled systems that store, process, or transmit CJI." },
+        { "id": "b", "text": "Prohibit the use of digital media devices that have no identifiable owner on those systems." },
+        { "id": "c", "text": "Restrict media use on approved agency owned systems using technical, physical, or administrative controls." },
+        { "id": "d", "text": "Permit personally owned devices where the agency documents a risk-based decision and the device is encrypted." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Clauses a, b and c are the three clauses of MP-7, and the policy supplies examples of each control type: port disabling, ACLs, security groups, GPOs and MDM as technical; a locked server cage, a disconnected CD-ROM drive or a removed USB port as physical; the agency's electronic media policy as administrative. Option d is the tempting one because so much of the policy is risk-based, but MP-7b uses the verb 'prohibit' with no agency-defined parameter and no feasibility escape, so documenting the decision does not make it compliant.",
+      "citation": "pp. 205-206"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "module": "17-personnel-security",
+  "title": "Quiz: Personnel Security",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-scope-test",
+      "prompt": "Personnel Security states its scope test before the first control. Which statement matches it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It applies to all personnel who have unescorted access to unencrypted CJI, and the agency makes that determination, weighing logical and physical access alike."
+        },
+        {
+          "id": "b",
+          "text": "It applies to agency employees and contractors who hold an account on a system that stores CJI."
+        },
+        {
+          "id": "c",
+          "text": "It applies to anyone with physical access to a facility where CJI is processed, escorted or not."
+        },
+        {
+          "id": "d",
+          "text": "It applies to whoever the cloud service provider identifies as holding privileged access, since the provider knows its own staff."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The opener reaches all personnel with unescorted access to unencrypted CJI, and it places the determination on the criminal and noncriminal justice agency regardless of the implementation model (physical data center, virtual cloud solution, or hybrid). Option b is tempting because accounts are what agencies actually track, but the test is the ability, right, or privilege to view, modify, or make use of unencrypted CJI, and that can arrive through physical access with no account at all. Option c quietly drops the word unescorted, which is the reason escorting exists. Option d hands the determination to the vendor being assessed; the policy keeps it with the agency.",
+      "citation": "p. 225"
+    },
+    {
+      "id": "q2-existing-vs-zero-cycle",
+      "prompt": "Which PS controls carry the [Existing] marking in the section text, making them auditable and sanctionable today? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "PS-3 Personnel Screening." },
+        { "id": "b", "text": "PS-7 External Personnel Security." },
+        { "id": "c", "text": "PS-1 Policy and Procedures." },
+        { "id": "d", "text": "PS-8 Personnel Sanctions." }
+      ],
+      "correct": ["a", "b"],
+      "explanation": "PS-3 and PS-7 are printed as [Existing] [Priority 2], and it is the [Existing] half that binds now. Option c is tempting because a family's opening policy-and-procedures control is often a carryover, but PS-1 here is marked [Priority 2] alone, so it sits in the zero-cycle that ends 2027-09-30. PS-8 is marked [Priority 4] and sits there too. PS-5 is the one to check twice: the section prints [Priority 3] under it while the policy's List of Priorities carries it as a v5.9 carryover, so the two sources disagree and this site treats PS-5 as in force. A zero-cycle control is not optional, only not yet sanctionable.",
+      "citation": "pp. 225-231"
+    },
+    {
+      "id": "q3-felony-conviction",
+      "prompt": "A fingerprint-based record check on an applicant returns a felony conviction from eleven years ago. What does PS-3 require?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The agency shall deny access. The requesting agency may ask the CSO/designee, Authorized Recipient Official/designee, or IA Official for a review in extenuating circumstances where severity and time passed would support a possible variance."
+        },
+        {
+          "id": "b",
+          "text": "Access is held until the CSO/designee reviews the record and determines whether access is appropriate, with no presumption either way."
+        },
+        {
+          "id": "c",
+          "text": "Access may be granted if the official determines the nature or severity does not warrant disqualification."
+        },
+        {
+          "id": "d",
+          "text": "The agency shall deny access, and the denial is final with no route to review."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The felony clause sets an outcome first (deny) and then opens a narrow door back. Option b is the rule one line above it, which governs a criminal history record of any kind; readers who stop at the general case never reach the felony-specific outcome. Option c is the misdemeanor rule applied to the wrong offence class. Option d gets the denial right and then forgets the variance route, which exists exactly for facts like severity and the time that has passed.",
+      "citation": "p. 227"
+    },
+    {
+      "id": "q4-contractor-record",
+      "prompt": "A record check on a contractor's employee returns a criminal history record. What does PS-3 add for contractors specifically?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The CA shall be formally notified of continuing fitness determination, system access shall be delayed pending review of the record, and the CA in turn notifies the contractor's security officer."
+        },
+        {
+          "id": "b",
+          "text": "The contractor's security officer makes the fitness determination, because the person is not an agency employee."
+        },
+        {
+          "id": "c",
+          "text": "Nothing extra. Contractors run the same path as employees, since the agency decides access either way."
+        },
+        {
+          "id": "d",
+          "text": "Access is denied outright, because contractor personnel are governed by PS-7 rather than PS-3."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "Option c is tempting because the scope test deliberately refuses to separate employees from non-employees, so a reader expects one path for everyone; the screening outcomes still attach a contractor-only notification and delay. Option b inverts the direction of the notice: the CA notifies the contractor's security officer, and the fitness determination does not move to the vendor. Option d borrows PS-7, which does govern external providers, but PS-7 covers personnel security requirements, compliance, monitoring and a twenty-four hour transfer or termination notice, not this decision. Read the verb in the text too: access is delayed pending review, not denied.",
+      "citation": "p. 227"
+    },
+    {
+      "id": "q5-rescreening-interval",
+      "prompt": "How often does PS-3 require rescreening of personnel who already hold access?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It names no interval. Clause (b) recommends rescreening in accordance with PS-3(a)(1), and the authority authorized for the national fingerprint-based check must also authorize the rescreening."
+        },
+        { "id": "b", "text": "Every five years." },
+        {
+          "id": "c",
+          "text": "Annually, matching the policy and procedures review cycle."
+        },
+        {
+          "id": "d",
+          "text": "Only when the individual is subsequently arrested or convicted."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "Clause (b) is a recommendation with an authority constraint attached and no frequency at all, and the discussion adds only that organizations may define their own rescreening conditions and frequencies based on the types of information their systems handle. Option b is real text in the wrong place: the five-year figure comes from Use Case 1, where one police department re-evaluated each person's suitability every five years (p. 232), and a description of what an agency did is not a requirement. Option c imports the annual cadence that PS-1 and PS-6 genuinely carry. Option d describes the separate post-hire clause on arrest or conviction, which governs continued access rather than routine rescreening.",
+      "citation": "p. 228"
+    },
+    {
+      "id": "q6-clock-that-runs-backwards",
+      "prompt": "Four PS clauses carry a twenty-four hour clock. Which obligation runs before the event instead of within twenty-four hours after it?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "PS-5(d): notify security, personnel security, system and network administration, and account management personnel prior to personnel transfer."
+        },
+        {
+          "id": "b",
+          "text": "PS-4(a): notify security personnel before the terminated individual is told."
+        },
+        {
+          "id": "c",
+          "text": "PS-7(d): an external provider notifies the agency when its personnel transfer or terminate."
+        },
+        {
+          "id": "d",
+          "text": "PS-8(b): notify security and account management personnel when a formal employee sanctions process is initiated."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "PS-5 carries both shapes: clause (b) closes and establishes accounts within twenty-four hours, while clause (d) puts the notification before the transfer. Option b is the strongest distractor because PS-4's discussion does suggest that organizations consider disabling accounts before notifying someone being terminated, but that is a consideration about disabling accounts, not a notification requirement, and PS-4(a) itself is a twenty-four hour clock running from termination. Options c and d are real twenty-four hour clocks, running after an external provider's staff change and after a sanctions process is initiated. A workflow that fires every notice on the effective date satisfies PS-5(b) and fails PS-5(d).",
+      "citation": "p. 229"
+    },
+    {
+      "id": "q7-ps4-retain-access",
+      "prompt": "PS-4(e) requires the agency to retain access to organizational information and systems formerly controlled by a terminated individual. What does that mean in practice?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The organization keeps its own access to the records and systems the departing person controlled, so a sole-owner account or an undocumented share does not leave with them."
+        },
+        {
+          "id": "b",
+          "text": "The individual's account stays enabled for a handover period so colleagues can reach their work."
+        },
+        {
+          "id": "c",
+          "text": "The individual keeps read-only access to records they created."
+        },
+        {
+          "id": "d",
+          "text": "The organization archives the individual's files and then deletes the account."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "The subject performing every clause in PS-4 is the organization, so clause (e) is about the organization's access. Option b is the usual misreading and it would contradict clause (a) four lines above, which disables system access within twenty-four hours. Option c reads an employment assumption into a security control; nothing in the text grants a departing person anything. Option d is sensible practice but narrower than the clause, which covers continued access to information and systems rather than files alone and says nothing about deletion. PS-5 makes the same point for transfers, listing access to official records held at previous work locations and in previous system accounts among the actions a reassignment may require.",
+      "citation": "pp. 228-229"
+    },
+    {
+      "id": "q8-use-case-scoping",
+      "prompt": "Figure 13 works the scope test against facts rather than restating it. Which of these people fall inside Personnel Security? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        {
+          "id": "a",
+          "text": "Employees of a SaaS provider that hosts the agency's records management system, supports it directly, and has unescorted access to unencrypted CJI inside it."
+        },
+        {
+          "id": "b",
+          "text": "Employees of the cloud provider the SaaS provider runs on, where the SaaS provider maintains the encryption keys."
+        },
+        {
+          "id": "c",
+          "text": "Janitorial staff with unescorted access to the areas in which a local police department processes CJI."
+        },
+        {
+          "id": "d",
+          "text": "IaaS provider personnel, where the agency runs a secure virtual private cloud and maintains sole access to the encryption keys."
+        }
+      ],
+      "correct": ["a", "c"],
+      "explanation": "Use Case 4 splits one supply chain on a single fact, key custody: the agency is required to comply with Personnel Security for employees of the SaaS provider and would not need to do so for employees of the cloud provider the SaaS provider uses, because the SaaS provider holds the keys. Option d is the same reasoning in Use Case 2, where sole agency key custody leaves provider personnel with no ability, right, or privilege to view, modify, or make use of unencrypted CJI, so no fingerprint-based background checks are required for them. Options b and d still feel wrong to many readers because both providers are plainly part of the architecture, but presence in the architecture is not the test. Option c surprises people in the other direction, since janitorial staff hold no account at all, yet Use Case 1 names them explicitly alongside the contractor's IT administrators: physical access is a route into scope on its own.",
+      "citation": "pp. 232-233"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "module": "03-cji-chri-and-pii",
+  "title": "Quiz: CJI, CHRI and PII",
+  "passingScore": 70,
+  "questions": [
+    {
+      "id": "q1-property-data",
+      "prompt": "A stolen vehicle's plate number is returned from an NCIC inquiry with no other details attached. Under the §4.1 category list, when does property data count as CJI?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "When it is accompanied by any personally identifiable information."
+        },
+        { "id": "b", "text": "Always, because it came from an FBI CJIS system." },
+        { "id": "c", "text": "Only once an arrest has been made in the associated case." },
+        { "id": "d", "text": "Only when the property is a vehicle rather than other property." }
+      ],
+      "correct": ["a"],
+      "explanation": "§4.1 defines property data as information about vehicles and property associated with crime 'when accompanied by any personally identifiable information (PII)'. Option b is the instinctive answer, because every other category in the list is CJI on its own terms, and it is easy to assume the source system settles the question. The condition is in the category definition itself, so classification here turns on what the data arrives with. Option d invents a distinction the policy does not draw: the definition names vehicles and property together.",
+      "citation": "p. 31"
+    },
+    {
+      "id": "q2-transaction-numbers",
+      "prompt": "Transaction control type numbers such as an ORI, NIC or UCN are exempt from the protection levels required for CJI. On what condition?",
+      "type": "single",
+      "options": [
+        { "id": "a", "text": "When they are not accompanied by information that reveals CJI or PII." },
+        { "id": "b", "text": "Unconditionally. They are identifiers, not information about a person." },
+        { "id": "c", "text": "When the agency has redacted the associated case number." },
+        { "id": "d", "text": "When they are stored outside the system of record." }
+      ],
+      "correct": ["a"],
+      "explanation": "§4.1 grants the exemption only when the number is not accompanied by information that reveals CJI or PII. Option b is the common reading and the reason these numbers end up in tickets, logs and screenshots next to subject details, which is exactly the situation the condition excludes. Options c and d describe handling steps the policy does not mention in this clause; the test is about what sits alongside the number, not where it is kept.",
+      "citation": "p. 31"
+    },
+    {
+      "id": "q3-restricted-files",
+      "prompt": "Which of these are NCIC restricted files under §4.2.2? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "Gang Files" },
+        { "id": "b", "text": "NICS Denied Transactions File" },
+        { "id": "c", "text": "Wanted Person File" },
+        { "id": "d", "text": "Person With Information (PWI) data in the Missing Person Files" }
+      ],
+      "correct": ["a", "b", "d"],
+      "explanation": "§4.2.2 lists ten restricted files, including the Gang Files, the NICS Denied Transactions File, and PWI data in the Missing Person Files. The Wanted Person File is not on that list, so it is non-restricted, which Figure 2 confirms by labelling it as such. The sensitivity of a file is not the test: the Wanted Person File feels sensitive and is still non-restricted, while item 8 on the list is narrower than a whole file, covering the PWI data within the Missing Person Files rather than the file itself.",
+      "citation": "pp. 32-34"
+    },
+    {
+      "id": "q4-mixed-response",
+      "prompt": "A citizen asks whether a neighbour has an outstanding warrant. The NCIC persons inquiry returns a Wanted Person File record and a Threat Screening Center File record. What may the agency tell the citizen?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The outstanding warrant only, disclosing nothing about the Threat Screening Center File record."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because the response contains restricted files information."
+        },
+        {
+          "id": "c",
+          "text": "Both records, because the response was returned to the agency as a single result."
+        },
+        {
+          "id": "d",
+          "text": "Both records, provided the agency charges only a nominal administrative fee."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "This is Figure 2 in the policy. A person inquiry may return restricted and non-restricted records together, and agencies shall not disseminate restricted files information for purposes other than law enforcement, so the warrant may be disclosed and the Threat Screening Center record may not. Option c is the error the figure exists to pre-empt: classification attaches to each record, not to the response. Option b overcorrects, suppressing non-restricted information that the policy allows to be released. The nominal fee in option d is real but belongs to a different clause and does not unlock restricted data.",
+      "citation": "pp. 33-34"
+    },
+    {
+      "id": "q5-chri-dissemination",
+      "prompt": "Under §4.2.1, dissemination of CHRI to another agency is authorized in which situations?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The other agency is an Authorized Recipient being serviced by the accessing agency, or is performing personnel and appointment functions for criminal justice employment applicants."
+        },
+        { "id": "b", "text": "Any time the receiving agency is itself a criminal justice agency." },
+        {
+          "id": "c",
+          "text": "Any time the receiving agency states an authorized purpose of its own."
+        },
+        { "id": "d", "text": "Whenever the CSO approves the dissemination." }
+      ],
+      "correct": ["a"],
+      "explanation": "§4.2.1 gives those two grounds and no others, and it also ties use back to the purpose for which the III was accessed, so a lawful access does not license an unrelated later use. Options b and c feel right because both describe agencies that could lawfully run their own inquiry; the point is that running their own inquiry is what they must do. Option d borrows §4.2.3.3, where CSO discretion is granted over NCIC non-restricted file information only, not over CHRI.",
+      "citation": "p. 32"
+    },
+    {
+      "id": "q6-non-restricted-other-purposes",
+      "prompt": "Information derived from NCIC non-restricted files for other than law enforcement purposes may be used by authorized criminal justice personnel for what?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only to confirm the status of a person or property, that is, wanted or stolen."
+        },
+        { "id": "b", "text": "Any purpose, since the files are non-restricted." },
+        {
+          "id": "c",
+          "text": "Any purpose, provided the information is not disseminated commercially."
+        },
+        { "id": "d", "text": "Bulk supply to a requesting entity, which the policy permits outright." }
+      ],
+      "correct": ["a"],
+      "explanation": "§4.2.3.2 narrows non-law-enforcement use to confirming status, wanted or stolen. Options b and c read 'non-restricted' as 'unrestricted'; the commercial dissemination ban is a separate prohibition in the same paragraph and lifting it does not widen the permitted use. Option d misreads the verb: the policy says requests for bulk data are discouraged, which is weaker than a prohibition but is not a permission either.",
+      "citation": "p. 33"
+    },
+    {
+      "id": "q7-pii-gap",
+      "prompt": "§4.3 says this Policy does not specify auditing, logging, or personnel security requirements associated with the life cycle of PII. Which statements remain true? Select all that apply.",
+      "type": "multiple",
+      "options": [
+        { "id": "a", "text": "PII shall be extracted from CJI for the purpose of official business only." },
+        {
+          "id": "b",
+          "text": "Agencies shall develop policies, based on state and local privacy rules, for handling PII extracted from CJI."
+        },
+        {
+          "id": "c",
+          "text": "PII extracted from CJI is outside the scope of the CJIS Security Policy entirely."
+        },
+        {
+          "id": "d",
+          "text": "The policy sets a retention period for extracted PII that agencies must apply."
+        }
+      ],
+      "correct": ["a", "b"],
+      "explanation": "The sentence that declines to specify life cycle requirements is immediately preceded by two that impose obligations: extraction for official business only, and an agency policy built on state and local privacy rules. Option c is the tempting inversion, reading a gap in federal specification as a removal of scope, when the same paragraph assigns the gap to the agency to fill. Option d invents a requirement: §4.3 sets no retention period, and the retention language elsewhere in §4 concerns applicable record retention rules for CJI and extended storage of CHRI.",
+      "citation": "p. 34"
+    },
+    {
+      "id": "q8-enforcement-status",
+      "prompt": "An employee improperly disseminates NCIC non-restricted files information. What does §4 say about consequences and about its own enforcement status?",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The conduct may result in administrative sanctions including termination of services and state and federal criminal penalties, and §4 carries no priority marking, so it is sanctionable now."
+        },
+        {
+          "id": "b",
+          "text": "The penalties clause reaches CHRI only, so non-restricted files information falls outside it."
+        },
+        {
+          "id": "c",
+          "text": "The requirement sits in the zero-cycle, so it is not sanctionable until the cycle ends."
+        },
+        {
+          "id": "d",
+          "text": "Consequences are left entirely to the CSA, since §4 states none."
+        }
+      ],
+      "correct": ["a"],
+      "explanation": "§4.2.5.2 names improper access, use or dissemination of CHRI and NCIC non-restricted files information together, and sets out administrative sanctions including, but not limited to, termination of services and state and federal criminal penalties. Option b is the most tempting, because every other control in §4.2 treats restricted and non-restricted data differently, and the penalties clause is the place where it does not. Option c applies the zero-cycle to text that carries no priority marking; under the §1.4 rule an unmarked section is an existing requirement and is sanctionable today, so nothing in §4 is deferred. Option d is wrong on the face of the section, which states consequences directly.",
+      "citation": "p. 33"
+    }
+  ]
+}
