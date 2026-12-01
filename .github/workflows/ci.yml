@@ -35,14 +35,19 @@ jobs:
 
       # DESIGN.md §11. En dashes in numeric ranges are correct and allowed;
       # em dashes in prose are not.
-      - name: No em dashes in content
+      #
+      # src/data/ is excluded: it holds text extracted verbatim from the policy,
+      # and Appendix A's definitions contain em dashes. Mangling a quotation to
+      # satisfy our own house style would be the wrong trade.
+      - name: No em dashes in authored prose
         run: |
           if grep -rn '—' --include='*.mdx' --include='*.astro' --include='*.ts' \
-               --include='*.mjs' --include='*.json' --include='*.md' src *.md; then
-            echo "::error::Em dash found. See DESIGN.md §11."
+               --include='*.mjs' --include='*.json' --include='*.md' \
+               --exclude-dir=data src *.md; then
+            echo "::error::Em dash found in authored prose. See DESIGN.md §11."
             exit 1
           fi
-          echo "No em dashes."
+          echo "No em dashes in authored prose."
 
       # Catches fabricated citations and control ids, which the schema cannot.
       - name: Verify content claims

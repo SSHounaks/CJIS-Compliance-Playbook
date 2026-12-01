@@ -400,6 +400,66 @@
   }
 
   /*
+   * Glossary hovercard. Pure CSS, so it works without JS and opens on keyboard
+   * focus as well as hover. The abbr also carries a title attribute as the
+   * last-resort fallback.
+   */
+  .gloss {
+    position: relative;
+    text-decoration: none;
+    border-block-end: 1px dotted var(--text-subtlest);
+    cursor: help;
+  }
+
+  .gloss-card {
+    position: absolute;
+    bottom: calc(100% + 0.5em);
+    left: 0;
+    z-index: 40;
+    display: block;
+    width: max-content;
+    max-width: min(30ch, 70vw);
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-overlay);
+    box-shadow: var(--shadow-overlay);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-subtle);
+    text-align: start;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 120ms ease,
+      visibility 120ms;
+  }
+
+  .gloss:hover > .gloss-card,
+  .gloss:focus-visible > .gloss-card {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .gloss-term {
+    display: block;
+    margin-block-end: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* Near the right edge, flip the card so it stays on screen. */
+  .gloss:nth-last-child(-n + 3) > .gloss-card {
+    left: auto;
+    right: 0;
+  }
+
+  /*
    * Section label. Replaces the uppercase-monospace micro-headers of the first
    * build. Small caps, sans, subtle. DESIGN.md §11.
    */
@@ -410,6 +470,68 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-subtlest);
+  }
+}
+
+/*
+ * Print. People put modules in audit binders, and without this the navigation
+ * rail, search chrome and progress bar all print.
+ */
+@media print {
+  :root {
+    --surface: #fff;
+    --surface-sunken: #fff;
+    --surface-raised: #fff;
+    --surface-overlay: #fff;
+    --text: #000;
+    --text-subtle: #1a1a1a;
+    --text-subtlest: #444;
+    --border: #bbb;
+    --border-strong: #777;
+    --accent: #000;
+  }
+
+  header,
+  footer,
+  aside,
+  nav[aria-label='Document'],
+  [data-rail-drawer],
+  [data-search-dialog],
+  [data-read-progress],
+  [data-pdf-viewport],
+  details.not-prose {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  .prose {
+    max-width: none;
+  }
+
+  /* A citation is useless on paper unless the page number prints with it. */
+  .cite::after {
+    content: ' (CJISSECPOL v6.1)';
+    font-size: 0.85em;
+  }
+
+  .gloss-card {
+    display: none;
+  }
+
+  .prose :is(h2, h3) {
+    break-after: avoid;
+  }
+
+  .prose :is(p, li, tr) {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: underline;
   }
 }
 

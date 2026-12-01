@@ -3,6 +3,7 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import StatusFlag from '@/components/StatusFlag.astro';
 import ControlId from '@/components/ControlId.astro';
+import RelatedControls from '@/components/RelatedControls.astro';
 import { href, pdfPage, PART_META, ENFORCEMENT } from '@/lib/site';
 
 interface NavLink {
@@ -39,6 +40,13 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
 ---
 
 <BaseLayout title={title} description={summary} currentModule={moduleId}>
+  <div
+    class="fixed top-14 right-0 left-0 z-30 h-0.5 origin-left scale-x-0 bg-[var(--accent)]"
+    data-read-progress
+    aria-hidden="true"
+  >
+  </div>
+
   <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_13rem]">
     <article class="min-w-0">
       {/* Running head: where you are in the instrument. */}
@@ -107,9 +115,34 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
         </div>
       </section>
 
+      {toc.length > 0 && (
+        <details class="not-prose mb-8 rounded-[var(--radius-md)] border border-[var(--border)] xl:hidden">
+          <summary class="eyebrow cursor-pointer list-none px-4 py-2.5 marker:content-none">
+            On this page ({toc.length})
+          </summary>
+          <ul class="border-t border-[var(--border)] px-4 py-2.5 text-[0.85rem]">
+            {toc.map((h) => (
+              <li>
+                <a
+                  href={`#${h.slug}`}
+                  class:list={[
+                    'block py-1 leading-snug text-[var(--text-subtle)] no-underline hover:text-[var(--accent)]',
+                    h.depth === 3 && 'pl-4',
+                  ]}
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
       <div class="prose" data-pagefind-body>
         <slot />
       </div>
+
+      {family && <RelatedControls family={family} />}
 
       {hasQuiz && (
         <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-y border-[var(--border)] bg-[var(--surface-sunken)] px-5 py-5">
@@ -201,6 +234,37 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
     document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
   }
 
+  function wireProgress(): void {
+    const bar = document.querySelector<HTMLElement>('[data-read-progress]');
+    const article = document.querySelector<HTMLElement>('article');
+    if (!bar || !article) return;
+
+    const update = (): void => {
+      // Progress through the article itself, not the whole document, so the
+      // footer and related-controls block do not read as unfinished prose.
+      const start = article.offsetTop;
+      const span = article.offsetHeight - window.innerHeight;
+      if (span <= 0) {
+        bar.style.transform = 'scaleX(0)';
+        return;
+      }
+      const p = Math.min(Math.max((window.scrollY - start) / span, 0), 1);
+      bar.style.transform = `scaleX(${p})`;
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    document.addEventListener('astro:before-swap', () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    }, { once: true });
+  }
+
   wireToc();
-  document.addEventListener('astro:page-load', wireToc);
+  wireProgress();
+  document.addEventListener('astro:page-load', () => {
+    wireToc();
+    wireProgress();
+  });
 </script>

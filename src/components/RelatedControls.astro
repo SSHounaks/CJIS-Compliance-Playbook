@@ -1,0 +1,107 @@
+---
+import { familyEdges } from '@/lib/graph';
+import ControlId from './ControlId.astro';
+import families from '@/data/families.json';
+
+interface Props {
+  family: string;
+}
+
+const { family } = Astro.props;
+const { outward, inward, hubs, orphans } = familyEdges(family);
+const famName = new Map(families.map((f) => [f.code, f.name]));
+
+const total = (g: { ids: string[] }[]) => g.reduce((n, x) => n + x.ids.length, 0);
+---
+
+{
+  (outward.length > 0 || inward.length > 0) && (
+    <section class="not-prose mt-12 border-t border-[var(--border)] pt-7" aria-labelledby="related-heading">
+      <h2 id="related-heading" class="font-serif text-title font-semibold text-[var(--text)]">
+        How {family} connects to the rest of the policy
+      </h2>
+      <p class="mt-1.5 max-w-[62ch] font-serif text-[0.92rem] leading-relaxed text-[var(--text-subtle)]">
+        Built from the{' '}<code class="font-mono text-[0.85em] text-[var(--accent)]"
+          >Related Controls</code
+        >{' '}lines the policy prints under each control. The outward direction is printed in the
+        document; the inward direction is not, and is usually the one worth knowing.
+      </p>
+
+      <div class="mt-5 grid gap-6 md:grid-cols-2">
+        <div>
+          <p class="eyebrow mb-2">
+            {family} points at {total(outward)} controls in {outward.length} families
+          </p>
+          <ul class="space-y-1.5">
+            {outward.map((g) => (
+              <li class="flex gap-2.5 text-[0.84rem]">
+                <span
+                  class="w-7 shrink-0 font-mono font-medium text-[var(--text-subtlest)]"
+                  title={famName.get(g.family) ?? g.family}
+                >
+                  {g.family}
+                </span>
+                <span class="flex flex-wrap gap-x-2 gap-y-1">
+                  {g.ids.map((id) => (
+                    <ControlId id={id} />
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p class="eyebrow mb-2">
+            {total(inward)} controls in {inward.length} families point back at {family}
+          </p>
+          <ul class="space-y-1.5">
+            {inward.map((g) => (
+              <li class="flex gap-2.5 text-[0.84rem]">
+                <span
+                  class="w-7 shrink-0 font-mono font-medium text-[var(--text-subtlest)]"
+                  title={famName.get(g.family) ?? g.family}
+                >
+                  {g.family}
+                </span>
+                <span class="flex flex-wrap gap-x-2 gap-y-1">
+                  {g.ids.map((id) => (
+                    <ControlId id={id} />
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {(hubs.length > 0 || orphans.length > 0) && (
+        <div class="mt-6 flex flex-col gap-2 border-t border-[var(--border)] pt-4 text-[0.84rem] text-[var(--text-subtle)] sm:flex-row sm:gap-8">
+          {hubs.length > 0 && (
+            <p>
+              <span class="eyebrow mr-2">Most depended on</span>
+              {hubs.map((h, i) => (
+                <>
+                  <ControlId id={h.id} />
+                  <span class="text-[var(--text-subtlest)]"> ({h.count})</span>
+                  {i < hubs.length - 1 && <span>, </span>}
+                </>
+              ))}
+            </p>
+          )}
+          {orphans.length > 0 && (
+            <p>
+              <span class="eyebrow mr-2">Nothing points at</span>
+              {orphans.map((id, i) => (
+                <>
+                  <ControlId id={id} />
+                  {i < orphans.length - 1 && <span>, </span>}
+                </>
+              ))}
+            </p>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
