@@ -23,8 +23,15 @@ and CI installs with `--frozen-lockfile`.
 
 Search only works against a production build; `bun run dev` has no Pagefind index.
 
-`astro check` needs TypeScript 6 — it does not support TS 7 yet, and is itself slated for
-deprecation in favour of `@astrojs/ts-content-mapper`. TypeScript is pinned accordingly.
+`astro check` needs TypeScript 6 — it refuses to run under TS 7 outright — and is itself
+slated for deprecation in favour of `@astrojs/ts-content-mapper`.
+
+**TypeScript is pinned to `6.0.3` deliberately. Do not bump it to 7.x.** Doing so does not
+fail loudly at install time; it fails the `check` script, which means CI stops
+type-checking. Dependabot raised that bump once already and it broke `main`, so
+`version-update:semver-major` on `typescript` is now in the `ignore` list in
+`.github/dependabot.yml`. Lift the pin only as part of migrating to
+`@astrojs/ts-content-mapper`.
 
 ## Writing a module
 

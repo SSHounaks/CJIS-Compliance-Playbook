@@ -23,6 +23,14 @@ updates:
       time: '03:00'
     cooldown:
       default-days: 7
+    ignore:
+      # `astro check` refuses to run under TypeScript 7 ("astro check does not
+      # currently support TypeScript 7.0"), so a major bump here is not a
+      # dependency update -- it removes type-checking from CI. Dependabot
+      # raised exactly this as #4 and it broke the build on main.
+      # Revisit only when moving to @astrojs/ts-content-mapper.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       astro:
         patterns: ['astro', '@astrojs/*', 'astro-pagefind']
