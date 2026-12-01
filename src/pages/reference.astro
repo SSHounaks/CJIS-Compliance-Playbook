@@ -118,6 +118,17 @@ const moduleFor = new Map(
           autocomplete="off"
           class="w-52 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-sunken)] px-2.5 py-1.5 text-[0.83rem] text-[var(--text)] outline-none placeholder:text-[var(--text-subtlest)] focus:border-[var(--accent)]"
         />
+        <label class="sr-only" for="fam-filter">Filter by family</label>
+        <select
+          id="fam-filter"
+          data-ctrl-family
+          class="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-sunken)] px-2 py-1.5 text-[0.82rem] text-[var(--text)] outline-none focus:border-[var(--accent)]"
+        >
+          <option value="all">All families</option>
+          {families.map((f) => (
+            <option value={f.code}>{f.code} · {f.name}</option>
+          ))}
+        </select>
         <div class="flex overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)]" role="group" aria-label="Filter by status">
           {[
             { v: 'all', l: `All ${rows.length}` },
@@ -157,6 +168,7 @@ const moduleFor = new Map(
               class="border-t border-[var(--border)] align-top transition-colors hover:bg-[var(--surface-raised)]"
               data-ctrl-row
               data-scope={isInForce(r) ? 'inforce' : 'zero'}
+              data-family={r.id.slice(0, 2)}
               data-haystack={`${r.id} ${r.name}`.toLowerCase()}
             >
               <td class="py-1.5 pr-4 whitespace-nowrap">
@@ -312,6 +324,7 @@ const moduleFor = new Map(
 
     const rows = [...body.querySelectorAll<HTMLTableRowElement>('[data-ctrl-row]')];
     const input = document.querySelector<HTMLInputElement>('[data-ctrl-filter]');
+    const famSel = document.querySelector<HTMLSelectElement>('[data-ctrl-family]');
     const scopeBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-ctrl-scope]')];
     const countEl = document.querySelector<HTMLElement>('[data-ctrl-count]');
     let scope = 'all';
@@ -320,8 +333,10 @@ const moduleFor = new Map(
       const q = (input?.value ?? '').trim().toLowerCase();
       let shown = 0;
       for (const row of rows) {
+        const fam = famSel?.value ?? 'all';
         const visible =
           (scope === 'all' || row.dataset.scope === scope) &&
+          (fam === 'all' || (row.dataset.family ?? '') === fam) &&
           (q === '' || (row.dataset.haystack ?? '').includes(q));
         row.hidden = !visible;
         if (visible) shown++;
@@ -335,6 +350,7 @@ const moduleFor = new Map(
     }
 
     input?.addEventListener('input', apply);
+    famSel?.addEventListener('change', apply);
     for (const btn of scopeBtns) {
       btn.addEventListener('click', () => {
         scope = btn.dataset.ctrlScope ?? 'all';

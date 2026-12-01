@@ -1,0 +1,385 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { href } from '@/lib/site';
+
+const cardsUrl = href('/cards.json');
+---
+
+<BaseLayout
+  title="Review"
+  description="Spaced repetition over the whole question bank. Cards you get wrong come back sooner."
+  currentPath="/review"
+>
+  <div class="mx-auto max-w-[62ch]" data-review data-cards-url={cardsUrl}>
+    <header class="border-b border-[var(--border)] pb-5">
+      <p class="eyebrow mb-2">Review</p>
+      <h1 class="font-serif text-display leading-[1.08] font-semibold tracking-[-0.02em] text-[var(--text)]">
+        Spaced repetition
+      </h1>
+      <p class="mt-3 font-serif text-[1.02rem] leading-relaxed text-[var(--text-subtle)]">
+        Every quiz question across all modules, scheduled so the ones you get wrong come back
+        sooner and the ones you know drift further out. Cards are interleaved across families on
+        purpose: the hard part of this material is telling similar controls apart, and studying
+        them in blocks hides that.
+      </p>
+    </header>
+
+    {/* Summary */}
+    <section data-review-summary class="mt-6">
+      <div class="grid grid-cols-3 gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--border)]">
+        <div class="bg-[var(--surface-raised)] p-4">
+          <p class="font-serif text-[1.9rem] leading-none font-semibold tabular-nums text-[var(--inforce)]" data-stat-due>0</p>
+          <p class="mt-1.5 text-[0.82rem] text-[var(--text-subtle)]">Due now</p>
+        </div>
+        <div class="bg-[var(--surface-raised)] p-4">
+          <p class="font-serif text-[1.9rem] leading-none font-semibold tabular-nums text-[var(--accent)]" data-stat-new>0</p>
+          <p class="mt-1.5 text-[0.82rem] text-[var(--text-subtle)]">New available</p>
+        </div>
+        <div class="bg-[var(--surface-raised)] p-4">
+          <p class="font-serif text-[1.9rem] leading-none font-semibold tabular-nums text-[var(--text)]" data-stat-mature>0</p>
+          <p class="mt-1.5 text-[0.82rem] text-[var(--text-subtle)]">Retained</p>
+        </div>
+      </div>
+
+      <p class="mt-2 text-[0.8rem] text-[var(--text-subtlest)]" data-stat-detail></p>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-review-start
+          class="rounded-[var(--radius-sm)] bg-[var(--accent)] px-5 py-2.5 text-[0.9rem] font-medium text-[var(--surface)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Start
+        </button>
+        <a
+          href={href('/modules/01-how-to-read-the-policy')}
+          class="text-[0.85rem] text-[var(--accent)] no-underline hover:underline"
+          data-review-readlink
+        >
+          Read a module instead
+        </a>
+      </div>
+    </section>
+
+    {/* Drill */}
+    <section data-review-drill hidden class="mt-6">
+      <div class="mb-4 flex items-center justify-between gap-4">
+        <p class="font-mono text-[0.8rem] tabular-nums text-[var(--text-subtlest)]" data-drill-progress></p>
+        <button
+          type="button"
+          data-review-stop
+          class="text-[0.82rem] text-[var(--text-subtle)] underline-offset-2 hover:text-[var(--text)] hover:underline"
+        >
+          End session
+        </button>
+      </div>
+
+      <article class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-raised)] p-5">
+        <p class="eyebrow mb-2" data-drill-source></p>
+        <p class="font-serif text-[1.05rem] leading-snug font-medium text-[var(--text)]" data-drill-prompt></p>
+        <p class="eyebrow mt-1.5 hidden" data-drill-multi>Select all that apply</p>
+
+        <div class="mt-4 space-y-px" data-drill-options></div>
+
+        <div class="mt-4 hidden border-l-2 py-1 pl-3.5" data-drill-explain>
+          <p class="eyebrow mb-1" data-drill-verdict></p>
+          <p class="font-serif text-[0.92rem] leading-relaxed text-[var(--text-subtle)]" data-drill-explanation></p>
+          <p class="mt-1.5" data-drill-cite></p>
+        </div>
+
+        <div class="mt-5 flex items-center gap-3">
+          <button
+            type="button"
+            data-drill-check
+            class="rounded-[var(--radius-sm)] bg-[var(--accent)] px-4 py-2 text-[0.87rem] font-medium text-[var(--surface)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Check
+          </button>
+          <button
+            type="button"
+            data-drill-next
+            hidden
+            class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-4 py-2 text-[0.87rem] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-sunken)]"
+          >
+            Next
+          </button>
+        </div>
+      </article>
+    </section>
+
+    {/* Done */}
+    <section data-review-done hidden class="mt-6 flex gap-0">
+      <div class="w-[3px] shrink-0 rounded-[1px] bg-[var(--inforce)]" aria-hidden="true"></div>
+      <div class="pl-4">
+        <p class="font-serif text-[1.2rem] leading-tight font-semibold text-[var(--text)]" data-done-headline></p>
+        <p class="mt-1 text-[0.88rem] text-[var(--text-subtle)]" data-done-detail></p>
+      </div>
+    </section>
+
+    {/* Portability, since there is no account */}
+    <section class="mt-10 border-t border-[var(--border)] pt-5">
+      <p class="eyebrow mb-2">Your progress lives in this browser</p>
+      <p class="max-w-[58ch] text-[0.84rem] leading-relaxed text-[var(--text-subtle)]">
+        There is no account and nothing is sent anywhere, so review state does not follow you to
+        another device. Export it if you want it elsewhere, or to keep it.
+      </p>
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-srs-export
+          class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-3 py-1.5 text-[0.82rem] text-[var(--text)] transition-colors hover:bg-[var(--surface-raised)]"
+        >
+          Export
+        </button>
+        <label
+          class="cursor-pointer rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-3 py-1.5 text-[0.82rem] text-[var(--text)] transition-colors hover:bg-[var(--surface-raised)]"
+        >
+          Import
+          <input type="file" accept="application/json" data-srs-import class="sr-only" />
+        </label>
+        <button
+          type="button"
+          data-srs-reset
+          class="text-[0.82rem] text-[var(--caution)] underline-offset-2 hover:underline"
+        >
+          Reset
+        </button>
+        <span class="text-[0.8rem] text-[var(--text-subtlest)]" data-srs-msg role="status"></span>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { load, save, newCard, grade, buildQueue, retention, SRS_KEY, SRS_VERSION } from '@/lib/srs';
+  import type { SrsStore } from '@/lib/srs';
+
+  interface Card {
+    id: string;
+    module: string;
+    moduleTitle: string;
+    family: string | null;
+    prompt: string;
+    type: 'single' | 'multiple';
+    options: { id: string; text: string }[];
+    correct: string[];
+    explanation: string;
+    citation: string;
+  }
+
+  const sameSet = (a: string[], b: string[]) =>
+    a.length === b.length && [...a].sort().every((v, i) => [...b].sort()[i] === v);
+
+  function citeHref(citation: string, base: string): string | null {
+    const m = citation.match(/pp?\.\s*(\d+)/);
+    return m ? `${base}/source?page=${m[1]}` : null;
+  }
+
+  async function initReview(): Promise<void> {
+    const root = document.querySelector<HTMLElement>('[data-review]');
+    if (!root || root.dataset.ready === 'true') return;
+    root.dataset.ready = 'true';
+
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel);
+
+    const summary = $('[data-review-summary]')!;
+    const drill = $('[data-review-drill]')!;
+    const done = $('[data-review-done]')!;
+    const msg = $('[data-srs-msg]')!;
+
+    let cards: Card[] = [];
+    let store: SrsStore = load();
+    let queue: Card[] = [];
+    let idx = 0;
+    let right = 0;
+    let graded = false;
+
+    try {
+      const res = await fetch(root.dataset.cardsUrl!);
+      cards = (await res.json()).cards as Card[];
+    } catch {
+      $('[data-stat-detail]')!.textContent = 'The question bank could not be loaded.';
+      return;
+    }
+
+    function refresh(): void {
+      const now = Date.now();
+      const q = buildQueue(cards, store, now);
+      const r = retention(store);
+      $('[data-stat-due]')!.textContent = String(q.due.length);
+      $('[data-stat-new]')!.textContent = String(q.fresh.length);
+      $('[data-stat-mature]')!.textContent = String(r.mature);
+      $('[data-stat-detail]')!.textContent =
+        `${cards.length} cards in the bank. ${r.seen} seen, ${r.learning} still learning, ` +
+        `${r.young} on short intervals, ${r.mature} on 21 days or more.` +
+        (q.later > 0 ? ` ${q.later} scheduled for later.` : '');
+      const btn = $<HTMLButtonElement>('[data-review-start]')!;
+      const total = q.due.length + q.fresh.length;
+      btn.disabled = total === 0;
+      btn.textContent = total === 0 ? 'Nothing due' : `Review ${total} card${total === 1 ? '' : 's'}`;
+    }
+
+    function render(): void {
+      const card = queue[idx];
+      graded = false;
+      $('[data-drill-progress]')!.textContent = `${idx + 1} of ${queue.length}`;
+      $('[data-drill-source]')!.textContent = card.moduleTitle;
+      $('[data-drill-prompt]')!.textContent = card.prompt;
+      $('[data-drill-multi]')!.classList.toggle('hidden', card.type !== 'multiple');
+
+      const box = $('[data-drill-options]')!;
+      box.replaceChildren(
+        ...card.options.map((o) => {
+          const label = document.createElement('label');
+          label.className =
+            'flex cursor-pointer items-start gap-2.5 border-l-2 border-transparent py-1.5 pl-2.5 transition-colors hover:bg-[var(--surface-sunken)]';
+          label.dataset.opt = o.id;
+          const input = document.createElement('input');
+          input.type = card.type === 'multiple' ? 'checkbox' : 'radio';
+          input.name = 'opt';
+          input.value = o.id;
+          input.className = 'mt-[0.35em] shrink-0 accent-[var(--accent)]';
+          const span = document.createElement('span');
+          span.className = 'font-serif text-[0.95rem] leading-relaxed text-[var(--text-subtle)]';
+          span.textContent = o.text;
+          label.append(input, span);
+          return label;
+        }),
+      );
+
+      $('[data-drill-explain]')!.classList.add('hidden');
+      $<HTMLButtonElement>('[data-drill-check]')!.hidden = false;
+      $<HTMLButtonElement>('[data-drill-next]')!.hidden = true;
+    }
+
+    function check(): void {
+      if (graded) return;
+      graded = true;
+      const card = queue[idx];
+      const chosen = [...drill.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value);
+      const correct = sameSet(chosen, card.correct);
+      if (correct) right++;
+
+      for (const label of drill.querySelectorAll<HTMLElement>('[data-opt]')) {
+        const id = label.dataset.opt!;
+        label.querySelector('input')!.disabled = true;
+        if (card.correct.includes(id)) {
+          label.style.borderLeftColor = 'var(--inforce)';
+          label.style.backgroundColor = 'var(--inforce-wash)';
+        } else if (chosen.includes(id)) {
+          label.style.borderLeftColor = 'var(--caution)';
+          label.style.backgroundColor = 'var(--caution-wash)';
+        }
+      }
+
+      const ex = $('[data-drill-explain]')!;
+      ex.classList.remove('hidden');
+      ex.style.borderLeftColor = correct ? 'var(--inforce)' : 'var(--caution)';
+      const verdict = $('[data-drill-verdict]')!;
+      verdict.textContent = correct ? 'Correct' : 'Not quite';
+      verdict.style.color = correct ? 'var(--inforce)' : 'var(--caution)';
+      $('[data-drill-explanation]')!.textContent = card.explanation;
+
+      const cite = $('[data-drill-cite]')!;
+      const url = citeHref(card.citation, base);
+      cite.replaceChildren();
+      if (url) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.className = 'font-mono text-[0.78rem] text-[var(--accent)] no-underline hover:underline';
+        a.textContent = card.citation;
+        cite.append(a);
+      } else {
+        cite.textContent = card.citation;
+      }
+
+      store[card.id] = grade(store[card.id] ?? newCard(Date.now()), correct, Date.now());
+      save(store);
+
+      // A lapsed card is re-queued for this sitting rather than left to tomorrow.
+      if (!correct) queue.push(card);
+
+      $<HTMLButtonElement>('[data-drill-check]')!.hidden = true;
+      $<HTMLButtonElement>('[data-drill-next]')!.hidden = false;
+    }
+
+    function next(): void {
+      idx++;
+      if (idx >= queue.length) return finish();
+      render();
+    }
+
+    function finish(): void {
+      drill.hidden = true;
+      done.hidden = false;
+      const pct = queue.length ? Math.round((right / queue.length) * 100) : 0;
+      $('[data-done-headline]')!.textContent = `${right} of ${queue.length}, ${pct}%`;
+      $('[data-done-detail]')!.textContent =
+        'Cards you missed are scheduled to come back shortly. The rest move further out.';
+      summary.hidden = false;
+      refresh();
+    }
+
+    $('[data-review-start]')!.addEventListener('click', () => {
+      const q = buildQueue(cards, store, Date.now());
+      queue = [...q.due, ...q.fresh];
+      if (queue.length === 0) return;
+      idx = 0;
+      right = 0;
+      summary.hidden = true;
+      done.hidden = true;
+      drill.hidden = false;
+      render();
+    });
+    $('[data-review-stop]')!.addEventListener('click', finish);
+    $('[data-drill-check]')!.addEventListener('click', check);
+    $('[data-drill-next]')!.addEventListener('click', next);
+
+    drill.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      graded ? next() : check();
+    });
+
+    $('[data-srs-export]')!.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ v: SRS_VERSION, cards: store }, null, 1)], {
+        type: 'application/json',
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cjis-review-progress.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      msg.textContent = 'Exported.';
+    });
+
+    $<HTMLInputElement>('[data-srs-import]')!.addEventListener('change', async (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text()) as { v?: number; cards?: SrsStore };
+        if (parsed.v !== SRS_VERSION || !parsed.cards) throw new Error('shape');
+        store = parsed.cards;
+        save(store);
+        refresh();
+        msg.textContent = `Imported ${Object.keys(store).length} cards.`;
+      } catch {
+        msg.textContent = 'That file is not a progress export from this site.';
+      }
+    });
+
+    $('[data-srs-reset]')!.addEventListener('click', () => {
+      if (!confirm('Delete all review progress in this browser? This cannot be undone.')) return;
+      localStorage.removeItem(SRS_KEY);
+      store = {};
+      refresh();
+      msg.textContent = 'Progress cleared.';
+    });
+
+    refresh();
+  }
+
+  void initReview();
+  document.addEventListener('astro:page-load', () => void initReview());
+</script>

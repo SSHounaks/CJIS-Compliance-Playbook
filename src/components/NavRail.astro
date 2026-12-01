@@ -18,6 +18,7 @@ const topLinks = [
   { label: 'Overview', path: '/' },
   { label: 'Reference', path: '/reference' },
   { label: 'Source document', path: '/source' },
+  { label: 'Review', path: '/review', badge: 'due' },
 ];
 
 const isTopActive = (p: string) =>
@@ -33,13 +34,20 @@ const isTopActive = (p: string) =>
             href={href(l.path)}
             aria-current={isTopActive(l.path) ? 'page' : undefined}
             class:list={[
-              'block rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[0.85rem] no-underline transition-colors',
+              'flex items-center gap-2 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[0.85rem] no-underline transition-colors',
               isTopActive(l.path)
                 ? 'bg-[var(--surface-raised)] font-medium text-[var(--text)]'
                 : 'hover:bg-[var(--surface-raised)] hover:text-[var(--text)]',
             ]}
           >
-            {l.label}
+            <span>{l.label}</span>
+            {l.badge === 'due' && (
+              <span
+                data-due-badge
+                hidden
+                class="ml-auto rounded-full bg-[var(--inforce-wash)] px-1.5 font-mono text-[0.68rem] font-medium tabular-nums text-[var(--inforce)]"
+              />
+            )}
           </a>
         </li>
       ))
@@ -108,3 +116,22 @@ const isTopActive = (p: string) =>
     ))
   }
 </nav>
+
+<script>
+  import { load, dueCount } from '@/lib/srs';
+
+  /**
+   * Fill the due badge from localStorage. Server-rendered as empty and hidden,
+   * because the count is per browser and the page is static.
+   */
+  function paintDue(): void {
+    const n = dueCount(load(), Date.now());
+    for (const el of document.querySelectorAll<HTMLElement>('[data-due-badge]')) {
+      el.textContent = String(n);
+      el.hidden = n === 0;
+    }
+  }
+
+  paintDue();
+  document.addEventListener('astro:page-load', paintDue);
+</script>

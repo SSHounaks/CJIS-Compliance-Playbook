@@ -4,7 +4,7 @@ import BaseLayout from './BaseLayout.astro';
 import StatusFlag from '@/components/StatusFlag.astro';
 import ControlId from '@/components/ControlId.astro';
 import RelatedControls from '@/components/RelatedControls.astro';
-import { href, pdfPage, PART_META, ENFORCEMENT } from '@/lib/site';
+import { href, pdfPage, PART_META, ENFORCEMENT, SITE } from '@/lib/site';
 
 interface NavLink {
   id: string;
@@ -37,6 +37,7 @@ const {
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const partLabel = PART_META[part]?.label ?? part;
 const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
+const shortTitleOrTitle = title;
 ---
 
 <BaseLayout title={title} description={summary} currentModule={moduleId}>
@@ -48,7 +49,7 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
   </div>
 
   <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_13rem]">
-    <article class="min-w-0">
+    <article class="min-w-0" data-module-id={moduleId} data-module-title={shortTitleOrTitle}>
       {/* Running head: where you are in the instrument. */}
       <nav class="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.78rem] text-[var(--text-subtlest)]" aria-label="Breadcrumb">
         <a href={href('/')} class="no-underline transition-colors hover:text-[var(--text-subtle)]">CJISSECPOL v6.1</a>
@@ -93,7 +94,19 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
             </div>
           )}
         </dl>
-        <p class="mt-2 text-[0.78rem] text-[var(--text-subtlest)]">{status.detail}</p>
+        <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <p class="text-[0.78rem] text-[var(--text-subtlest)]">{status.detail}</p>
+          <button
+            type="button"
+            data-copy-cite
+            data-cite={`CJISSECPOL v${SITE.policy.version} (${SITE.policy.published}), ${
+              family ? `${family}, ` : ''
+            }${title}, pp. ${pdfPages.start}-${pdfPages.end}.`}
+            class="text-[0.78rem] text-[var(--accent)] underline-offset-2 hover:underline"
+          >
+            Copy citation
+          </button>
+        </div>
       </header>
 
       <section class="not-prose mb-9 flex gap-0" aria-labelledby="objectives-heading">
@@ -138,7 +151,12 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
         </details>
       )}
 
-      <div class="prose" data-pagefind-body>
+      <div
+        class="prose"
+        data-pagefind-body
+        data-pagefind-filter={`part:${partLabel}`}
+        data-pagefind-meta={`family:${family ?? ''}, status:${status.label}`}
+      >
         <slot />
       </div>
 
@@ -261,10 +279,54 @@ const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
     }, { once: true });
   }
 
+  function rememberModule(): void {
+    const article = document.querySelector<HTMLElement>('article[data-module-id]');
+    if (!article) return;
+    try {
+      localStorage.setItem(
+        'cjis-last-module',
+        JSON.stringify({ id: article.dataset.moduleId, title: article.dataset.moduleTitle }),
+      );
+    } catch {
+      // No storage; resume is a convenience, not a requirement.
+    }
+  }
+
+  function wireCopyCite(): void {
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy-cite]')) {
+      if (btn.dataset.wired === 'true') continue;
+      btn.dataset.wired = 'true';
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.cite ?? '';
+        const original = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied';
+        } catch {
+          // Clipboard blocked, e.g. insecure context. Select it instead so the
+          // reader can copy by hand rather than getting silence.
+          btn.textContent = text;
+          const r = document.createRange();
+          r.selectNodeContents(btn);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(r);
+        }
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 2000);
+      });
+    }
+  }
+
   wireToc();
   wireProgress();
+  wireCopyCite();
+  rememberModule();
   document.addEventListener('astro:page-load', () => {
     wireToc();
     wireProgress();
+    wireCopyCite();
+    rememberModule();
   });
 </script>
