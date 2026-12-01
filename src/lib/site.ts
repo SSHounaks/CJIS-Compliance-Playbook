@@ -25,9 +25,24 @@ export function href(path: string): string {
   return `${base}${clean}` || '/';
 }
 
-/** Deep-link into the official PDF at a given page. */
+/**
+ * Link to a page of the source document in the in-site viewer.
+ *
+ * Citations used to point at le.fbi.gov with a #page= fragment, which depended
+ * on the reader's PDF plugin honouring it and took them off the site. The
+ * viewer at /source renders the same document and is addressable by page.
+ * The official copy stays linked from the viewer itself.
+ */
 export function pdfPage(page: number): string {
-  return `${SITE.policy.pdf}#page=${page}`;
+  return href(`/source?page=${page}`);
+}
+
+/**
+ * Link to a named destination: a section mark, control id, appendix or
+ * Security Addendum clause. Resolved against src/data/locator.json.
+ */
+export function pdfRef(ref: string): string {
+  return href(`/source?ref=${encodeURIComponent(ref)}`);
 }
 
 /**

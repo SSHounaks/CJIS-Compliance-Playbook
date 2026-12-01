@@ -1,16 +1,36 @@
 ---
+import { pdfRef } from '@/lib/site';
+import locator from '@/data/locator.json';
+
 interface Props {
   /** A control id such as AC-2(5), or a section mark such as §1.4. */
   id: string;
+  /** Force a plain, non-interactive render. */
+  plain?: boolean;
   class?: string;
 }
 
-const { id, class: className = '' } = Astro.props;
+const { id, plain = false, class: className = '' } = Astro.props;
+
+const norm = (s: string) => s.toLowerCase().replace(/[§\s]/g, '');
+// An enhancement, AC-2(5), lives on the parent control's page.
+const base = id.replace(/\([0-9a-z]+\)$/, '');
+const hit = locator.entries.find((e) => norm(e.ref) === norm(base));
+
+const styles = `ctrl font-mono text-[0.88em] font-medium tracking-[0.01em] whitespace-nowrap tabular-nums text-[var(--accent)] ${className}`;
 ---
 
-{/* Non-interactive by default. Recognition is the point. DESIGN.md §8. */}
-<span
-  class={`ctrl font-mono text-[0.88em] font-medium tracking-[0.01em] whitespace-nowrap text-[var(--accent)] tabular-nums ${className}`}
->
-  {id}
-</span>
+{
+  hit && !plain ? (
+    <a
+      href={pdfRef(base)}
+      class={`${styles} no-underline underline-offset-[0.18em] hover:underline`}
+      title={`${hit.label}. Open the source document at page ${hit.page}.`}
+      data-pagefind-ignore
+    >
+      {id}
+    </a>
+  ) : (
+    <span class={styles}>{id}</span>
+  )
+}

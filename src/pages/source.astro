@@ -1,0 +1,457 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE, href } from '@/lib/site';
+import locator from '@/data/locator.json';
+
+const pdfUrl = href('/source/cjis-security-policy-v6.1.pdf');
+const entries = locator.entries;
+---
+
+<BaseLayout
+  title="Source document"
+  description="Read the official CJIS Security Policy v6.1 PDF in place, addressable by page, section or control id."
+  currentPath="/source"
+  wide
+>
+  <header class="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
+    <div class="max-w-[52ch]">
+      <p class="eyebrow mb-2">Source document</p>
+      <h1 class="font-serif text-headline leading-tight font-semibold tracking-[-0.015em] text-[var(--text)]">
+        {SITE.policy.name}
+      </h1>
+      <p class="mt-1.5 font-mono text-[0.8rem] tabular-nums text-[var(--accent)]">
+        Version {SITE.policy.version} · {SITE.policy.published} · {SITE.policy.pages} pages
+      </p>
+    </div>
+    <a
+      href={SITE.policy.pdf}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 text-[0.82rem] text-[var(--accent)] no-underline hover:underline"
+    >
+      Open the official copy at le.fbi.gov
+    </a>
+  </header>
+
+  <div class="grid gap-6 lg:grid-cols-[1fr_15rem]">
+    <div class="min-w-0">
+      {/* Toolbar */}
+      <div
+        class="sticky top-14 z-20 mb-4 flex flex-wrap items-center gap-2 border-b border-[var(--border)] bg-[color-mix(in_oklch,var(--surface)_92%,transparent)] py-2.5 backdrop-blur-md"
+      >
+        <div class="flex items-center overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)]">
+          <button
+            type="button"
+            data-pdf-prev
+            class="px-2.5 py-1.5 text-[var(--text-subtle)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] disabled:opacity-35"
+            aria-label="Previous page"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6" /></svg>
+          </button>
+          <button
+            type="button"
+            data-pdf-next
+            class="border-l border-[var(--border)] px-2.5 py-1.5 text-[var(--text-subtle)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] disabled:opacity-35"
+            aria-label="Next page"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 6 6-6 6" /></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="pdf-page" class="sr-only">Page number</label>
+          <input
+            id="pdf-page"
+            type="number"
+            min="1"
+            max={locator.pages}
+            data-pdf-page-input
+            class="w-16 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-sunken)] px-2 py-1.5 text-center font-mono text-[0.82rem] tabular-nums text-[var(--text)] outline-none focus:border-[var(--accent)]"
+          />
+          <span class="font-mono text-[0.8rem] tabular-nums text-[var(--text-subtlest)]">of {locator.pages}</span>
+        </div>
+
+        {/* Jump by section, control id or appendix */}
+        <div class="relative min-w-0 flex-1 sm:max-w-sm">
+          <label for="pdf-jump" class="sr-only">Jump to a section or control</label>
+          <input
+            id="pdf-jump"
+            type="search"
+            data-pdf-jump
+            autocomplete="off"
+            placeholder="Jump to §1.4, AC-2, Appendix A…"
+            class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-sunken)] px-2.5 py-1.5 text-[0.82rem] text-[var(--text)] outline-none placeholder:text-[var(--text-subtlest)] focus:border-[var(--accent)]"
+          />
+          <ul
+            data-pdf-jump-results
+            class="absolute top-full right-0 left-0 z-30 mt-1 hidden max-h-72 overflow-y-auto rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface-overlay)] shadow-[var(--shadow-overlay)]"
+            role="listbox"
+          ></ul>
+        </div>
+
+        <div class="ml-auto flex items-center gap-1.5">
+          <button
+            type="button"
+            data-pdf-zoom-out
+            class="rounded-[var(--radius-sm)] border border-[var(--border)] px-2 py-1.5 font-mono text-[0.78rem] text-[var(--text-subtle)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)]"
+            aria-label="Zoom out"
+          >
+            &minus;
+          </button>
+          <span class="w-11 text-center font-mono text-[0.78rem] tabular-nums text-[var(--text-subtlest)]" data-pdf-zoom-label>100%</span>
+          <button
+            type="button"
+            data-pdf-zoom-in
+            class="rounded-[var(--radius-sm)] border border-[var(--border)] px-2 py-1.5 font-mono text-[0.78rem] text-[var(--text-subtle)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)]"
+            aria-label="Zoom in"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <p
+        data-pdf-note
+        hidden
+        class="mb-3 border-l-[3px] border-[var(--advisory)] bg-[var(--advisory-wash)] py-2 pl-3 text-[0.82rem] text-[var(--text-subtle)]"
+        role="status"
+      ></p>
+
+      {/* Viewport */}
+      <div
+        data-pdf-viewport
+        class="relative flex min-h-[60vh] justify-center overflow-auto rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-sunken)] p-4"
+      >
+        <div data-pdf-stage class="relative shadow-[0_2px_24px_-8px_rgba(0,0,0,0.5)]">
+          <canvas data-pdf-canvas class="block max-w-full"></canvas>
+          <div data-pdf-textlayer class="textLayer"></div>
+        </div>
+
+        <p
+          data-pdf-status
+          class="absolute inset-0 flex items-center justify-center px-6 text-center text-[0.9rem] text-[var(--text-subtlest)]"
+          role="status"
+          aria-live="polite"
+        >
+          Loading the source document…
+        </p>
+      </div>
+
+      <p class="mt-2 text-[0.78rem] text-[var(--text-subtlest)]">
+        Policy §1.5 states that CJISSECPOL v6.0 and later is publicly available and may be posted
+        and shared without restrictions. This copy is served from this site so citations resolve to
+        an exact page. Use the left and right arrow keys to turn pages.
+      </p>
+    </div>
+
+    {/* Contents rail */}
+    <aside class="hidden lg:block" data-pagefind-ignore>
+      <div class="sticky top-[7.5rem]">
+        <p class="eyebrow mb-2">Contents</p>
+        <ul class="max-h-[70vh] space-y-px overflow-y-auto border-l border-[var(--border)] text-[0.8rem]">
+          {
+            entries
+              .filter((e) => e.kind === 'family' || e.kind === 'appendix' || (e.kind === 'section' && e.ref.split('.').length <= 2))
+              .map((e) => (
+                <li>
+                  <button
+                    type="button"
+                    data-pdf-goto={e.page}
+                    class="-ml-px flex w-full items-baseline gap-2 border-l-2 border-transparent py-1 pr-2 pl-3 text-left leading-snug text-[var(--text-subtlest)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                  >
+                    <span class="w-[3.6rem] shrink-0 font-mono text-[0.7rem] tabular-nums text-[var(--accent)]">
+                      {e.ref}
+                    </span>
+                    <span class="min-w-0 flex-1 truncate">{e.label}</span>
+                  </button>
+                </li>
+              ))
+          }
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script type="application/json" data-pdf-locator set:html={JSON.stringify(entries)} />
+  <span data-pdf-url={pdfUrl} hidden></span>
+</BaseLayout>
+
+<style is:global>
+  /* pdf.js text layer, trimmed to what a single-page viewer needs. */
+  .textLayer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 1;
+    line-height: 1;
+    text-size-adjust: none;
+    forced-color-adjust: none;
+    transform-origin: 0 0;
+    caret-color: CanvasText;
+  }
+
+  .textLayer :is(span, br) {
+    color: transparent;
+    position: absolute;
+    white-space: pre;
+    cursor: text;
+    transform-origin: 0% 0%;
+  }
+
+  .textLayer ::selection {
+    background: color-mix(in oklch, var(--accent) 45%, transparent);
+  }
+
+  .textLayer .endOfContent {
+    position: absolute;
+    inset: 100% 0 0;
+    z-index: -1;
+    cursor: default;
+    user-select: none;
+  }
+</style>
+
+<script>
+  import * as pdfjs from 'pdfjs-dist';
+  import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+
+  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+
+  interface LocatorEntry {
+    kind: string;
+    ref: string;
+    label: string;
+    page: number;
+    approx?: boolean;
+  }
+
+  function normalise(s: string): string {
+    return s.toLowerCase().replace(/[§\s]/g, '');
+  }
+
+  async function initViewer(): Promise<void> {
+    const stage = document.querySelector<HTMLElement>('[data-pdf-stage]');
+    if (!stage || stage.dataset.ready === 'true') return;
+    stage.dataset.ready = 'true';
+
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-pdf-canvas]');
+    const textLayerEl = document.querySelector<HTMLElement>('[data-pdf-textlayer]');
+    const statusEl = document.querySelector<HTMLElement>('[data-pdf-status]');
+    const pageInput = document.querySelector<HTMLInputElement>('[data-pdf-page-input]');
+    const prevBtn = document.querySelector<HTMLButtonElement>('[data-pdf-prev]');
+    const nextBtn = document.querySelector<HTMLButtonElement>('[data-pdf-next]');
+    const jumpInput = document.querySelector<HTMLInputElement>('[data-pdf-jump]');
+    const jumpResults = document.querySelector<HTMLUListElement>('[data-pdf-jump-results]');
+    const zoomLabel = document.querySelector<HTMLElement>('[data-pdf-zoom-label]');
+    const urlHost = document.querySelector<HTMLElement>('[data-pdf-url]');
+    const locatorEl = document.querySelector<HTMLScriptElement>('[data-pdf-locator]');
+    if (!canvas || !statusEl || !urlHost || !locatorEl?.textContent) return;
+
+    // Re-bind after the guard. The narrowing above does not survive into the
+    // async closures below, which TypeScript cannot prove run after it.
+    const cv = canvas;
+    const status = statusEl;
+    const host = stage;
+
+    const entries = JSON.parse(locatorEl.textContent) as LocatorEntry[];
+    const byRef = new Map(entries.map((e) => [normalise(e.ref), e]));
+
+    let doc: Awaited<ReturnType<typeof pdfjs.getDocument>['promise']> | null = null;
+    let current = 1;
+    let zoom = 1;
+    let renderTask: { cancel: () => void } | null = null;
+
+    /**
+     * Resolve ?page= / ?ref= into a starting page. An unknown ref is reported
+     * rather than silently landing the reader on page 1.
+     */
+    function pageFromUrl(): { page: number; note?: string } {
+      const p = new URLSearchParams(window.location.search);
+      const ref = p.get('ref');
+      if (ref) {
+        const hit = byRef.get(normalise(ref));
+        if (hit) {
+          return {
+            page: hit.page,
+            note: hit.approx
+              ? `${hit.ref} has no control text in the policy, so this is its family opener.`
+              : undefined,
+          };
+        }
+        return { page: 1, note: `No section or control matches "${ref}". Showing page 1.` };
+      }
+      const n = Number(p.get('page'));
+      return { page: Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1 };
+    }
+
+    async function render(n: number, pushUrl = true): Promise<void> {
+      if (!doc) return;
+      current = Math.min(Math.max(1, n), doc.numPages);
+      if (pageInput) pageInput.value = String(current);
+      if (prevBtn) prevBtn.disabled = current <= 1;
+      if (nextBtn) nextBtn.disabled = current >= doc.numPages;
+
+      renderTask?.cancel();
+
+      const page = await doc.getPage(current);
+      // Fit the stage to the viewport width, then apply the zoom multiplier.
+      const viewportEl = document.querySelector<HTMLElement>('[data-pdf-viewport]');
+      const avail = Math.max(320, (viewportEl?.clientWidth ?? 900) - 32);
+      const base = page.getViewport({ scale: 1 });
+      const scale = (avail / base.width) * zoom;
+      const vp = page.getViewport({ scale });
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      cv.width = Math.floor(vp.width * dpr);
+      cv.height = Math.floor(vp.height * dpr);
+      cv.style.width = `${Math.floor(vp.width)}px`;
+      cv.style.height = `${Math.floor(vp.height)}px`;
+      host.style.width = `${Math.floor(vp.width)}px`;
+      host.style.height = `${Math.floor(vp.height)}px`;
+
+      const ctx = cv.getContext('2d');
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // The PDF renders with a transparent background, so paint the page white
+      // first. Without this the dark app surface shows through the glyphs.
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, vp.width, vp.height);
+
+      // v6 takes the canvas itself; canvasContext alone is the legacy form.
+      const task = page.render({ canvas: cv, canvasContext: ctx, viewport: vp });
+      renderTask = task;
+      await task.promise.catch(() => {});
+
+      if (textLayerEl) {
+        textLayerEl.replaceChildren();
+        textLayerEl.style.width = `${Math.floor(vp.width)}px`;
+        textLayerEl.style.height = `${Math.floor(vp.height)}px`;
+        const textLayer = new pdfjs.TextLayer({
+          textContentSource: await page.getTextContent(),
+          container: textLayerEl,
+          viewport: vp,
+        });
+        await textLayer.render().catch(() => {});
+      }
+
+      status.hidden = true;
+
+      if (pushUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('page', String(current));
+        url.searchParams.delete('ref');
+        window.history.replaceState({}, '', url);
+      }
+    }
+
+    function renderJumpResults(q: string): void {
+      if (!jumpResults) return;
+      const needle = normalise(q);
+      if (!needle) {
+        jumpResults.classList.add('hidden');
+        return;
+      }
+      const hits = entries
+        .filter((e) => normalise(e.ref).includes(needle) || e.label.toLowerCase().includes(q.trim().toLowerCase()))
+        .slice(0, 10);
+
+      if (hits.length === 0) {
+        jumpResults.innerHTML =
+          '<li class="px-3 py-2.5 text-[0.82rem] text-[var(--text-subtlest)]">No matching section or control.</li>';
+        jumpResults.classList.remove('hidden');
+        return;
+      }
+
+      jumpResults.replaceChildren(
+        ...hits.map((e) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'flex w-full items-baseline gap-2.5 border-b border-[var(--border)] px-3 py-2 text-left transition-colors last:border-0 hover:bg-[var(--surface-raised)]';
+          btn.innerHTML =
+            `<span class="w-[5.5rem] shrink-0 font-mono text-[0.78rem] text-[var(--accent)]">${e.ref}</span>` +
+            `<span class="min-w-0 flex-1 truncate text-[0.84rem] text-[var(--text)]">${e.label}</span>` +
+            `<span class="shrink-0 font-mono text-[0.72rem] tabular-nums text-[var(--text-subtlest)]">p. ${e.page}</span>`;
+          btn.addEventListener('click', () => {
+            void render(e.page);
+            jumpResults.classList.add('hidden');
+            if (jumpInput) jumpInput.value = `${e.ref}`;
+          });
+          li.append(btn);
+          return li;
+        }),
+      );
+      jumpResults.classList.remove('hidden');
+    }
+
+    // Wiring
+    prevBtn?.addEventListener('click', () => void render(current - 1));
+    nextBtn?.addEventListener('click', () => void render(current + 1));
+    pageInput?.addEventListener('change', () => void render(Number(pageInput.value)));
+
+    jumpInput?.addEventListener('input', () => renderJumpResults(jumpInput.value));
+    jumpInput?.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const hit = byRef.get(normalise(jumpInput.value));
+      if (hit) {
+        void render(hit.page);
+        jumpResults?.classList.add('hidden');
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!jumpResults || jumpResults.classList.contains('hidden')) return;
+      const t = e.target as Node;
+      if (!jumpResults.contains(t) && t !== jumpInput) jumpResults.classList.add('hidden');
+    });
+
+    for (const btn of document.querySelectorAll<HTMLElement>('[data-pdf-goto]')) {
+      btn.addEventListener('click', () => void render(Number(btn.dataset.pdfGoto)));
+    }
+
+    function setZoom(z: number): void {
+      zoom = Math.min(Math.max(0.5, z), 3);
+      if (zoomLabel) zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+      void render(current, false);
+    }
+    document.querySelector('[data-pdf-zoom-in]')?.addEventListener('click', () => setZoom(zoom + 0.25));
+    document.querySelector('[data-pdf-zoom-out]')?.addEventListener('click', () => setZoom(zoom - 0.25));
+
+    document.addEventListener('keydown', (e) => {
+      const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(
+        (document.activeElement?.tagName ?? '') as string,
+      );
+      if (typing || !document.querySelector('[data-pdf-stage]')) return;
+      if (e.key === 'ArrowLeft') void render(current - 1);
+      else if (e.key === 'ArrowRight') void render(current + 1);
+    });
+
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => void render(current, false), 180);
+    });
+
+    // Load
+    try {
+      doc = await pdfjs.getDocument({ url: urlHost.dataset.pdfUrl! }).promise;
+      if (pageInput) pageInput.max = String(doc.numPages);
+      const start = pageFromUrl();
+      await render(start.page, false);
+      if (start.note) {
+        const noteEl = document.querySelector<HTMLElement>('[data-pdf-note]');
+        if (noteEl) {
+          noteEl.textContent = start.note;
+          noteEl.hidden = false;
+        }
+      }
+    } catch {
+      status.textContent =
+        'The source PDF could not be loaded. Use the link above to open the official copy.';
+    }
+  }
+
+  void initViewer();
+  document.addEventListener('astro:page-load', () => void initViewer());
+</script>

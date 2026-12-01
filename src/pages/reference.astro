@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Cite from '@/components/Cite.astro';
-import { SITE, pdfPage } from '@/lib/site';
+import { SITE, pdfPage, pdfRef } from '@/lib/site';
 import priorities from '@/data/priorities.json';
 import families from '@/data/families.json';
 import discrepancies from '@/data/marking-discrepancies.json';
+import noTextControls from '@/data/controls-without-text.json';
 
 type Row = { id: string; name: string; enhancements: string; priority: string; existing: boolean };
 
@@ -19,6 +20,9 @@ const famIndex = families.map((f) => {
 
 // Rows where the List of Priorities table and the inline marking in §5 disagree.
 const contested = discrepancies.filter((d) => d.verdictDiffers);
+
+// Controls that carry a priority marking but have no control text printed in §5.
+const noText = noTextControls;
 ---
 
 <BaseLayout
@@ -67,7 +71,7 @@ const contested = discrepancies.filter((d) => d.verdictDiffers);
                 <span class="text-[var(--text-subtlest)]">/{f.total}</span>
               </td>
               <td class="py-1.5 text-right">
-                <a href={pdfPage(f.start)} target="_blank" rel="noopener noreferrer" class="font-mono text-[0.8rem] tabular-nums text-[var(--accent)] no-underline hover:underline">
+                <a href={pdfPage(f.start)} class="font-mono text-[0.8rem] tabular-nums text-[var(--accent)] no-underline hover:underline">
                   {f.start}–{f.end}
                 </a>
               </td>
@@ -138,7 +142,15 @@ const contested = discrepancies.filter((d) => d.verdictDiffers);
               data-scope={isInForce(r) ? 'inforce' : 'zero'}
               data-haystack={`${r.id} ${r.name}`.toLowerCase()}
             >
-              <td class="py-1.5 pr-4 font-mono font-medium whitespace-nowrap text-[var(--accent)] tabular-nums">{r.id}</td>
+              <td class="py-1.5 pr-4 whitespace-nowrap">
+                <a
+                  href={pdfRef(r.id)}
+                  class="font-mono font-medium text-[var(--accent)] no-underline tabular-nums hover:underline"
+                  title={`Open the source document at ${r.id}`}
+                >
+                  {r.id}
+                </a>
+              </td>
               <td class="py-1.5 pr-4 text-[var(--text)]">{r.name}</td>
               <td class="py-1.5 pr-4 font-mono text-[0.8rem] text-[var(--text-subtlest)] tabular-nums">{r.enhancements}</td>
               <td class="py-1.5 whitespace-nowrap">
@@ -234,6 +246,30 @@ const contested = discrepancies.filter((d) => d.verdictDiffers);
       most likely to work from. Where the two disagree, plan against whichever reading is stricter
       for you, and raise it with your CSA or ISO rather than picking the convenient one. The counts
       elsewhere on this site would shift by at most {contested.length} rows under the other reading.
+    </p>
+
+    <h3 class="mt-7 font-serif text-title font-semibold text-[var(--text)]">
+      Three controls are required but never stated
+    </h3>
+    <p class="mt-2 max-w-[66ch] font-serif text-[0.95rem] leading-relaxed text-[var(--text-subtle)]">
+      {
+        noText.map((c, i) => (
+          <>
+            <a
+              href={pdfRef(c.id)}
+              class="font-mono font-medium text-[var(--accent)] no-underline hover:underline"
+            >
+              {c.id}
+            </a>
+            <span>{i < noText.length - 2 ? ', ' : i === noText.length - 2 ? ' and ' : ''}</span>
+          </>
+        ))
+      }
+      appear in the List of Priorities with a priority marking, but no control text for them is
+      printed anywhere in §5. Supply Chain Risk Management prints six of its nine rows
+      <Cite page={283} to={288} />. All three are in the zero-cycle, so nothing currently
+      sanctionable is left unstated, but there is no published requirement text to implement
+      against before 2027. Their locator links land on the family opener.
     </p>
   </section>
 </BaseLayout>

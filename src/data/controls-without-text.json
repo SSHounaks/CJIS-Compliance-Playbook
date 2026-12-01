@@ -1,0 +1,23 @@
+[
+ {
+  "id": "SR-3",
+  "name": "SUPPLY CHAIN CONTROLS AND PROCESSES",
+  "priority": "P3",
+  "existing": false,
+  "inForce": false
+ },
+ {
+  "id": "SR-6",
+  "name": "SUPPLIER ASSESSMENTS AND REVIEWS",
+  "priority": "P2",
+  "existing": false,
+  "inForce": false
+ },
+ {
+  "id": "SR-11",
+  "name": "COMPONENT AUTHENTICITY",
+  "priority": "P2",
+  "existing": false,
+  "inForce": false
+ }
+]

@@ -211,16 +211,29 @@ above. Carries a `title` with the full explanation including the zero-cycle end 
 
 ### Cite
 
-Inline, mid-sentence. Monospace, brass, underlined on hover, carrying an external-link
-affordance. Renders `§4.1` and `p. 23` as one unit where both are known. Deep-links into
-the official PDF at the page. Marked `data-pagefind-ignore` so citations do not pollute
-search results.
+Inline, mid-sentence. Monospace, brass, underlined on hover. Renders `§4.1` and `p. 23` as
+one unit where both are known. Resolves to the in-site viewer at `/source?page=N`, not to
+le.fbi.gov. Marked `data-pagefind-ignore` so citations do not pollute search results.
 
 ### ControlId
 
-`AC-2(5)`. Monospace, brass, no underline, non-interactive by default. Appears inline in
-prose and in tables. The consistency is the point: a reader should recognise a control id
-without reading it.
+`AC-2(5)`. Monospace, brass. Links to `/source?ref=AC-2` when the id resolves in
+`locator.json`, and renders as a plain span when it does not, so a reference to a control
+CJIS has not adopted still reads correctly. An enhancement resolves to its parent control's
+page. The consistency is the point: a reader should recognise a control id without reading
+it.
+
+### Source viewer
+
+`/source` renders the policy PDF with pdf.js, one page at a time, over a text layer so the
+text stays selectable. It is addressable two ways:
+
+- `?page=N` for a page
+- `?ref=X` for a named destination: `§1.4`, `AC-2`, `Appendix A`, `Addendum 4.01`
+
+The PDF has no outline and no named destinations, so the ref index is built from the
+extracted text into `src/data/locator.json` (288 entries). The official copy stays linked
+from the viewer header: self-hosting is for addressability, not to replace the authority.
 
 ### Callout
 
