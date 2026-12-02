@@ -14,6 +14,10 @@
  *                         and the verdict has already been carried by Existing
  */
 
+// Mirrors SITE.zeroCycle.end. This file is a build plugin and cannot import
+// the TypeScript module, so the value is asserted against it in verify.
+const ZERO_CYCLE_END = '2027-09-30';
+
 const TOKEN = /\[(Existing|Priority\s+\d|P\d)\]/gi;
 // A marking span may only contain markings and whitespace, so prose in code
 // ticks is left alone.
@@ -36,7 +40,7 @@ function classify(token, hasExisting) {
   }
   return {
     tone: 'zero',
-    title: `Printed as [Priority ${n}]. Zero-cycle: a real requirement, not sanctionable until 2027-09-30.`,
+    title: `Printed as [Priority ${n}]. Zero-cycle: a real requirement, not sanctionable until ${ZERO_CYCLE_END}.`,
   };
 }
 
