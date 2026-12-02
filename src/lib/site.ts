@@ -1,6 +1,9 @@
 export const SITE = {
   title: 'CJIS Compliance Playbook',
-  tagline: 'Of 182 controls in the FBI CJIS Security Policy v6.1, 75 are enforceable today. Learn which, and why.',
+  // Kept free of counts on purpose. This string is the meta description on
+  // every page, and a hardcoded total would outlive the data behind it.
+  tagline:
+    'A working reader for the FBI CJIS Security Policy v6.1: what it covers, who it binds, and which controls are enforceable today.',
   policy: {
     name: 'Criminal Justice Information Services (CJIS) Security Policy',
     version: '6.1',

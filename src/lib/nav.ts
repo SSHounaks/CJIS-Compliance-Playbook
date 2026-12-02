@@ -1,8 +1,6 @@
 import { getCollection } from 'astro:content';
 import outline from '@/data/outline.json';
-import priorities from '@/data/priorities.json';
-
-type PriorityRow = { id: string; priority: string; existing: boolean };
+import { familyCounts, priorityTotals as totals } from '@/lib/enforcement';
 
 export interface OutlineItem {
   ref: string;
@@ -23,9 +21,6 @@ export interface OutlineGroup {
   items: OutlineItem[];
 }
 
-/** A control row binds today if it is a v5.9 carryover or Priority 1. */
-const isInForce = (r: PriorityRow) => r.existing || r.priority === 'P1';
-
 /**
  * The document outline, with written modules attached.
  *
@@ -45,11 +40,8 @@ export async function getOutline(): Promise<OutlineGroup[]> {
         (m) => m.data.outlineRef === item.ref || m.data.alsoCovers.includes(item.ref),
       );
 
-      const rows = (priorities as PriorityRow[]).filter((r) => r.id.startsWith(`${item.ref}-`));
-      const counts =
-        group.part === 'family' && rows.length > 0
-          ? { inForce: rows.filter(isInForce).length, total: rows.length }
-          : undefined;
+      const fc = group.part === 'family' ? familyCounts(item.ref) : undefined;
+      const counts = fc && fc.total > 0 ? fc : undefined;
 
       return {
         ...item,
@@ -61,14 +53,5 @@ export async function getOutline(): Promise<OutlineGroup[]> {
   }));
 }
 
-/** Totals for the whole instrument, used on the overview. */
-export function priorityTotals() {
-  const rows = priorities as PriorityRow[];
-  const inForce = rows.filter(isInForce);
-  return {
-    total: rows.length,
-    inForce: inForce.length,
-    zeroCycle: rows.length - inForce.length,
-    p1: rows.filter((r) => r.priority === 'P1').length,
-  };
-}
+/** Re-exported so callers have one import for navigation and counts. */
+export const priorityTotals = totals;

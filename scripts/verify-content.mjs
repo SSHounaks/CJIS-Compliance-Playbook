@@ -13,7 +13,6 @@ import { join } from 'node:path';
 
 const MODULES = 'src/content/modules';
 const QUIZZES = 'src/content/quizzes';
-const PDF_PAGES = 473;
 
 const priorities = JSON.parse(readFileSync('src/data/priorities.json', 'utf8'));
 const outline = JSON.parse(readFileSync('src/data/outline.json', 'utf8'));
@@ -28,6 +27,8 @@ const familyRanges = new Map(
 );
 
 const locator = JSON.parse(readFileSync('src/data/locator.json', 'utf8'));
+// Page count comes from the extracted locator, not a literal.
+const PDF_PAGES = locator.pages;
 
 const errors = [];
 const warnings = [];
@@ -123,7 +124,7 @@ for (const file of moduleFiles) {
 
   for (const [, p, to] of cites) {
     const page = Number(p);
-    if (page < 1 || page > PDF_PAGES) err(file, `cites page ${page}, outside the 473-page document`);
+    if (page < 1 || page > PDF_PAGES) err(file, `cites page ${page}, outside the ${PDF_PAGES}-page document`);
     if (to && Number(to) < page) err(file, `citation range ${page}-${to} is reversed`);
     // pp. 17-21 is the List of Priorities, legitimately cited from anywhere.
     const crossRef = page >= 17 && page <= 21;
@@ -195,7 +196,7 @@ for (const file of quizFiles) {
     const m = q.citation?.match(/pp?\.\s*(\d+)/);
     if (!m) err(file, `${q.id}: citation '${q.citation}' has no page number`);
     else if (Number(m[1]) < 1 || Number(m[1]) > PDF_PAGES) {
-      err(file, `${q.id}: cites page ${m[1]}, outside the 473-page document`);
+      err(file, `${q.id}: cites page ${m[1]}, outside the ${PDF_PAGES}-page document`);
     }
   }
 }
@@ -226,6 +227,21 @@ for (const file of quizFiles) {
       'locator',
       `${unreachable.length} controls have no locator entry and are not catalogued as text-less: ${unreachable.slice(0, 6).join(', ')}`,
     );
+  }
+}
+
+// The marking plugin mirrors SITE.zeroCycle.end as a literal, because a build
+// plugin cannot import the TypeScript module. Assert the two agree rather than
+// letting them drift.
+{
+  const site = readFileSync('src/lib/site.ts', 'utf8');
+  const plugin = readFileSync('src/lib/satteri-markings.mjs', 'utf8');
+  const siteEnd = site.match(/zeroCycle:\s*\{[^}]*end:\s*'([\d-]+)'/)?.[1];
+  const pluginEnd = plugin.match(/ZERO_CYCLE_END\s*=\s*'([\d-]+)'/)?.[1];
+  if (!siteEnd || !pluginEnd) {
+    err('zero-cycle', 'could not read the zero-cycle end date from site.ts or the marking plugin');
+  } else if (siteEnd !== pluginEnd) {
+    err('zero-cycle', `site.ts says ${siteEnd} but satteri-markings.mjs says ${pluginEnd}`);
   }
 }
 

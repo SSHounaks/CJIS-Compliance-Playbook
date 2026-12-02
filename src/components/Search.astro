@@ -11,6 +11,7 @@ const bundlePath = href('/pagefind/pagefind.js');
 const sourceBase = href('/source');
 // Refs are resolved client-side so Cmd-K can jump, not only search.
 const jumpIndex = locator.entries.map((e) => ({ r: e.ref, l: e.label, p: e.page }));
+const maxPage = locator.pages;
 ---
 
 {
@@ -72,7 +73,7 @@ const jumpIndex = locator.entries.map((e) => ({ r: e.ref, l: e.label, p: e.page 
 
 <script type="application/json" data-search-jump set:html={JSON.stringify(jumpIndex)} />
 
-<script define:vars={{ bundlePath, sourceBase }}>
+<script define:vars={{ bundlePath, sourceBase, maxPage }}>
   let pagefind = null;
   let loading = null;
 
@@ -117,7 +118,7 @@ const jumpIndex = locator.entries.map((e) => ({ r: e.ref, l: e.label, p: e.page 
     const page = raw.match(/^(?:p+\.?\s*)?(\d{1,3})$/i);
     if (page) {
       const n = Number(page[1]);
-      if (n >= 1 && n <= 473) {
+      if (n >= 1 && n <= maxPage) {
         return [{ ref: `p. ${n}`, label: 'Open the source document at this page', page: n }];
       }
     }

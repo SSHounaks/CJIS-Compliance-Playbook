@@ -3,21 +3,28 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Cite from '@/components/Cite.astro';
 import { SITE, pdfPage, pdfRef, href } from '@/lib/site';
-import priorities from '@/data/priorities.json';
 import families from '@/data/families.json';
+import { ROWS as rows, isInForce, familyCounts, type PriorityRow } from '@/lib/enforcement';
+import { notAdopted } from '@/lib/graph';
 import discrepancies from '@/data/marking-discrepancies.json';
 import noTextControls from '@/data/controls-without-text.json';
 
-type Row = { id: string; name: string; enhancements: string; priority: string; existing: boolean };
+type Row = PriorityRow;
+const inForce = rows.filter((r) => isInForce(r));
 
-const rows = priorities as Row[];
-const isInForce = (r: Row) => r.existing || r.priority === 'P1';
-const inForce = rows.filter(isInForce);
+const famIndex = families.map((f) => ({
+  ...f,
+  ...familyCounts(f.code),
+  pages: f.end - f.start + 1,
+}));
 
-const famIndex = families.map((f) => {
-  const own = rows.filter((r) => r.id.startsWith(`${f.code}-`));
-  return { ...f, total: own.length, inForce: own.filter(isInForce).length, pages: f.end - f.start + 1 };
-});
+// The family with the longest page range, so the note below is not a number
+// typed by hand that quietly stops being true.
+const longest = [...famIndex].sort((a, b) => b.pages - a.pages)[0];
+const allInForce = famIndex.filter((f) => f.inForce === f.total && f.total > 0);
+
+// Controls the policy cross-references but never adopts.
+const unadopted = notAdopted();
 
 // Rows where the List of Priorities table and the inline marking in §5 disagree.
 const contested = discrepancies.filter((d) => d.verdictDiffers);
@@ -35,7 +42,7 @@ const moduleFor = new Map(
 
 <BaseLayout
   title="Control register"
-  description="All 182 control rows from the CJISSECPOL v6.1 List of Priorities, filterable by enforcement status."
+  description={`All ${rows.length} control rows from the CJISSECPOL v${SITE.policy.version} List of Priorities, filterable by enforcement status.`}
   currentPath="/reference"
   wide
 >
@@ -53,7 +60,7 @@ const moduleFor = new Map(
 
   <section class="mt-9" aria-labelledby="families-heading">
     <h2 id="families-heading" class="border-b border-[var(--border-strong)] pb-2 font-serif text-headline font-semibold tracking-[-0.015em] text-[var(--text)]">
-      The 18 control families
+      The {families.length} control families
     </h2>
     <div class="overflow-x-auto">
       <table class="w-full border-collapse text-[0.86rem]">
@@ -97,8 +104,11 @@ const moduleFor = new Map(
       </table>
     </div>
     <p class="mt-2 max-w-[70ch] text-[0.82rem] leading-relaxed text-[var(--text-subtlest)]">
-      IA runs 75 pages because it absorbed the NIST SP 800-63B identity proofing and authenticator
-      requirements. Media Protection is the only family where every control is already in force.
+      {longest.code} runs {longest.pages} pages because it absorbed the NIST SP 800-63B identity
+      proofing and authenticator requirements.{' '}
+      {allInForce.length === 1
+        ? `${allInForce[0].name} is the only family where every control is already in force.`
+        : `${allInForce.length} families have every control already in force.`}
     </p>
   </section>
 
@@ -288,6 +298,23 @@ const moduleFor = new Map(
       most likely to work from. Where the two disagree, plan against whichever reading is stricter
       for you, and raise it with your CSA or ISO rather than picking the convenient one. The counts
       elsewhere on this site would shift by at most {contested.length} rows under the other reading.
+    </p>
+
+    <h3 class="mt-7 font-serif text-title font-semibold text-[var(--text)]">
+      Three controls are cross-referenced but never adopted
+    </h3>
+    <p class="mt-2 max-w-[66ch] font-serif text-[0.95rem] leading-relaxed text-[var(--text-subtle)]">
+      The <code class="font-mono text-[0.85em] text-[var(--accent)]">Related Controls</code> lines
+      printed under each control point at{' '}
+      {unadopted.map((id, i) => (
+        <>
+          <span class="font-mono font-medium text-[var(--accent)]">{id}</span>
+          {i < unadopted.length - 2 ? ', ' : i === unadopted.length - 2 ? ' and ' : ''}
+        </>
+      ))}, none of which CJIS adopts. They exist in NIST SP 800-53, which the families are drawn
+      from, but no control text for them is printed here and they carry no priority marking. A
+      reader following a cross-reference to one of them will find nothing, so the site renders
+      them as plain text rather than as links to a page that does not discuss them.
     </p>
 
     <h3 class="mt-7 font-serif text-title font-semibold text-[var(--text)]">

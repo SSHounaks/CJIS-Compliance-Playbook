@@ -4,6 +4,7 @@ import Header from '@/components/Header.astro';
 import ModeChooser from '@/components/ModeChooser.astro';
 import NavRail from '@/components/NavRail.astro';
 import { SITE, href } from '@/lib/site';
+import { BUILT_AT, zeroCycleEnded } from '@/lib/enforcement';
 import '@/styles/global.css';
 
 interface Props {
@@ -18,6 +19,12 @@ interface Props {
 const { title, description = SITE.tagline, currentModule, currentPath, wide = false } = Astro.props;
 const fullTitle = title === SITE.title ? title : `${title} · CJISSECPOL v${SITE.policy.version}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com');
+
+// Counts on this site are computed at build time. If the zero-cycle closes
+// before the site is rebuilt, every "not yet sanctionable" figure becomes
+// wrong. The build already knows whether that had happened when it ran, so a
+// visitor arriving later can be told.
+const builtAfterZeroCycle = zeroCycleEnded(BUILT_AT);
 ---
 
 <!doctype html>
@@ -88,6 +95,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com
     </a>
 
     <Header transition:persist="site-header" />
+
+    {/*
+      A silently stale compliance reference is the hazard this whole site
+      exists to reduce, so say it plainly rather than keep serving numbers
+      that stopped being true.
+    */}
+    {!builtAfterZeroCycle && (
+      <div
+        data-stale-counts
+        hidden
+        class="border-b border-[var(--caution)]/40 bg-[var(--caution-wash)] px-4 py-2.5 text-center text-[0.84rem] text-[var(--text)] sm:px-6"
+        role="status"
+      >
+        The zero-cycle ended on {SITE.zeroCycle.end}. This build predates it, so every count
+        here still separates "in force" from "zero-cycle". Every control row is now
+        sanctionable. Rebuild the site to correct the figures.
+      </div>
+    )}
 
     <ModeChooser />
 
@@ -207,6 +232,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com
       wireRail();
       document.addEventListener('astro:page-load', wireRail);
     </script>
+    <script is:inline define:vars={{ zeroEnd: SITE.zeroCycle.end }}>
+      // Shown only to a visitor who arrives after the zero-cycle closed while
+      // looking at a build made before it.
+      (() => {
+        const el = document.querySelector('[data-stale-counts]');
+        if (el && Date.now() >= Date.parse(zeroEnd + 'T00:00:00Z')) el.hidden = false;
+      })();
+    </script>
+
     <script is:inline define:vars={{ swUrl: href('/sw.js'), swScope: href('/') }}>
       // Offline support. Registered after load so it never competes with the
       // first paint, and only where the page is served over a secure context.
