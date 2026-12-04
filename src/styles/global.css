@@ -197,6 +197,21 @@
   display: none !important;
 }
 
+/*
+ * The detail body. Hidden in Normal mode until the reader asks for it, always
+ * shown in Legal mode. Deferring it changes no wording, so the rule that
+ * Normal mode never replaces the policy's words still holds.
+ */
+:root.normal [data-detail]:not([data-detail-open]) {
+  display: none !important;
+}
+
+/* The on-this-page rail lists headings inside the detail body, so it has
+   nothing to point at while that body is closed. */
+:root.normal:has([data-detail]:not([data-detail-open])) [data-toc-aside] {
+  display: none !important;
+}
+
 @layer components {
   /* Long-form policy prose. Serif body is the point. DESIGN.md §5. */
   .prose {

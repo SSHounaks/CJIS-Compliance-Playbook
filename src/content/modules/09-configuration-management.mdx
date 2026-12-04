@@ -16,15 +16,17 @@ enforcement: 'mixed'
 readingMinutes: 11
 plainSummary: >-
   Configuration management is about knowing exactly how your systems are set up, keeping that
-  record current, and controlling who is allowed to change it. Five of the twelve controls
-  can already be used against you at an audit, and all five are technical: a baseline and a
-  network drawing, enforced limits on who may change the system, hardened settings, switching
-  off anything the job does not need, and an inventory of every component. The paperwork
-  half, meaning the written policy, the change board and the configuration management plan,
-  is just as real but is not enforced at audit until the grace period ends on 2027-09-30.
-  Most agencies have built the paperwork half first, which is the wrong way round. Without a
-  current baseline and inventory you cannot tell an approved change from an intruder's, and
-  software nobody approved runs because nothing is in place to stop it.
+  record current, and controlling who is allowed to change it. The work is practical: a
+  written picture of how things are built, settings turned down to the tightest the job
+  allows, and a list of every component. Without a current baseline and inventory you cannot
+  tell an approved change from an intruder's, and software nobody approved runs because
+  nothing is in place to stop it.
+mustDo:
+  - Keep a current baseline of how each system is built, and a current drawing of how your network reaches criminal justice systems.
+  - Refresh both at least once a year, and again whenever you install or upgrade a component or a security incident happens.
+  - Enforce the limits on who may change a system, rather than only writing them down.
+  - Set everything to the tightest configuration the work still allows, and record and approve any departure from it.
+  - Keep an inventory of every component, allow only software you have approved to run, and sweep automatically at least weekly for anything unauthorised.
 objectives:
   - Name the five CM controls that bind today and the seven that sit in the zero-cycle.
   - List the two artefacts CM-2 requires and the four events that force a review of both.

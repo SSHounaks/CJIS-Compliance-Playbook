@@ -17,12 +17,15 @@ plainSummary: >-
   This family is about keeping a record of who did what on a system, and being able to prove
   it afterwards, which takes more than owning a log collector. The policy fixes what has to
   be inside each record, who is allowed near it, how fast you react when the logging itself
-  breaks, how often a person reads the output, and how long it is kept. Four numbers are the
-  ones an assessor can measure you against: alert within one hour of a logging failure,
-  review the records weekly, stamp the time to hundredths of a second, and keep the records
-  for a minimum of one year. Seven of the twelve rows here can already be used against you at
-  an audit. Without the records there is no way to show afterwards who looked at a criminal
-  history record, or who switched the logging off.
+  breaks, how often a person reads the output, and how long it is kept. Without those records
+  there is no way to show afterwards who looked at a criminal history record, or who switched
+  the logging off.
+mustDo:
+  - Log every attempt, successful as well as failed, to log on, change a password, use a privileged account, change permissions, or read and alter the audit log itself.
+  - Make each record say what happened, when and where, what it came from, how it turned out and who was involved, with the time stamped to hundredths of a second.
+  - Alert the right people within one hour of the logging breaking, then restart it and confirm it is working again.
+  - Have a person read and analyse the records weekly and report what they find.
+  - Keep the records for at least a year, and let only audit, security and system administration staff manage the logging itself.
 objectives:
   - Name which AU rows are sanctionable today and which sit in the zero-cycle, and explain why the priority number does not tell you.
   - 'Recite the four measurable numbers AU sets: one hour, weekly, hundredths of a second, one year.'

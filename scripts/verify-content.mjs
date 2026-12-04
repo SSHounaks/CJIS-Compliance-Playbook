@@ -101,6 +101,25 @@ for (const file of moduleFiles) {
   // for exactly the reader it was added for.
   if (!/^plainSummary:/m.test(raw)) err(file, 'missing plainSummary (DESIGN.md §12)');
 
+  // The Normal-mode short view is the whole page for a beginner, so the two
+  // fields that make it up must stay free of the apparatus. A control id or a
+  // priority number here defeats the point of the mode.
+  for (const field of ['plainSummary', 'mustDo']) {
+    const block = raw.match(new RegExp(`^${field}:[\\s\\S]*?(?=^[a-zA-Z]+:)`, 'm'))?.[0];
+    if (!block) continue;
+    const banned = [
+      [/\b[A-Z]{2}-\d+\b/, 'a control id'],
+      [/\bPriority\s*\d\b|\bP[1-4]\b/, 'a priority number'],
+      [/\bzero-cycle\b|\[Existing\]|\bExisting marking\b/i, 'a marking name'],
+      [/§/, 'a section mark'],
+      [/\bsanctionable\b/i, 'the word sanctionable'],
+    ];
+    for (const [re, what] of banned) {
+      const hit = block.match(re);
+      if (hit) err(file, `${field} contains ${what} ("${hit[0]}"); the short view must stay plain`);
+    }
+  }
+
   const ref = fm.outlineRef?.replace(/^['"]|['"]$/g, '');
   if (!ref) err(file, 'missing outlineRef');
   else if (!outlineRefs.has(ref)) err(file, `outlineRef '${ref}' is not in outline.json`);

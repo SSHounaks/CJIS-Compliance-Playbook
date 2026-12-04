@@ -35,17 +35,17 @@ covers:
 enforcement: 'mixed'
 readingMinutes: 12
 plainSummary: >-
-  This is the biggest family in the policy, and it holds the technical defences: the edges of
-  your network, encryption for data in transit and data sitting on disk, the keys and
-  certificates behind that encryption, and where in the world criminal justice data may be
-  kept. Nine of the eighteen controls can be penalised at an audit today, and eight of those
-  nine bind because they carry over from the previous version of the policy, not because of
-  their priority number. The figures are exact: a symmetric key of at least 256-bit strength,
-  modules certified under the federal standard FIPS 140-3, and no FIPS 140-2 certificates
-  accepted after September 21, 2026. Storing CJI in a cloud outside the listed countries
-  breaks the rule even when the data is encrypted, and location is only half of that test.
-  Read the priority number first and you will put this family's encryption duties off until
-  2027 by mistake.
+  This is the policy's technical core. It covers the edges of your network, encryption for data
+  on the move and data sitting on disk, the keys and certificates behind that encryption, and
+  where in the world police data is allowed to be kept. The figures here are exact rather than
+  left to you, and keeping the data in a cloud outside the approved countries breaks the rule
+  even when it is encrypted.
+mustDo:
+  - Watch and control the traffic where your network meets other networks, and keep anything the public can reach on its own separate piece of the network.
+  - Block traffic at your network boundary by default and allow it only by exception, then keep a dated, reviewed record of every exception you grant.
+  - Encrypt police data whenever it leaves a physically secure location, using a module certified under the federal standard FIPS 140-3 and a key of at least 256 bits.
+  - Keep that data in a cloud only where the machines sit inside an approved country and an approved authority is legally in charge of them.
+  - Make and destroy your own encryption keys rather than leaving that to a provider, and allow only approved certificates into the stores you run.
 objectives:
   - Name the nine SC controls that are sanctionable today and explain why the priority number alone gives the wrong answer for eight of them.
   - List the six SC-7 enhancements and say why every one of them binds now.

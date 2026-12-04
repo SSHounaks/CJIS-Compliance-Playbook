@@ -14,13 +14,17 @@ covers: ['IA-1', 'IA-2', 'IA-3', 'IA-4', 'IA-5', 'IA-6', 'IA-7', 'IA-8', 'IA-11'
 enforcement: 'mixed'
 readingMinutes: 15
 plainSummary: >-
-  This family is about proving who you are before a system lets you in, and about how
-  passwords, cards and codes are handed out, stored and replaced. Four of its ten controls
-  are sanctionable today, which means an agency can be penalised now for failing them. A
-  password on its own is not enough: privileged and ordinary accounts alike need a second
-  factor, whether the person signs in at the desk, over the network, or from somewhere else.
-  Put multi-factor sign-in on the remote connection only and leave the console on a password,
-  and you have already failed a rule that binds today.
+  This part is about proving who you are before a system lets you in, and about how
+  passwords, cards and codes are handed out, stored and replaced. A password on its own is
+  not enough, whether the person signs in at the desk, over the network, or from somewhere
+  else. Put the second factor on the remote connection only, leave the machine in the office
+  on a password, and you have already failed a rule that applies to you today.
+mustDo:
+  - Give each person their own sign-in, so every action traces back to one named human.
+  - Put the right agency code on every transaction sent to a CJIS system, and never borrow another agency's fuller one.
+  - Ask for a second factor at every sign-in, for ordinary staff as much as administrators, and do not count unlocking a phone as that factor.
+  - Change default passwords before first use, and replace any password as soon as there is evidence it has leaked.
+  - Allow no more than five failed password attempts on an account.
 objectives:
   - Name the four IA controls in force today and the six that sit in the zero-cycle.
   - Explain why a Priority 3 marking can still be sanctionable.
