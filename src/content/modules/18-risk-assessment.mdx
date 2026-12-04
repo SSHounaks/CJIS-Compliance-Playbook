@@ -14,13 +14,15 @@ covers: ['RA-1', 'RA-2', 'RA-3', 'RA-5', 'RA-7', 'RA-9']
 enforcement: 'mixed'
 readingMinutes: 9
 plainSummary: >-
-  Risk assessment sounds like a planning exercise, and five of these six controls really are
-  deferred to 2027. The sixth is not. You have to scan your systems and the applications they
-  host for known weaknesses at least monthly, and again whenever a new weakness affecting you
-  is reported, then fix what you find on a clock: 15 days for critical, 30 for high, 60 for
-  medium, 90 for low. You also have to run a channel the public can find for reporting flaws
-  to you, worded so that good-faith research is allowed. All of that can be penalised at an
-  audit today, so the family that reads like paperwork is the one carrying live deadlines.
+  Risk assessment sounds like a planning exercise, and most of this part of the policy can
+  indeed wait. One piece cannot. You have to hunt your systems for known weaknesses every
+  month, fix what turns up on a fixed clock, and give the public a way to report flaws to you.
+mustDo:
+  - Scan your systems and the applications running on them for known weaknesses at least every month, and again whenever a new weakness affecting you is reported.
+  - Fix what the scan finds on the policy's clock, 15 days for a critical weakness, 30 for high, 60 for medium and 90 for low.
+  - Refresh the list of weaknesses your scanner looks for within 24 hours before each scan starts.
+  - Publish a way for anyone outside the agency to report a flaw to you, worded so that good-faith research is allowed.
+  - Review and update your risk assessment every quarter, write the results down, and send them to the people who hold security and privacy duties.
 objectives:
   - Name the one RA control that binds at audit today and the five that sit in the zero-cycle.
   - Recite the four RA-5 remediation deadlines and the scanning frequency that starts the clock.

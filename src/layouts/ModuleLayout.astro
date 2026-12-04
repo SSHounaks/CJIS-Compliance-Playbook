@@ -8,6 +8,7 @@ import UseCases from '@/components/UseCases.astro';
 import JargonKey from '@/components/JargonKey.astro';
 import RefText from '@/components/RefText.astro';
 import { href, pdfPage, PART_META, ENFORCEMENT, SITE } from '@/lib/site';
+import { familyCounts } from '@/lib/enforcement';
 
 interface NavLink {
   id: string;
@@ -26,6 +27,7 @@ interface Props {
   covers: string[];
   objectives: string[];
   plainSummary?: string;
+  mustDo?: string[];
   headings: MarkdownHeading[];
   hasQuiz: boolean;
   moduleId: string;
@@ -35,12 +37,15 @@ interface Props {
 
 const {
   title, summary, order, part, family, enforcement, readingMinutes, pdfPages,
-  covers, objectives, plainSummary, headings, hasQuiz, moduleId, prev, next,
+  covers, objectives, plainSummary, mustDo, headings, hasQuiz, moduleId, prev, next,
 } = Astro.props;
 
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const partLabel = PART_META[part]?.label ?? part;
 const status = ENFORCEMENT[enforcement] ?? ENFORCEMENT.mixed;
+// "13 of 17 rules here apply to you today", for families only. Derived, so it
+// cannot drift from the priority table.
+const counts = family ? familyCounts(family) : null;
 const shortTitleOrTitle = title;
 ---
 
@@ -68,22 +73,53 @@ const shortTitleOrTitle = title;
           {title}
         </h1>
         {/*
-          Normal mode gets the plain version first, then the precise summary
-          below it. Both are always present; the mode decides what shows.
+          Normal mode opens as one short screen: the plain summary, what the
+          reader has to do, and a single button. Everything precise sits behind
+          that button, unchanged. Hiding apparatus is not softening wording.
         */}
         {plainSummary && (
-          <div class="only-normal mt-4 flex gap-0">
-            <div class="w-[3px] shrink-0 rounded-[1px] bg-[var(--accent-border)]" aria-hidden="true" />
-            <div class="pl-4">
-              <p class="eyebrow mb-1.5 text-[var(--accent)]">In plain terms</p>
-              <p class="max-w-[58ch] font-serif text-[1.02rem] leading-relaxed text-[var(--text-subtle)]">
-                {plainSummary}
-              </p>
-            </div>
-          </div>
+          <p class="only-normal mt-4 max-w-[54ch] font-serif text-[1.12rem] leading-relaxed text-[var(--text-subtle)]">
+            {plainSummary}
+          </p>
         )}
 
-        <p class="mt-3.5 max-w-[58ch] font-serif text-[1.06rem] leading-relaxed text-[var(--text-subtle)]">
+        {mustDo && mustDo.length > 0 && (
+          <section class="only-normal mt-7" aria-labelledby="mustdo-heading">
+            <h2 id="mustdo-heading" class="eyebrow mb-3 text-[var(--accent)]">
+              What you actually have to do
+            </h2>
+            <ul class="space-y-2.5">
+              {mustDo.map((d) => (
+                <li class="flex max-w-[58ch] gap-3">
+                  <span class="mt-[0.62em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                  <span class="font-serif text-[1.02rem] leading-relaxed text-[var(--text)]">{d}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div class="only-normal mt-7 border-t border-[var(--border)] pt-5">
+          <button
+            type="button"
+            data-detail-toggle
+            aria-expanded="false"
+            class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-4 py-2 text-[0.87rem] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-raised)]"
+          >
+            Show the full detail
+          </button>
+          <p class="mt-3 text-[0.85rem] text-[var(--text-subtle)]">
+            {counts && <span>{`${counts.inForce} of ${counts.total} rules here apply to you today. `}</span>}
+            <span class="text-[var(--text-subtlest)]">
+              {`About ${readingMinutes} minutes if you read all of it.`}
+            </span>
+          </p>
+        </div>
+      </header>
+
+      {/* Everything below is the full page. Always shown in Legal mode. */}
+      <div data-detail>
+        <p class="max-w-[58ch] font-serif text-[1.06rem] leading-relaxed text-[var(--text-subtle)]">
           <RefText text={summary} />
         </p>
 
@@ -136,7 +172,6 @@ const shortTitleOrTitle = title;
             Copy citation
           </button>
         </div>
-      </header>
 
       <section class="not-prose mb-9 flex gap-0" aria-labelledby="objectives-heading">
         <div class="w-[3px] shrink-0 rounded-[1px] bg-[var(--accent-border)]" aria-hidden="true"></div>
@@ -212,6 +247,8 @@ const shortTitleOrTitle = title;
         </div>
       )}
 
+      </div>
+
       <nav class="mt-10 grid gap-px border-t border-[var(--border)] sm:grid-cols-2" aria-label="Module">
         {prev ? (
           <a href={href(`/modules/${prev.id}`)} class="group border-b border-[var(--border)] py-4 no-underline transition-colors hover:bg-[var(--surface-raised)] sm:border-r sm:pr-4">
@@ -228,7 +265,7 @@ const shortTitleOrTitle = title;
       </nav>
     </article>
 
-    <aside class="hidden xl:block" data-pagefind-ignore>
+    <aside class="hidden xl:block" data-pagefind-ignore data-toc-aside>
       <div class="sticky top-20">
         {toc.length > 0 && (
           <>
@@ -325,6 +362,24 @@ const shortTitleOrTitle = title;
     }
   }
 
+  /**
+   * Normal mode opens short. The button reveals the full page and then removes
+   * itself, so a reader who wants the detail is never asked twice.
+   */
+  function wireDetail(): void {
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-detail-toggle]')) {
+      if (btn.dataset.wired === 'true') continue;
+      btn.dataset.wired = 'true';
+      btn.addEventListener('click', () => {
+        const body = document.querySelector<HTMLElement>('[data-detail]');
+        if (!body) return;
+        body.setAttribute('data-detail-open', '');
+        btn.closest('div')?.remove();
+        body.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+    }
+  }
+
   function wireCopyCite(): void {
     for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy-cite]')) {
       if (btn.dataset.wired === 'true') continue;
@@ -355,11 +410,13 @@ const shortTitleOrTitle = title;
   wireToc();
   wireProgress();
   wireCopyCite();
+  wireDetail();
   rememberModule();
   document.addEventListener('astro:page-load', () => {
     wireToc();
     wireProgress();
     wireCopyCite();
+    wireDetail();
     rememberModule();
   });
 </script>

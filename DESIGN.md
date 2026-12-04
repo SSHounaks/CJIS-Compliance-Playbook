@@ -352,6 +352,25 @@ What Normal mode may do:
 - Show a **plain summary** above the precise one, and **`<Plain>` glosses** after hard
   paragraphs.
 
+### Normal mode opens short
+
+A module in Normal mode is **one screen**: the plain summary, what the reader has to do,
+and a button. Everything precise sits behind that button, unchanged.
+
+This corrects a mistake in the first version of the mode. It was built additive-only, which
+is right for **wording** and wrong for **volume**: Normal mode ended up showing *more* than
+Legal mode, when a beginner needs less. A dense family page confronted a newcomer with
+8,600px, 167 control ids and 50 citations before they had read a sentence.
+
+Hiding apparatus is not the same as softening wording. Deferring a control-reference grid
+behind a disclosure changes no words at all, so the rule still holds.
+
+Legal mode is unaffected. It never shows the short view and never hides the detail.
+
+The short view is made of exactly two authored fields, and both are kept free of the
+apparatus. CI fails on a control id, a priority number, a marking name, a section mark or
+the word "sanctionable" appearing in either, because any one of them defeats the mode.
+
 ### The plain layer
 
 Two components, and they are the only place on this site where a part of the policy is

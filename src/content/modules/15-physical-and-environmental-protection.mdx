@@ -14,14 +14,17 @@ covers: ['PE-1', 'PE-2', 'PE-3', 'PE-4', 'PE-5', 'PE-6', 'PE-8', 'PE-9', 'PE-10'
 enforcement: 'mixed'
 readingMinutes: 12
 plainSummary: >-
-  This family is about the building and the room: who gets in, who gets escorted, where
-  screens and printers face, and whether the wiring closet is locked. Six of the sixteen
-  controls can be penalised at an audit today, and they are the ones about people, doors,
-  screens, cabling and home working, not the ones about power and fire. The power, lighting,
-  fire and water controls are deferred to 2027-10-01, and the policy applies them only to
-  data centers, so an agency without one has nothing to build there. If a place cannot meet
-  the physical access rules the policy does not excuse it, it sends you to the alternate work
-  site control, which is why an undocumented home office is already a finding.
+  This part is about the building and the room: who gets in, who gets escorted, where the
+  screens face, and whether the wiring closet is locked. The rules about people, doors,
+  screens, cabling and working from home apply to you now, while power, lighting, fire and
+  water come later and only if you run a data center. A home office, or any other place that
+  cannot meet the rules on getting in, is not excused, it has its own set of rules instead.
+mustDo:
+  - Check that a person is authorised before letting them in, keep a log of who came in, and review those logs every quarter.
+  - Escort every visitor and keep an eye on what they do while they are inside.
+  - Count the keys and badges you have issued once a year, and change locks and combinations when a key goes missing or a holder leaves.
+  - Angle screens and place printers so that people with no right to the output cannot read it or pick it up.
+  - Write down in advance every home or other site where staff may work on this data, and require the room locked when empty, the screen out of view, and the data encrypted.
 objectives:
   - State how many PE controls are sanctionable today, and why none of them is in force on priority grounds.
   - Name the seven controls the policy limits to data centers, and quote the Note that does it.

@@ -14,16 +14,18 @@ covers: ['CA-1', 'CA-2', 'CA-3', 'CA-5', 'CA-6', 'CA-7', 'CA-9']
 enforcement: 'mixed'
 readingMinutes: 10
 plainSummary: >-
-  This family is about checking that your security controls really work, formally approving a
-  system before it runs, and writing down the rules whenever you share information with
-  another agency. Only two parts of it can be used against you at an audit today: the signed
-  information exchange agreements in CA-3, and the continuous monitoring programme in CA-7.
-  The other five are real requirements that start being enforced when the zero-cycle, the
-  grace period before enforcement, ends on 2027-09-30. Continuous monitoring is not a product
-  you buy: the policy names twenty things to watch, and nine of them, such as training
-  records and physical access, are not log data at all. Skip the agreements half and criminal
-  history information can leave your agency with nothing written down about audit, logging,
-  training or how it may be used.
+  This family is about checking that your security controls really work, approving a system
+  formally before it runs, and papering the arrangement whenever you share information with
+  another agency. Monitoring here is not a product you buy: the policy names a fixed list of
+  things to keep an eye on, and several of them, such as training records and physical
+  access, are not log data at all. Without the agreements, criminal history information can
+  leave your agency with nothing written down about how it may be used.
+mustDo:
+  - Put a signed agreement behind every exchange with an outside system, naming what each side is responsible for and how sensitive the information is.
+  - Review those agreements at least every three years, and sooner when responsibilities or the people who signed them change.
+  - Log it when criminal history information goes to an agency your existing agreement does not cover, and check that whoever asked for it is entitled to it.
+  - Monitor the whole list the policy names, including training records, maintenance and physical access, not only what a log tool collects, and report what it shows at least once a year.
+  - Check at least every three years that your own controls still work, remembering that being audited by an outside body does not count as that check.
 objectives:
   - Name the two CA controls in force today and the five sitting in the zero-cycle.
   - State the exact trigger for logging a secondary dissemination, and the case the policy exempts.

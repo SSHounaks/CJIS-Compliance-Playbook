@@ -65,6 +65,12 @@ const modules = defineCollection({
      * is why it sits beside the exact wording instead of replacing it.
      */
     plainSummary: z.string().optional(),
+    /**
+     * Two to six plain actions, shown as the whole of a module in Normal mode.
+     * No control ids, no priority numbers, no marking names: this is the list
+     * a reader can act on without having read anything else.
+     */
+    mustDo: z.array(z.string()).min(2).max(6).optional(),
     /** What a reader should be able to do after this module. */
     objectives: z.array(z.string()).min(1),
     readingMinutes: z.number().int().positive(),
